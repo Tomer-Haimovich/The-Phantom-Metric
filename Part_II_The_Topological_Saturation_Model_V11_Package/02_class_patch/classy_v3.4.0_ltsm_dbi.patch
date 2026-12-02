@@ -1,0 +1,282 @@
+--- a/source/background.c
++++ b/source/background.c
+@@ -548,7 +548,7 @@
+        variables. The analytic integral gives rho_fld(a_0) = Omega0_fld
+        H0^2 exactly. The numerical integration only gives it up to the
+        integration error, which can be large when w(a) varies fast. */
+-    if (pba->fluid_equation_of_state == CLP) {
++    if ((pba->fluid_equation_of_state == CLP) || (pba->fluid_equation_of_state == DBI)) {
+       pvecback[pba->index_bg_rho_fld] = pba->Omega0_fld * pow(pba->H0,2) * exp(integral_fld);
+     }
+     else {
+@@ -558,6 +558,9 @@
+     rho_tot += pvecback[pba->index_bg_rho_fld];
+     p_tot += w_fld * pvecback[pba->index_bg_rho_fld];
+     dp_dloga += (a*dw_over_da-3*(1+w_fld)*w_fld)*pvecback[pba->index_bg_rho_fld];
++    if (pba->fluid_equation_of_state == DBI) {
++      rho_m += pvecback[pba->index_bg_rho_fld];
++    }
+   }
+ 
+   /* relativistic neutrinos (and all relativistic relics) */
+@@ -684,6 +687,16 @@
+   case CLP:
+     *w_fld = pba->w0_fld + pba->wa_fld * (1. - a);
+     break;
++  case DBI: {
++    double u = pba->dbi_u0 / (a * a * a);
++    if (u > 1.e8) {
++      double inv_u = 1. / u;
++      *w_fld = inv_u / sqrt(1. + inv_u * inv_u);
++    } else {
++      *w_fld = 1. / sqrt(1. + u * u);
++    }
++    break;
++  }
+   case EDE:
+     // Omega_ede(a) taken from eq. (10) in 1706.00730
+     Omega_ede = (pba->Omega0_fld - pba->Omega_EDE*(1.-pow(a,-3.*pba->w0_fld)))
+@@ -718,6 +731,9 @@
+   switch (pba->fluid_equation_of_state) {
+   case CLP:
+     *dw_over_da_fld = - pba->wa_fld;
++    break;
++  case DBI:
++    *dw_over_da_fld = (3. / a) * (*w_fld) * (1. - (*w_fld) * (*w_fld));
+     break;
+   case EDE:
+     d2Omega_ede_over_da2 = 0.;
+@@ -742,6 +758,27 @@
+   case CLP:
+     *integral_fld = 3.*((1.+pba->w0_fld+pba->wa_fld)*log(1./a) + pba->wa_fld*(a-1.));
+     break;
++  case DBI: {
++    double u0 = pba->dbi_u0;
++    double u = u0 / (a * a * a);
++    double log_gm1_a, log_gm1_0;
++    if (u > 1.e8) {
++      double inv_u = 1. / u;
++      log_gm1_a = log(u) - log(sqrt(1. + inv_u * inv_u) + inv_u);
++    } else {
++      double g = sqrt(1. + u * u);
++      log_gm1_a = log((u * u) / (g + 1.));
++    }
++    if (u0 > 1.e8) {
++      double inv_u0 = 1. / u0;
++      log_gm1_0 = log(u0) - log(sqrt(1. + inv_u0 * inv_u0) + inv_u0);
++    } else {
++      double g0 = sqrt(1. + u0 * u0);
++      log_gm1_0 = log((u0 * u0) / (g0 + 1.));
++    }
++    *integral_fld = log_gm1_a - log_gm1_0;
++    break;
++  }
+   case EDE:
+     class_stop(pba->error_message,"EDE implementation not finished: to finish it, read the comments in background.c just before this line\n");
+     break;
+@@ -1169,7 +1206,7 @@
+ 
+   /* -> energy density in fluid */
+   /* - fluid density, only when w(a) has no analytic integral (see background_w_fld()) */
+-  class_define_index(pba->index_bi_rho_fld,(pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP),index_bi,1);
++  class_define_index(pba->index_bi_rho_fld,(pba->has_fld == _TRUE_) && ((pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != DBI)),index_bi,1);
+ 
+   /* -> scalar field and its derivative wrt conformal time (Zuma) */
+   class_define_index(pba->index_bi_phi_scf,pba->has_scf,index_bi,1);
+@@ -2117,6 +2154,10 @@
+     /* here we define non-free-streaming matter as: any non-relatistic species with a dimensionless ratio m/T bigger than a threshold ppr->M_nfsm_threshold; if this threshold is of the order of 10^4, this corresponds to the condition "becoming non-relativistic during radiation domination". Beware: this definition won't work in the case in which the user passes a customised p.s.d. for ncdm, such that M_ncdm is not defined.  */
+     if (pba->M_ncdm[n_ncdm] > ppr->M_nfsm_threshold) {
+       pba->Omega0_nfsm += pba->Omega0_ncdm[n_ncdm];
++  /* DBI_NFSM_PATCH */
++  if (pba->fluid_equation_of_state == DBI) {
++    pba->Omega0_nfsm += pba->Omega0_fld;
++  }
+     }
+   }
+ 
+@@ -2248,7 +2289,7 @@
+     }
+   }
+ 
+-  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP)) {
++  if ((pba->has_fld == _TRUE_) && ((pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != DBI))) {
+ 
+     /* rho_fld today */
+     rho_fld_today = pba->Omega0_fld * pow(pba->H0,2);
+@@ -2666,7 +2707,7 @@
+     dy[pba->index_bi_rho_dr] = -4.*y[pba->index_bi_rho_dr]+pba->Gamma_dcdm/H*y[pba->index_bi_rho_dcdm];
+   }
+ 
+-  if ((pba->has_fld == _TRUE_) && (pba->fluid_equation_of_state != CLP)) {
++  if ((pba->has_fld == _TRUE_) && ((pba->fluid_equation_of_state != CLP) && (pba->fluid_equation_of_state != DBI))) {
+     /** - Compute fld density \f$ d\rho/dloga = -3 (1+w_{fld}(a)) \rho \f$ (only when w(a) has no analytic integral) */
+     dy[pba->index_bi_rho_fld] = -3.*(1.+pvecback[pba->index_bg_w_fld])*y[pba->index_bi_rho_fld];
+   }
+--- a/include/background.h
++++ b/include/background.h
+@@ -15,7 +15,7 @@
+ 
+ /** list of possible parametrisations of the DE equation of state */
+ 
+-enum equation_of_state {CLP,EDE};
++enum equation_of_state {CLP,EDE,DBI};
+ 
+ 
+ /** list of possible parametrizations of the varying fundamental constants */
+@@ -115,6 +115,8 @@
+   double cs2_fld;  /**< \f$ c^2_{s~DE} \f$: sound speed of the fluid in the frame comoving with the fluid (so, this is
+                       not [delta p/delta rho] in the synchronous or newtonian gauge!) */
+   double Omega_EDE;        /**< \f$ wa_{DE} \f$: Early Dark Energy density parameter */
++  double log10_M_meV;      /**< LambdaTSM kinetic DBI tension scale log10(M/meV) */
++  double dbi_u0;           /**< LambdaTSM kinetic DBI dimensionless Noether charge u0 at a=1 */
+   double * scf_parameters; /**< list of parameters describing the scalar field potential */
+   short attractor_ic_scf;  /**< whether the scalar field has attractor initial conditions */
+   int scf_tuning_index;    /**< index in scf_parameters used for tuning */
+--- a/source/input.c
++++ b/source/input.c
+@@ -3300,6 +3300,35 @@
+      2) go through the components in order {lambda, fld, scf} and fill using
+      first unspecified component. */
+ 
++  /* LambdaTSM exact kinetic DBI sector: activated when log10_M_meV > -50 */
++  class_read_double("log10_M_meV", pba->log10_M_meV);
++  if (pba->log10_M_meV > -50.) {
++    double omega_asym = pba->Omega0_cdm * pba->h * pba->h;
++    double M4_meV4 = pow(10., 4. * pba->log10_M_meV);
++    double u0 = (omega_asym * 80.958975375) / M4_meV4;
++    double frac_today;
++    if (u0 > 1.e8) {
++      double inv_u0 = 1. / u0;
++      frac_today = 1. / (sqrt(1. + inv_u0 * inv_u0) + inv_u0);
++    } else {
++      double g0 = sqrt(1. + u0 * u0);
++      frac_today = u0 / (g0 + 1.);
++    }
++    double Omega_cdm_stub = 1.e-10;
++    double Omega_asym = pba->Omega0_cdm - Omega_cdm_stub;
++    if (Omega_asym < 0.) Omega_asym = 0.;
++    pba->dbi_u0 = u0;
++    pba->Omega0_cdm = Omega_cdm_stub;
++    pba->Omega0_fld = Omega_asym * frac_today;
++    pba->fluid_equation_of_state = DBI;
++    pba->use_ppf = _FALSE_;
++    pba->w0_fld = 0.;
++    pba->wa_fld = 0.;
++    pba->cs2_fld = 0.;
++    flag2 = _TRUE_;
++    param2 = pba->Omega0_fld;
++  }
++
+   /* ** BUDGET EQUATION ** -> Add your species here */
+   /* Compute Omega_tot */
+   Omega_tot = pba->Omega0_g;
+@@ -3377,6 +3406,9 @@
+       }
+       else if ((strstr(string1,"EDE") != NULL) || (strstr(string1,"ede") != NULL)) {
+         pba->fluid_equation_of_state = EDE;
++      }
++      else if ((strstr(string1,"DBI") != NULL) || (strstr(string1,"dbi") != NULL)) {
++        pba->fluid_equation_of_state = DBI;
+       }
+       else {
+         class_stop(errmsg,"incomprehensible input '%s' for the field 'fluid_equation_of_state'",string1);
+@@ -6163,6 +6195,8 @@
+ 
+   /** 9) Dark energy contributions */
+   pba->Omega0_fld = 0.;
++  pba->log10_M_meV = -99.;
++  pba->dbi_u0 = 0.;
+   pba->Omega0_scf = 0.;
+   pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
+   /** 8.a) Omega fluid */
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -819,7 +819,7 @@
+     class_call(background_w_fld(pba, 0., &w_fld_ini, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+     class_call(background_w_fld(pba, 1.,   &w_fld_0, &dw_over_da_fld, &integral_fld), pba->error_message, ppt->error_message);
+ 
+-    class_test(w_fld_ini >= 0.,
++    class_test((w_fld_ini >= 0.) && (pba->fluid_equation_of_state != DBI),
+                ppt->error_message,
+                "The fluid is meant to be negligible at early time, and unimportant for defining the initial conditions of other species. You are using parameters for which this assumption may break down, since at early times you have w_fld(a--->0) = %e >= 0",w_fld_ini);
+ 
+@@ -5985,9 +5985,11 @@
+         class_call(background_w_fld(pba,a,&w_fld,&dw_over_da_fld,&integral_fld), pba->error_message, ppt->error_message);
+ 
+         if (pba->use_ppf == _FALSE_) {
+-          ppw->pv->y[ppw->pv->index_pt_delta_fld] = - ktau_two/4.*(1.+w_fld)*(4.-3.*pba->cs2_fld)/(4.-6.*w_fld+3.*pba->cs2_fld) * ppr->curvature_ini * s2_squared; /* from 1004.5509 */ //TBC: curvature
+-
+-          ppw->pv->y[ppw->pv->index_pt_theta_fld] = - k*ktau_three/4.*pba->cs2_fld/(4.-6.*w_fld+3.*pba->cs2_fld) * ppr->curvature_ini * s2_squared; /* from 1004.5509 */ //TBC:curvature
++          { double cs2_ic = (pba->fluid_equation_of_state == DBI) ? (w_fld * w_fld) : pba->cs2_fld;
++          ppw->pv->y[ppw->pv->index_pt_delta_fld] = - ktau_two/4.*(1.+w_fld)*(4.-3.*cs2_ic)/(4.-6.*w_fld+3.*cs2_ic) * ppr->curvature_ini * s2_squared; /* from 1004.5509 */ //TBC: curvature
++
++          ppw->pv->y[ppw->pv->index_pt_theta_fld] = - k*ktau_three/4.*cs2_ic/(4.-6.*w_fld+3.*cs2_ic) * ppr->curvature_ini * s2_squared; /* from 1004.5509 */ //TBC:curvature
++          }
+         }
+         /* if use_ppf == _TRUE_, y[ppw->pv->index_pt_Gamma_fld] will be automatically set to zero, and this is what we want (although one could probably work out some small nonzero initial conditions: TODO) */
+       }
+@@ -7930,9 +7932,22 @@
+       if (pba->use_ppf == _FALSE_) {
+         ppw->delta_rho_fld = ppw->pvecback[pba->index_bg_rho_fld]*y[ppw->pv->index_pt_delta_fld];
+         ppw->rho_plus_p_theta_fld = (1.+w_fld)*ppw->pvecback[pba->index_bg_rho_fld]*y[ppw->pv->index_pt_theta_fld];
+-        ca2_fld = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
+-        /** We must gauge transform the pressure perturbation from the fluid rest-frame to the gauge we are working in */
+-        ppw->delta_p_fld = pba->cs2_fld * ppw->delta_rho_fld + (pba->cs2_fld-ca2_fld)*(3*a_prime_over_a*ppw->rho_plus_p_theta_fld/k/k);
++        if (pba->fluid_equation_of_state == DBI) {
++          ca2_fld = w_fld * w_fld;
++          ppw->delta_p_fld = ca2_fld * ppw->delta_rho_fld;
++          if (ppt->has_source_delta_m == _TRUE_) {
++            delta_rho_m += ppw->delta_rho_fld;
++            rho_m += ppw->pvecback[pba->index_bg_rho_fld];
++          }
++          if ((ppt->has_source_delta_m == _TRUE_) || (ppt->has_source_theta_m == _TRUE_)) {
++            rho_plus_p_theta_m += ppw->rho_plus_p_theta_fld;
++            rho_plus_p_m += (1. + w_fld) * ppw->pvecback[pba->index_bg_rho_fld];
++          }
++        }
++        else {
++          ca2_fld = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
++          ppw->delta_p_fld = pba->cs2_fld * ppw->delta_rho_fld + (pba->cs2_fld-ca2_fld)*(3*a_prime_over_a*ppw->rho_plus_p_theta_fld/k/k);
++        }
+       }
+       else {
+         s2sq = ppw->s_l[2]*ppw->s_l[2];
+@@ -10864,8 +10879,14 @@
+         class_call(background_w_fld(pba,a,&w_fld,&dw_over_da_fld,&integral_fld), pba->error_message, ppt->error_message);
+         w_prime_fld = dw_over_da_fld * a_prime_over_a * a;
+ 
+-        ca2 = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
+-        cs2 = pba->cs2_fld;
++        if (pba->fluid_equation_of_state == DBI) {
++          ca2 = w_fld * w_fld;
++          cs2 = ca2;
++        }
++        else {
++          ca2 = w_fld - w_prime_fld / 3. / (1.+w_fld) / a_prime_over_a;
++          cs2 = pba->cs2_fld;
++        }
+ 
+         /** - ----> fluid density */
+ 
+--- a/external/HyRec2020/wrap_hyrec.c
++++ b/external/HyRec2020/wrap_hyrec.c
+@@ -52,7 +52,18 @@
+   /** - set cosmological parameters for hyrec */
+   phy->data->cosmo->T0 = T_cmb;
+   phy->data->cosmo->obh2 = pba->Omega0_b*pba->h*pba->h;
+-  phy->data->cosmo->ocbh2 = pba->Omega0_nfsm*pba->h*pba->h;
++  {
++    double Omega_cb_rec = pba->Omega0_nfsm;
++    if (pba->fluid_equation_of_state == DBI) {
++      double u0 = pba->dbi_u0;
++      double frac0 = (u0 > 1.e8)
++        ? (1. / (sqrt(1. + 1./(u0*u0)) + 1./u0))
++        : (u0 / (sqrt(1. + u0*u0) + 1.));
++      double Omega_asym = (frac0 > 0.) ? (pba->Omega0_fld / frac0) : pba->Omega0_fld;
++      Omega_cb_rec = pba->Omega0_b + pba->Omega0_cdm + Omega_asym;
++    }
++    phy->data->cosmo->ocbh2 = Omega_cb_rec*pba->h*pba->h;
++  }
+ 
+   phy->data->cosmo->YHe = pth->YHe;
+   phy->data->cosmo->Neff = pba->Neff;

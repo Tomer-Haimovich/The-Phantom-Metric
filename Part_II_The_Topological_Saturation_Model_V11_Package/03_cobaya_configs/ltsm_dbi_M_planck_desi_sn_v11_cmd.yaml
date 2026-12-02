@@ -1,0 +1,97 @@
+# ==============================================================================
+# Cobaya Configuration: LambdaTSM Exact Kinetic DBI (k=6: 5 baseline + M_DBI)
+# Dataset: Planck 2018 (+Commander) + DESI 2024 BAO + Pantheon+ SNe Ia
+# Linear flat prior on M_meV in [1e-4, 1.2] meV (zero lower-cutoff artifact)
+# ==============================================================================
+
+theory:
+  classy:
+    extra_args:
+      non linear: halofit
+      N_ncdm: 1
+      m_ncdm: 0.06
+      N_ur: 2.0308
+
+likelihood:
+  planck_2018_highl_plik.TTTEEE_lite_native: null
+  planck_2018_lowl.TT: null
+  planck_2018_lowl.EE_sroll2: null
+  planck_2018_lensing.native: null
+  bao.desi_2024_bao_all: null
+  sn.pantheonplus: null
+
+params:
+  logA:
+    prior: {min: 1.61, max: 3.91}
+    ref: {dist: norm, loc: 3.051, scale: 0.012}
+    proposal: 0.005
+    latex: \log(10^{10} A_\mathrm{s})
+    drop: true
+  A_s:
+    value: 'lambda logA: 1e-10*np.exp(logA)'
+    latex: A_\mathrm{s}
+  n_s:
+    prior: {min: 0.8, max: 1.2}
+    ref: {dist: norm, loc: 0.9655, scale: 0.003}
+    proposal: 0.002
+    latex: n_\mathrm{s}
+  H0:
+    prior: {min: 50.0, max: 90.0}
+    ref: {dist: norm, loc: 67.42, scale: 0.15}
+    proposal: 0.10
+    latex: H_0
+  omega_b:
+    prior: {min: 0.005, max: 0.1}
+    ref: {dist: norm, loc: 0.02230, scale: 0.00009}
+    proposal: 0.00006
+    latex: \Omega_\mathrm{b} h^2
+  omega_cdm:
+    value: 'lambda omega_b: (16.0/3.0)*(1.0 + 1.0/(16.0*3.141592653589793**2)) * omega_b'
+    latex: \omega_\mathrm{DBI,asym}
+  tau_reio:
+    prior: {min: 0.01, max: 0.8}
+    ref: {dist: norm, loc: 0.0585, scale: 0.006}
+    proposal: 0.003
+    latex: \tau_\mathrm{reio}
+  M_meV:
+    prior: {min: 0.0001, max: 1.2}
+    ref: {min: 0.05, max: 0.45}
+    proposal: 0.08
+    latex: M_\mathrm{DBI}\;[\mathrm{meV}]
+    drop: true
+  log10_M_meV:
+    value: 'lambda M_meV: np.log10(M_meV)'
+    latex: \log_{10}(M_\mathrm{DBI}/\mathrm{meV})
+  Omega_m:
+    latex: \Omega_\mathrm{m}
+  sigma8:
+    latex: \sigma_8
+  S8:
+    derived: 'lambda sigma8, Omega_m: sigma8*(Omega_m/0.3)**0.5'
+    latex: S_8
+  rs_drag:
+    latex: r_\mathrm{d}
+  w0_dbi:
+    derived: 'lambda omega_cdm, M_meV: 1.0 / np.hypot(1.0, omega_cdm * 80.958975375 / (M_meV**4))'
+    latex: w_{\mathrm{DBI},0}
+  log10_cs2_0:
+    derived: 'lambda omega_cdm, M_meV: -2.0 * np.log10(np.hypot(1.0, omega_cdm * 80.958975375 / (M_meV**4)))'
+    latex: \log_{10}(c_{s,0}^2)
+  a0_unified_1e10:
+    derived: 'lambda H0: (299792458.0 * (H0 * 1e3 / 3.08567758e22) / ((16.0/3.0)*(1.0 + 1.0/(16.0*3.141592653589793**2)))) * 1e10'
+    latex: a_0\;[10^{-10}\,\mathrm{m\,s^{-2}}]
+
+sampler:
+  mcmc:
+    drag: true
+    oversample_power: 0.4
+    proposal_scale: 1.9
+    covmat: chains_v11_cmd/ltsm_planck_desi_sn.covmat
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.15
+    max_tries: 10000
+    burn_in: 0
+
+packages_path: ./cobaya_packages
+output: chains_v11_cmd/ltsm_dbi_M_planck_desi_sn
+resume: true
