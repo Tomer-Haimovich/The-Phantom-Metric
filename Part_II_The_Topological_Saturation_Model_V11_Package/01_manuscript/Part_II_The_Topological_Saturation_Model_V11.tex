@@ -1,0 +1,913 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \usepackage[english, bidi=basic, provide=*]{babel}
+  \babelprovide[import, onchar=ids fonts]{english}
+  \babelfont{rm}{Noto Serif}
+  \babelfont{sf}{Noto Sans}
+  \babelfont{tt}{Noto Sans Mono}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\fi
+\usepackage[margin=1.65cm, top=2.0cm, bottom=1.95cm, headheight=14pt, headsep=0.45cm, columnsep=0.65cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\renewcommand{\figurename}{Fig.}
+
+% Running headers (pages 2+)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape T. Haimovich: Exact covariant DBI cosmology and Cobaya MCMC analysis of $\Lambda$TSM}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Smart figure loader: loads .png, .jpg, or .pdf when present, or a clean framed placeholder otherwise
+\newcommand{\smartfigure}[3]{%
+  \IfFileExists{#2.png}{%
+    \includegraphics[width=#1]{#2.png}%
+  }{%
+    \IfFileExists{#2.jpg}{%
+      \includegraphics[width=#1]{#2.jpg}%
+    }{%
+      \IfFileExists{#2.pdf}{%
+        \includegraphics[width=#1]{#2.pdf}%
+      }{%
+        \framebox{\parbox{#1}{\centering\vspace{1.1cm}\textbf{Figure:} \texttt{\detokenize{#3}}\vspace{1.1cm}}}%
+      }%
+    }%
+  }%
+}
+
+\setlength{\emergencystretch}{2.0em}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.88}
+\raggedbottom
+
+% Section styling: period after numbering, bold sections, italic non-bold subsections
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-2.2ex \@plus -0.5ex \@minus -.2ex}%
+                                   {0.9ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-1.6ex\@plus -0.4ex \@minus -.2ex}%
+                                     {0.6ex \@plus .2ex}%
+                                     {\normalfont\normalsize\itshape\raggedright}}
+\makeatother
+
+\definecolor{codebg}{rgb}{0.97,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.82,0.85}
+\definecolor{codegreen}{rgb}{0.1,0.5,0.1}
+\definecolor{codeblue}{rgb}{0.1,0.2,0.7}
+
+\lstdefinestyle{ccode}{
+    language=C,
+    backgroundcolor=\color{codebg},
+    frame=single,
+    rulecolor=\color{codeframe},
+    basicstyle=\ttfamily\scriptsize,
+    keywordstyle=\color{codeblue}\bfseries,
+    commentstyle=\color{codegreen}\itshape,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    tabsize=2,
+    captionpos=b
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\twocolumn[{
+  \begin{center}
+    {\Large\bfseries The Topological Saturation Model ($\Lambda\text{TSM}$): Exact Covariant DBI Cosmology, Finite-Tension Constraints, and Full \texttt{Cobaya} MCMC Analysis\par}
+    \vspace{0.18cm}
+    {\large\bfseries Tomer Haimovich\,\IfFileExists{orcid.png}{\href{https://orcid.org/0009-0002-1536-1397}{\raisebox{-0.15ex}{\includegraphics[height=0.85em]{orcid.png}}}}{\href{https://orcid.org/0009-0002-1536-1397}{\footnotesize[ORCID]}}\par}
+    \vspace{0.05cm}
+    {\small\itshape Independent Researcher, Modi'in, Israel\par}
+    \vspace{0.04cm}
+    {\small Corresponding author e-mail: \href{mailto:tomerhaimovich@gmail.com}{tomerhaimovich@gmail.com}\par}
+    \vspace{0.22cm}
+    {\small\textsc{ABSTRACT}\par}
+    \vspace{0.08cm}
+  \end{center}
+  \begin{quotation}\small
+    \noindent We formulate and constrain the exact covariant cosmological sector of the Topological Saturation Model ($\Lambda\text{TSM}$), replacing Cold Dark Matter with a minimally coupled, shift-symmetric Horndeski $G_2(X)$ Dirac--Born--Infeld (DBI) condensate ($V = 0$, tension scale $M_{\text{DBI}}$). Being purely barotropic with $w_{\text{eff}}(a) = [1 + (a_*/a)^6]^{-1/2}$ and $c_s^2 = c_a^2 = w_{\text{eff}}^2$, it upholds separate covariant conservation and luminal gravitational waves ($c_T = c$). Postulating $\mathcal{R}_{4/3}^{\circ} \equiv \omega_{\text{DBI,asym}}/\omega_b = \frac{16}{3}(1 + \frac{1}{16\pi^2}) \approx 5.3671$ defines a nested $k = 5$ saturated limit ($M_{\text{DBI}} \to 0$) and a $k = 6$ finite-tension extension ($M_{\text{DBI}} > 0$). Implementing the exact DBI background, linear perturbations, and \texttt{HyRec2020} early dust density natively in \texttt{CLASS v3.4.0} ($0.00000\%$ BBN $\Delta H/H$ deviation at fixed $\omega_b$), we run five \texttt{Cobaya} MCMC suites ($R - 1 < 0.01$, $\Sigma m_\nu = 0.06\text{ eV}$) against Planck~2018 (including \texttt{Commander} low-$\ell$ $TT$), DESI 2024 (DR1) BAO, and Pantheon+. On Planck~2018 alone, $k = 5$ matches $\Lambda\text{CDM}$ to $\Delta\chi^2_{\text{MAP}} = +0.13$ ($\Delta\text{AIC} = -1.87$, conditional $\Delta\text{BIC} = -6.35$). Jointly, it gives $H_0 = 67.42 \pm 0.12\text{ km s}^{-1}\text{ Mpc}^{-1}$, $\Omega_{m,0} = 0.3138 \pm 0.0020$, and $\Delta\chi^2_{\text{MAP}} = +2.48$ ($\Delta\text{AIC} = +0.48$, conditional $\Delta\text{BIC} = -5.24$), improving CMB ($-1.15$) and Pantheon+ ($-1.29$) against a $+1.65\sigma$ DESI pull ($+4.91$), while preserving $\Delta k_{\text{joint}} = -1$ with Part~I. Free-$M_{\text{DBI}}$ sampling (flat linear prior) yields $M_{\text{DBI}} < 0.513\text{ meV}$ ($95\%$ C.L.; $c_{s,0}^2 < 5.14 \times 10^{-5}$). Consistent with $M_{\text{DBI}} = 0$ ($S_8 = 0.825^{+0.010}_{-0.082}$), thawing at $0.35\text{--}0.43\text{ meV}$ lowers $S_8$ to $0.74\text{--}0.79$ without degrading CMB or Lyman-$\alpha$ bounds, anchoring $a_0(0) = cH_0/\mathcal{R}_{4/3}^{\circ}$ within $+0.09\%$ of Part~I.
+    \vspace{0.12cm}
+
+    \noindent\textbf{Key words.} cosmological parameters -- cosmic background radiation -- Dirac--Born--Infeld field theory -- Horndeski gravity -- Markov Chain Monte Carlo -- large-scale structure of Universe.
+  \end{quotation}
+  \vspace{0.12cm}
+}]
+
+\section{Introduction}
+
+Observational cosmology is currently parameterized by the six-parameter flat $\Lambda\text{CDM}$ model \cite{planck2018,peebles1970,sunyaev1970,hu1995}, in which non-baryonic Cold Dark Matter (CDM) accounts for roughly $84\%$ of the non-relativistic matter budget ($\omega_{\text{cdm}} = 0.12000 \pm 0.00120$ vs.\ $\omega_b = 0.02237 \pm 0.00015$). In linear cosmological perturbation theory, this pressureless component plays two foundational roles: it fixes the total matter density $\omega_m = \omega_b + \omega_{\text{cdm}} \approx 0.1424$, setting matter--radiation equality ($z_{\text{eq}} \approx 3400$) and the comoving sound horizon $r_s(z_*)$ at recombination \cite{planck2018,hu1995,eisenstein1998}; and, decoupled from photon radiation pressure, its density perturbations grow prior to recombination to establish the gravitational potentials ($\Phi, \Psi$) governing the acoustic peak structure of the Cosmic Microwave Background (CMB) spectra ($D_\ell^{TT}, D_\ell^{TE}, D_\ell^{EE}$) and the linear matter power spectrum $P(k)$ \cite{ma1995,hu2002,planck2018v}.
+
+Despite the empirical success of $\Lambda\text{CDM}$ across cosmological observables, decades of direct, collider, and indirect searches have not confirmed a non-baryonic dark matter particle \cite{bertone2005,aprile2023,aalbers2023}, motivating continued investigation of alternative dark-sector field theories and modified gravity phenomenology \cite{milgrom1983,bekenstein1984,bekenstein2004,milgrom2010,skordis2021}. Simultaneously, precision cosmology confronts persistent observational tensions, including the $>5\sigma$ Hubble tension between early-universe CMB inferences ($H_0 \approx 67.4\text{ km s}^{-1}\text{ Mpc}^{-1}$) and late-universe distance-ladder measurements ($H_0 \approx 73.0\text{ km s}^{-1}\text{ Mpc}^{-1}$) \cite{planck2018,verde2019,divalentino2021,riess2022}, a $2\text{--}3\sigma$ clustering amplitude ($S_8$) discrepancy between CMB extrapolations and weak gravitational lensing surveys \cite{abbott2022des,asgari2021kids}, and hints of late-time expansion shifts in DESI BAO and Type~Ia supernovae \cite{adame2024,brout2022}, while galactic rotation curves, 3D dwarf spheroidals, and strong gravitational lenses obey tight empirical scaling relations anchored to visible baryons \cite{lelli2016,mcgaugh2016,pace2025,ciocan2026iii}.
+
+In a companion galactic-scale empirical study (Part~I \cite{haimovich2026a}), we tested whether a single cosmologically anchored, redshift-dependent Radial Acceleration Relation (RAR) scale, $a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$, tied to the Planck-based background ($H_0 = 67.36\text{ km s}^{-1}\text{ Mpc}^{-1}$, $\omega_b = 0.02237$, $\Omega_{m,0} = 0.31391$ in the massless-neutrino baseline; $0.31533$ including $\Sigma m_\nu = 0.06\text{ eV}$) and fixed by the dimensionless ratio $\mathcal{R}_{4/3}^{\circ} \approx 5.36710706$, simultaneously describes five independent archives spanning $0 \le z \le 1.50$: SLACS strong lensing ($N = 110$) \cite{bolton2008,auger2009,shu2017}, Euclid DR1 ECLIPSE high-redshift strong lensing ($N = 1{,}095$) \cite{nersesian2026,lines2026}, MUSE-DARK III intermediate-redshift disks ($N = 79$) \cite{ciocan2026iii}, SPARC rotation curves and BTFR ($N = 175$) \cite{lelli2016,mcgaugh2016}, and Local Volume Database (LVDB) 3D dwarf spheroidals ($N = 158$) \cite{pace2025,wolf2010}. A decisive barrier for any dark-matter alternative, however, is early- and late-universe linear cosmology: reproducing Big Bang Nucleosynthesis ($z \sim 10^9$), full-sky CMB temperature (including low-$\ell$ Integrated Sachs--Wolfe multipoles), polarization, and lensing spectra ($z \approx 1100$), BAO, Type~Ia supernovae, and matter clustering while enforcing exact covariant energy--momentum conservation ($\nabla^\mu T_{\mu\nu} = 0$).
+
+In this work (Part~II), we formulate, implement, and constrain the exact covariant cosmological sector of the Topological Saturation Model ($\Lambda\text{TSM}$; retaining the framework designation for continuity with Part~I while formulating the cosmological sector purely as a minimally coupled Horndeski $G_2(X)$ DBI field theory). To avoid terminological ambiguity, the condensate asymptotic dust density denoted $\omega_{\text{DBI,asym}}$ (denoted $\omega_{\text{phantom}}$ in Part~I, with local energy density $\rho_\phi$) represents neither a phantom ghost ($w < -1$) nor a particulate dark matter species, but the covariant energy density of a ghost-free, shift-symmetric Dirac--Born--Infeld (DBI) scalar condensate \cite{horndeski1974,born1934,dirac1962,alishahiha2004,scherrer2004,khoury2015} characterized by a finite tension scale $M_{\text{DBI}}$. We establish four concrete results:
+\begin{enumerate}
+\item The minimally coupled Horndeski $G_2(X)$ DBI condensate is strictly barotropic ($c_s^2 = c_a^2 = w_{\text{eff}}^2 = \gamma^{-2}$), enforces exact separate covariant conservation ($\nabla^\mu T_{\mu\nu}^{(m)} = 0$, $\nabla^\mu T_{\mu\nu}^{(\phi)} = 0$) and luminal tensor propagation ($c_T = c$) \cite{kobayashi2011,abbott2017}, and exhibits rapid late-time acoustic thawing ($c_s(a) \propto a^3$) that preserves early-universe clustering while acting selectively at $z \lesssim 1$.
+\item We implement the exact kinetic DBI background, linear fluid perturbations, and \texttt{HyRec2020} \cite{lee2020hyrec} recombination density natively in \texttt{CLASS v3.4.0} \cite{lesgourgues2011,blas2011}, verifying ODE-solver-precision ($10^{-6}\text{--}10^{-14}$) recovery of the saturated limit ($M_{\text{DBI}} \to 0$) and zero BBN expansion-rate distortion at fixed $\omega_b$.
+\item Through a five-run \texttt{Cobaya} MCMC suite \cite{lewis2002,torrado2021} against the complete Planck~2018 temperature, polarization, and lensing likelihood suite (explicitly incorporating \texttt{Commander} low-$\ell$ $TT$ alongside \texttt{Plik\_lite}, \texttt{SROLL2} $EE$, and lensing) \cite{planck2018v,planck2018viii,pagano2020}, DESI 2024 (DR1) BAO \cite{adame2024}, and Pantheon+ \cite{brout2022}, we quantify both the saturated $k = 5$ lock (distinguishing clearly between the \textit{a priori} ansatz for $\mathcal{R}_{4/3}^{\circ}$ and a conservative empirical parameter-counting interpretation that still saves one global parameter across CMB and galactic data) and the $+1.65\sigma$ falsifiability test driven by DESI BAO.
+\item Opening the DBI tension scale $M_{\text{DBI}}$ as a free sixth parameter yields a direct cosmological upper bound $M_{\text{DBI}} < 0.513\text{ meV}$ ($95\%$ C.L.), demonstrating that an unconstrained late-thawing window ($M_{\text{DBI}} \approx 0.35\text{--}0.43\text{ meV}$) softens $S_8$ toward weak-lensing values without degrading the total CMB likelihood or violating $z = 3\text{--}4$ Lyman-$\alpha$ clustering scales.
+\end{enumerate}
+
+\section{Covariant relativistic action and exact kinetic DBI dynamics}
+\label{sec:action}
+
+\subsection{Minimally coupled 4D Einstein--DBI action}
+
+Working in natural particle-physics units ($h/(2\pi) = c = 1$) unless stated otherwise, we model the cosmological dark-sector response via a minimally coupled scalar field $\phi(x^\mu)$ belonging to the purely kinetic Horndeski $G_2(\phi, X)$ Dirac--Born--Infeld (DBI) class \cite{horndeski1974,born1934,dirac1962,alishahiha2004,armendariz1999,garriga1999,scherrer2004,khoury2015} on a four-dimensional Lorentzian manifold $\mathcal{M}_4$ with metric signature $(-,+,+,+)$:
+\begin{equation}
+\begin{aligned}
+S = \int d^4x\sqrt{-g}\,\Bigl[\frac{R - 2\Lambda}{16\pi G} &+ \mathcal{L}_{\text{DBI}}(\phi,X) \\
+&+ \mathcal{L}_m(\psi_m,g_{\mu\nu})\Bigr]
+\end{aligned}
+\label{eq:action}
+\end{equation}
+where $R$ is the Ricci scalar, $\Lambda$ is the cosmological constant, $\mathcal{L}_m$ denotes standard baryons, photons, and neutrinos (with $\delta\mathcal{L}_m/\delta\phi = 0$), and the cosmological timelike DBI Lagrangian ($X > 0$) is
+\begin{equation}
+\begin{aligned}
+\mathcal{L}_{\text{DBI}}(\phi, X) &= -M^4(\phi)\sqrt{1 - \frac{2X}{M^4(\phi)}} \\
+&\quad + M^4(\phi) - V(\phi)
+\end{aligned}
+\label{eq:L_DBI}
+\end{equation}
+with canonical covariant kinetic invariant
+\begin{equation}
+X \equiv -\frac{1}{2}g^{\mu\nu}\nabla_\mu\phi\,\nabla_\nu\phi
+\label{eq:kinetic_X}
+\end{equation}
+and tension scale $M \equiv M_{\text{DBI}}$. Because the gravitational sector has $G_3 = G_5 = 0$ and constant $G_4 = (16\pi G)^{-1}$ ($G_{4,X} \equiv 0$), the general Horndeski tensor propagation speed squared \cite{kobayashi2011} reduces identically to
+\begin{equation}
+\begin{aligned}
+c_T^2 &= \frac{G_4 - X(\ddot{\phi}G_{5,X} + G_{5,\phi})}{G_4 - 2XG_{4,X} - X(H\dot{\phi}G_{5,X} - G_{5,\phi})} \\
+&= 1 \implies c_T = c
+\end{aligned}
+\label{eq:cT_exact}
+\end{equation}
+satisfying GW170817/GRB~170817A ($|c_T/c - 1| \le 10^{-15}$) across all epochs \cite{abbott2017}.
+
+\subsection{Exact barotropic dynamics, saturated limit, and late-time thawing}
+
+Varying Eq.~(\ref{eq:action}) with respect to $g^{\mu\nu}$ yields the Einstein field equations
+\begin{equation}
+G_{\mu\nu} + \Lambda g_{\mu\nu} = 8\pi G\!\left(T_{\mu\nu}^{(m)} + T_{\mu\nu}^{(\phi)}\right)
+\label{eq:einstein}
+\end{equation}
+where the scalar stress--energy tensor is
+\begin{equation}
+T_{\mu\nu}^{(\phi)} \equiv -\frac{2}{\sqrt{-g}}\frac{\delta S_\phi}{\delta g^{\mu\nu}} = \gamma\,\nabla_\mu\phi\,\nabla_\nu\phi + g_{\mu\nu}\,\mathcal{L}_{\text{DBI}}
+\label{eq:T_phi}
+\end{equation}
+and the relativistic DBI Lorentz saturation factor $\gamma$ is defined as
+\begin{equation}
+\gamma \equiv \frac{\partial \mathcal{L}_{\text{DBI}}}{\partial X} = \left(1 - \frac{2X}{M^4}\right)^{-1/2} \ge 1
+\label{eq:gamma}
+\end{equation}
+Matching Eq.~(\ref{eq:T_phi}) to a perfect fluid $T_{\mu\nu}^{(\phi)} = (\rho_\phi + P_\phi)u_\mu u_\nu + P_\phi g_{\mu\nu}$ with timelike four-velocity $u_\mu = -\nabla_\mu\phi/\sqrt{2X}$ ($u_\mu u^\mu = -1$) gives the exact energy density and pressure in the shift-symmetric limit ($M = \text{const}$, $V(\phi) = 0$):
+\begin{align}
+\rho_\phi &= 2X\gamma - \mathcal{L}_{\text{DBI}} = M^4(\gamma - 1) \label{eq:rho_phi} \\
+P_\phi &= \mathcal{L}_{\text{DBI}} = M^4\left(1 - \gamma^{-1}\right) \label{eq:P_phi}
+\end{align}
+Minimal coupling ($\delta\mathcal{L}_m/\delta\phi = 0$) and diffeomorphism invariance enforce exact separate covariant conservation:
+\begin{equation}
+\nabla^\mu T_{\mu\nu}^{(m)} = 0, \qquad \nabla^\mu T_{\mu\nu}^{(\phi)} = 0
+\label{eq:separate_conservation}
+\end{equation}
+
+Note that because $V(\phi) = 0$ and $M = \text{const}$, the pressure is a single-valued function of the energy density alone:
+\begin{equation}
+P_\phi(\rho_\phi) = \frac{M^4\,\rho_\phi}{\rho_\phi + M^4}
+\label{eq:barotropic}
+\end{equation}
+Consequently, the shift-symmetric DBI condensate is \textit{strictly barotropic}: its rest-frame sound speed squared \cite{alishahiha2004,armendariz1999,garriga1999} equals its adiabatic sound speed squared across all epochs and scales,
+\begin{equation}
+c_s^2 \equiv \frac{P_{,X}}{\rho_{,X}} = \frac{dP_\phi}{d\rho_\phi} \equiv c_a^2 = \gamma^{-2} = w_{\text{eff}}^2
+\label{eq:cs2}
+\end{equation}
+implying vanishing intrinsic entropy perturbations ($\Gamma_\phi \equiv 0$). Since $\mathcal{L}_{,X} = \gamma > 0$ and $0 < c_s^2 < 1$ across the entire physical domain $0 < 2X < M^4$, the condensate is ghost-free and free of gradient or superluminal instabilities, and can be integrated covariantly in \texttt{CLASS} without Parameterized Post-Friedmann (PPF) approximations.
+
+Shift symmetry $\phi \to \phi + \text{const}$ yields an exact conserved Noether charge $a^3 \gamma \dot{\phi} = M^2 a_*^3 = \text{const}$ (normalized to present-day scale factor $a_0 = 1$). Defining the dimensionless saturation parameter $u(a) \equiv (a_*/a)^3 = u_0 a^{-3}$ with $u_0 \equiv a_*^3 = \rho_{\text{DBI,asym},0}/M^4$, the Lorentz factor admits the closed-form cosmological trajectory
+\begin{equation}
+\gamma(a) = \sqrt{1 + u(a)^2} = \sqrt{1 + \left(\frac{a_*}{a}\right)^6}
+\label{eq:gamma_exact}
+\end{equation}
+with exact energy density, effective equation of state, and sound speed squared:
+\begin{align}
+\rho_\phi(a) &= M^4\bigl(\sqrt{1 + u(a)^2} - 1\bigr) = \frac{\rho_{\text{DBI,asym},0}\,a^{-3}}{\sqrt{1 + u(a)^{-2}} + u(a)^{-1}} \label{eq:rho_scaling} \\
+w_{\text{eff}}(a) &\equiv \frac{P_\phi}{\rho_\phi} = \gamma(a)^{-1} = \frac{1}{\sqrt{1 + u_0^2 a^{-6}}} \label{eq:w_eff} \\
+c_s^2(a) &= \gamma(a)^{-2} = w_{\text{eff}}^2(a) = \frac{1}{1 + u_0^2 a^{-6}} \label{eq:cs2_exact}
+\end{align}
+In the early universe ($a \ll a_*$, $u(a) \gg 1$), Eq.~(\ref{eq:rho_scaling}) approaches exact comoving dust $\rho_\phi(a) \to \rho_{\text{DBI,asym},0}\,a^{-3}$ with $w_{\text{eff}}(a) \simeq (a/a_*)^3$ and $c_s^2(a) \simeq (a/a_*)^6$ \cite{scherrer2004}. For the present-day asymptotic density $\rho_{\text{DBI,asym},0} = \omega_{\text{DBI,asym}}\,\rho_{\text{crit},0}/h^2 \approx 9.69 \times 10^{-12}\text{ eV}^4 = (1.764\text{ meV})^4$ (using $\rho_{\text{crit},0}/h^2 = 80.95898\text{ meV}^4$ and $\omega_{\text{DBI,asym}} \approx 0.1197$), Eqs.~(\ref{eq:rho_scaling})--(\ref{eq:cs2_exact}) separate two physical regimes:
+\begin{itemize}
+\item \textit{Kinetically saturated dust limit ($M_{\text{DBI}} \lesssim 0.10\text{ meV}$):} Here $u_0 \gtrsim 9.7 \times 10^4$ ($a_* \gtrsim 46$), enforcing $w_{\text{eff}}(0) \lesssim 10^{-5}$, $c_s^2(0) \lesssim 10^{-10}$, comoving sound horizon $r_{s,\phi}(0) = \int_0^1 [c\,c_s(a)/(a^2 H(a))]\,da \lesssim 0.016\text{ Mpc}$, and present-day Jeans wavenumber $k_J(0) = \sqrt{\frac{3}{2}\Omega_{m,0}}\,H_0/[c\,c_s(0)] \gtrsim 15.0\text{ Mpc}^{-1}$. The condensate tracks cold dark matter identically across all linear scales.
+\item \textit{Late-time acoustic thawing ($M_{\text{DBI}} \sim 0.30\text{--}0.55\text{ meV}$):} Because $c_s(a) \propto a^3$ and $w_{\text{eff}}(0) \propto M^4$ while $c_s^2(0) \propto M^8$, the condensate remains virtually cold at recombination ($z = 1100$: $c_s^2 \lesssim 5 \times 10^{-23}$) and throughout the high-redshift Lyman-$\alpha$ forest ($z = 3\text{--}4$: $k_J \sim 2\text{--}50\text{ Mpc}^{-1}$, with $k_J \sim 4\text{--}16\text{ Mpc}^{-1}$ across $M \approx 0.40\text{--}0.46\text{ meV}$ \cite{viel2013,irsic2017}), thawing rapidly only at $z \lesssim 1$ where $k_J(0)$ enters the $\sigma_8$ sensitivity window ($k \sim 0.03\text{--}0.2\text{ Mpc}^{-1}$). Above $M_{\text{DBI}} \approx 0.55\text{ meV}$, the steep $M^8$ scaling triggers rapid acoustic erasure of structure, creating a steep observational cutoff constrained directly in Section~\ref{sec:dbi_constraints}.
+\end{itemize}
+
+\section{Structural partition postulate and falsifiability}
+\label{sec:postulate}
+
+Whereas standard $\Lambda\text{CDM}$ treats the cold dark matter physical density $\omega_{\text{cdm}} \equiv \Omega_{\text{cdm}}h^2$ as an unconstrained parameter, $\Lambda\text{TSM}$ links the early-universe asymptotic condensate density $\omega_{\text{DBI,asym}}$ to the baryonic density $\omega_b$ via a single redshift-invariant phenomenological postulate:
+\begin{equation}
+\mathcal{R}_{4/3}^{\circ} \equiv \frac{\omega_{\text{DBI,asym}}}{\omega_b} = \frac{16}{3}\!\left(1 + \frac{1}{16\pi^2}\right) \approx 5.36710706
+\label{eq:ratio_exact}
+\end{equation}
+Formulated heuristically as a dimensionless partition ansatz combining $D^2/d = 16/3$ (in $D = 4$ spacetime and $d = 3$ spatial dimensions) with the standard four-dimensional isotropic phase-space factor $(4\pi)^{-2} = 1/(16\pi^2)$, Eq.~(\ref{eq:ratio_exact}) does not follow dynamically from the shift-symmetric DBI action of Section~\ref{sec:action} (where $a_*$ is a free integration constant). We therefore classify Eq.~(\ref{eq:ratio_exact}) explicitly as a unifying phenomenological ansatz rather than a first-principles quantum-field-theoretic derivation.
+
+Evaluated at the Planck~2018 reference baryonic density $\omega_b = 0.02237$ \cite{planck2018}, Eq.~(\ref{eq:ratio_exact}) predicts
+\begin{equation}
+\omega_{\text{DBI,asym}} = 5.36710706 \times 0.02237 = 0.120062
+\label{eq:omega_phantom_val}
+\end{equation}
+lying within $+0.052\%$ of the tabulated Planck~2018 CDM density ($\omega_{\text{cdm}} = 0.12000 \pm 0.00120$; $+0.24\sigma$ from the full correlated Planck+Commander MCMC ratio $5.3483 \pm 0.0768$ in Table~\ref{tab:cobaya_results}) and fixing $\Omega_{m,0} = (\omega_b + \omega_{\text{DBI,asym}})/h^2 = 0.31391$ at $H_0 = 67.36\text{ km s}^{-1}\text{ Mpc}^{-1}$ in the massless-neutrino reference ($0.31533$ including $\Sigma m_\nu = 0.06\text{ eV}$, $\omega_\nu \approx 0.000644$). Because Eq.~(\ref{eq:ratio_exact}) was formulated after the empirical ratio $\sim 5.36$ was known (introducing a look-elsewhere consideration), we report $\Delta\text{BIC}$ solely as a conditional metric on the postulated lock and pair it in Section~\ref{sec:param_counting} with a conservative empirical counting analysis that does not rely on Eq.~(\ref{eq:ratio_exact}) for parameter reduction. Scientifically, Eq.~(\ref{eq:ratio_exact}) carries two direct falsification axes: the zero-parameter cross-scale anchor $a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$ tested across five galactic archives in Part~I \cite{haimovich2026a}, and a direct cosmological test against subsequent DESI multi-year releases (DR2/DR3), Simons Observatory, and CMB-S4 determinations of $\omega_{\text{cdm}}/\omega_b$.
+
+\section{Covariant linear perturbation theory}
+\label{sec:perturbations}
+
+In the synchronous gauge implemented internally by \texttt{CLASS} \cite{lesgourgues2011,blas2011,ma1995}, $ds^2 = a^2(\tau)[-d\tau^2 + (\delta_{ij} + h_{ij})dx^i dx^j]$, exact separate covariant conservation (Eq.~\ref{eq:separate_conservation}) dictates the standard linear evolution equations for the baryonic fluid ($\delta_b, \theta_b$) coupled to photons ($\theta_\gamma$) via Thomson scattering ($R \equiv \frac{4\bar{\rho}_\gamma}{3\bar{\rho}_b}$, $\tau_c^{-1} = a n_e \sigma_T$):
+\begin{align}
+\delta_b' &= -\theta_b - \frac{1}{2}h' \label{eq:continuity_b} \\
+\theta_b' &= -\mathcal{H}\theta_b + c_{s,b}^2 k^2 \delta_b + R\tau_c^{-1}(\theta_\gamma - \theta_b) \label{eq:euler_b}
+\end{align}
+Because minimal coupling ($\delta\mathcal{L}_m/\delta\phi = 0$) forbids non-gravitational momentum exchange between $\phi$ and baryons, Eq.~(\ref{eq:euler_b}) contains zero phenomenological baryon-drag or elastic-scattering operators.
+
+For the shift-symmetric DBI condensate with arbitrary finite tension $M_{\text{DBI}} > 0$, exact barotropicity ($c_s^2 = c_a^2 = w_{\text{eff}}^2$, Eq.~\ref{eq:cs2}) guarantees $\delta P_\phi = c_s^2\,\delta\rho_\phi$ identically in every gauge; hence the non-adiabatic synchronous-frame term $-9\mathcal{H}^2(1+w_{\text{eff}})(c_s^2 - c_a^2)\,\theta_\phi/k^2$ vanishes identically, while $w_{\text{eff}}'/(1 + w_{\text{eff}}) = 3\mathcal{H}(w_{\text{eff}} - c_a^2)$ collapses the Euler drag coefficient to $-\mathcal{H}(1 - 3c_s^2)$, yielding the closed covariant fluid continuity and Euler system \cite{ma1995,garriga1999,ballesteros2010}:
+\begin{align}
+\delta_\phi' &= -(1 + w_{\text{eff}})\!\left(\theta_\phi + \frac{1}{2}h'\right) - 3\mathcal{H}\!\left(c_s^2 - w_{\text{eff}}\right)\delta_\phi \label{eq:continuity_phi} \\
+\theta_\phi' &= -\mathcal{H}(1 - 3c_s^2)\,\theta_\phi + \frac{c_s^2}{1 + w_{\text{eff}}}\,k^2 \delta_\phi \label{eq:euler_phi}
+\end{align}
+where $w_{\text{eff}}(a) = \gamma(a)^{-1}$ and $c_s^2(a) = \gamma(a)^{-2}$ are evaluated directly from Eqs.~(\ref{eq:w_eff})--(\ref{eq:cs2_exact}), and the fluid shear stress vanishes ($\sigma_\phi = 0$). Notably, the coefficient $(c_s^2 - w_{\text{eff}}) = -\gamma^{-1}(1 - \gamma^{-1}) < 0$ remains smooth and bounded across all epochs, while the pressure-gradient restoring term $c_s^2 k^2 \delta_\phi / (1 + w_{\text{eff}})$ in Eq.~(\ref{eq:euler_phi}) drives acoustic oscillations and Jeans suppression for modes with $k \gtrsim k_J(a) \equiv \sqrt{\frac{3}{2}\Omega_m(a)}\,aH(a)/[c\,c_s(a)]$.
+
+In the kinetically saturated limit ($M_{\text{DBI}} \to 0$, $u_0 \to \infty$), both $w_{\text{eff}} \to 0$ and $c_s^2 \to 0$ across all $z \ge 0$; Eq.~(\ref{eq:euler_phi}) admits the geodesic comoving solution $\theta_\phi = 0$, and Eq.~(\ref{eq:continuity_phi}) reduces identically to $\delta_\phi' = -\frac{1}{2}h'$. Consequently, the saturated $M_{\text{DBI}} \to 0$ limit of $\Lambda\text{TSM}$ is mathematically isomorphic to a nested five-parameter ($k = 5$) sub-model of $\Lambda\text{CDM}$ restricted to the hyperplane $\omega_{\text{cdm}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$, whereas $M_{\text{DBI}} > 0$ introduces genuine scale- and redshift-dependent acoustic dynamics governed by Eqs.~(\ref{eq:continuity_phi})--(\ref{eq:euler_phi}).
+
+\section{Implementation in \texttt{CLASS v3.4.0} and numerical fidelity audits}
+\label{sec:baseline}
+
+\subsection{Exact C implementation in \texttt{CLASS v3.4.0} and \texttt{HyRec2020}}
+\label{sec:class_impl}
+
+We implement both the saturated $k = 5$ lock and the exact finite-$M_{\text{DBI}}$ kinetic DBI dynamics natively inside \texttt{CLASS v3.4.0} (\texttt{classy-3.4.0.0}) \cite{lesgourgues2011,blas2011} (compact code excerpts in Appendix~\ref{app:A}; complete patched source files and unified \texttt{diff} archived on Zenodo and GitHub):
+\begin{itemize}
+\item \textit{Saturated $k = 5$ mode ($M_{\text{DBI}} \to 0$):} Because the kinetically saturated limit is isomorphic to the hyperplane $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$, the $k = 5$ \texttt{Cobaya} YAML suites enforce this lock algebraically via a derived parameter while leaving \texttt{source/perturbations.c} untouched. Equivalence against the exact finite-$M_{\text{DBI}}$ fluid patch in its saturated limit (\texttt{log10\_M\_meV = -3.0}, bare CDM reduced to a $10^{-10}$ gauge stub) is verified to ODE-solver precision by \texttt{00\_test\_classy\_consistency.py} and Part~B of Table~\ref{tab:audit_results}. Note for reproducibility archives: in the \texttt{Cobaya} chain and MAP files, the derived column labeled \texttt{omega\_cdm} reports the locked condensate asymptotic density $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$ for direct one-to-one comparison with $\Lambda\text{CDM}$.
+\item \textit{Exact finite-$M_{\text{DBI}}$ DBI fluid mode:} Controlled by the input parameter \texttt{log10\_M\_meV} ($> -50$, mapped in \texttt{Cobaya} from a linear sampled parameter $M_{\text{DBI}}$ in meV) via a dedicated \texttt{DBI} equation-of-state branch across \texttt{include/background.h}, \texttt{source/input.c}, \texttt{source/background.c}, \texttt{source/perturbations.c}, and \texttt{external/HyRec2020/wrap\_hyrec.c}. When active, \texttt{input.c} reduces bare particle CDM to a negligible synchronous-gauge numerical stub ($\Omega_{0,\text{cdm}} = 10^{-10}$), sets $u_0 = \omega_{\text{DBI,asym}}\,(\rho_{\text{crit},0}/h^2)/M_{\text{DBI}}^4$, disables the PPF approximation (\texttt{use\_ppf = \_FALSE\_}), and transfers $\Omega_{\text{asym}} = \Omega_{0,\text{cdm}}^{\text{in}} - 10^{-10}$ into the exact relativistic fluid density $\Omega_{0,\text{fld}} = \Omega_{\text{asym}}\,u_0/(\sqrt{1+u_0^2}+1)$. Inside \texttt{background.c} and \texttt{perturbations.c}, the \texttt{DBI} branch evaluates the exact cancellation-free $w_{\text{eff}}(a)$, $dw_{\text{eff}}/da = (3/a)w_{\text{eff}}(1-w_{\text{eff}}^2)$, and $\ln[\rho_\phi(a)/\rho_\phi(1)]$, enforces adiabatic initial conditions and exact barotropicity $c_s^2 = c_a^2 = w_{\text{eff}}^2$ ($\delta P_\phi = c_a^2\delta\rho_\phi$), and includes $\rho_\phi$ and $\delta_\phi$ in the total clustering matter density $\Omega_m$ (and \texttt{Omega0\_nfsm}) and perturbation $\delta_m$ (and hence in the \texttt{halofit} \cite{takahashi2012} nonlinear lensing potential). Because Planck CMB lensing peaks near $z \sim 2$, where $c_s^2(z) \propto (1+z)^{-6}$ is already suppressed by $\sim 10^{-3}$ relative to today, the resulting primary-probe upper bound on $M_{\text{DBI}}$ is insensitive to $z = 0$ \texttt{halofit} nonlinearities (Section~\ref{sec:roadmap_part3}).
+\item \textit{Recombination fidelity fix in \texttt{HyRec2020}:} Because \texttt{HyRec2020} \cite{lee2020hyrec} reads the early non-free-streaming matter density from \texttt{pba->Omega0\_nfsm} in \texttt{wrap\_hyrec.c} (which in unpatched \texttt{CLASS} omits the fluid component and, even with \texttt{Omega0\_fld} added, reflects the slightly thawed $z = 0$ density rather than the high-$z$ asymptotic dust density $\Omega_{\text{asym}}$), our patch reconstructs $\Omega_{\text{cb,rec}} = \Omega_{0,b} + \Omega_{0,\text{cdm}} + \Omega_{0,\text{fld}}/\texttt{frac0}$ inside \texttt{wrap\_hyrec.c} whenever the \texttt{DBI} branch is active, restoring exact recombination thermodynamics. When \texttt{log10\_M\_meV} is omitted, the \texttt{DBI} branch is bypassed completely, guaranteeing $100\%$ backward compatibility ($|\Delta\chi^2| < 10^{-4}$ vs.\ unpatched runs, within minimizer tolerance).
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{Baseline solver verification and finite-$M_{\text{DBI}}$ saturation convergence in \texttt{CLASS v3.4.0}. Top block: noiseless massless-neutrino benchmark ($\Sigma m_\nu = 0$, $\ell = 50\text{--}2500$ for $TT$, $\ell = 50\text{--}2000$ for $TE, EE$). Bottom block: exact finite-$M$ DBI module at $M_{\text{DBI}} = 10^{-3}\text{ meV}$ vs.\ saturated V11 MAP baseline ($\Sigma m_\nu = 0.06\text{ eV}$).}
+\vspace{0.06cm}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Observable / Cosmological Metric} & \textbf{Reference Baseline} & \textbf{$\Lambda\text{TSM}$ Implementation} & \textbf{Residual / Offset} \\
+\midrule
+\multicolumn{4}{l}{\textit{Part A: Saturated $\Lambda\text{TSM}$ ($k = 5$, $\Sigma m_\nu = 0$) vs.\ matched Planck~2018 $\Lambda\text{CDM}$ reference}} \\
+$\omega_{\text{cdm}}$ or $\omega_{\text{DBI,asym}}$ & $0.120000$ (Fitted) & $0.120062$ ($\mathcal{R}_{4/3}^{\circ}\,\omega_b$) & $+0.052\%$ ($0$ free dark params) \\
+CMB $D_\ell^{TT}$ / $D_\ell^{TE}$ / $D_\ell^{EE}$ Strict $1:1$ $R^2_{1:1}$ & $1.000000$ (Ref.) & $1.000000$ / $0.999999$ / $0.999999$ & Max $|\Delta D_\ell^{TT}| = 1.66\,\mu\text{K}^2$ ($-0.033\%$) \\
+Undiluted $2\times 2$ Wishart $\Delta\chi^2_W$ / Binned Knox $\chi^2$ & $0.0000$ (Ref.) & $0.1440$ / $0.1416$ ($211$ bins) & $0.0259\,\sigma/\text{bin}$ \\
+Linear Clustering $\sigma_8$ ($z=0, \Sigma m_\nu=0$) & $0.82302$ & $0.82329$ & $+0.033\%$ \\
+Sound Horizon $r_s(z_*)$ ($z_* = 1088.78$) / $100\,\theta_s$ & $144.5479\text{ Mpc}$ / $1.04037$ & $144.5320\text{ Mpc}$ / $1.04044$ & $-0.0110\%$ / $+0.0067\%$ \\
+BBN Expansion Deviation $\Delta H/H$ ($z=10^9$) & $0.00000\%$ (Ref.) & $0.00000\%$ & Global max $0.0217\%$ ($z\sim 10\text{--}100$) \\
+\midrule
+\multicolumn{4}{l}{\textit{Part B: Exact finite-$M$ DBI fluid module ($M_{\text{DBI}} = 10^{-3}\text{ meV}$) vs.\ saturated $\Lambda\text{TSM}$ V11 MAP ($\Sigma m_\nu = 0.06\text{ eV}$)}} \\
+Recombination / Drag Redshift $z_{\text{rec}}$ / $z_d$ & $1088.836181$ / $1059.700952$ & $1088.836185$ / $1059.700954$ & $+3.5\times 10^{-6}$ / $+1.6\times 10^{-6}$ \\
+Drag Sound Horizon $r_d$ / $100\,\theta_s$ & $147.266209\text{ Mpc}$ / $1.0419117$ & $147.266208\text{ Mpc}$ / $1.0419118$ & $-1.5\times 10^{-7}$ / $+7.4\times 10^{-8}$ \\
+Linear Clustering $\sigma_8$ / Matter Fraction $\Omega_{m,0}$ & $0.8137856$ / $0.3139431$ & $0.8137854$ / $0.3139431$ & $-2.6\times 10^{-7}$ / $-2.7\times 10^{-14}$ \\
+Full Joint Likelihood $\chi^2_{\text{tot}}$ ($M = 0.01\text{--}0.10\text{ meV}$) & $2429.4536$ & $2429.4474$ & $\Delta\chi^2 = -0.0062$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.08cm}\noindent\parbox{\textwidth}{\footnotesize\textit{Notes.} Both blocks report \texttt{CLASS}'s internal \texttt{100*theta\_s}. Part~A is evaluated at fixed Planck~2018 massless-neutrino parameters ($\omega_b = 0.02237, h = 0.6736, A_s = 2.100 \times 10^{-9}, n_s = 0.9649, \tau_{\text{reio}} = 0.0544, N_{\text{ur}} = 3.044$) \cite{planck2018}. Part~B is evaluated at the converged V11 MAP point ($H_0 = 67.4044, \omega_b = 0.022301, \omega_{\text{DBI,asym}} = 0.119691, A_s = 2.1168\times 10^{-9}, n_s = 0.96573, \tau_{\text{reio}} = 0.05923, \Sigma m_\nu = 0.06\text{ eV}$; the $0.15\%$ shift in $100\,\theta_s$ between blocks reflects $\Sigma m_\nu = 0$ vs.\ $0.06\text{ eV}$ and the MAP cosmology), confirming end-to-end fidelity across background, \texttt{HyRec2020}, perturbations, and \texttt{halofit} lensing.}
+\label{tab:audit_results}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.94\textwidth}{phantom_full_diagnostic}{phantom_full_diagnostic.png}
+\vspace{-0.10cm}
+\caption{Baseline solver verification in \texttt{CLASS v3.4.0} ($\Sigma m_\nu = 0$). Direct comparison between the matched \texttt{CLASS} Planck-parameter $\Lambda\text{CDM}$ reference spectra (black dashed curves) and the covariant 5-parameter $\Lambda\text{TSM}$ baseline ($\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b = 0.120062$, solid colored curves) across $D_\ell^{TT}$ (top left, $R^2_{1:1} = 1.000000$, undiluted Wishart $\Delta\chi^2_W = 0.1440$, max residual $-1.66\,\mu\text{K}^2$ at $\ell = 270$), $D_\ell^{TE}$ (top right, $R^2_{1:1} = 0.999999$), $D_\ell^{EE}$ (bottom left, $R^2_{1:1} = 0.999999$), and linear $P(k)$ at $z = 0$ (bottom right, $\sigma_8 = 0.8233$ vs.\ $0.8230$).}
+\label{fig:four_panel}
+\end{figure*}
+
+\subsection{Noiseless verification: BBN, CMB, \texorpdfstring{$M \to 0$}{M -> 0} limit, and Wishart audit}
+\label{sec:wishart_check}
+
+Table~\ref{tab:audit_results} and Figs.~\ref{fig:four_panel}--\ref{fig:bbn_proof} summarize our code-level numerical audits prior to real-sky sampling. Across $\ell \in [50, 2500]$ ($TT$), $\ell \in [50, 2000]$ ($TE, EE$), and $k \in [10^{-4}, 10^0]\text{ Mpc}^{-1}$ at fixed Planck~2018 massless-neutrino parameters (Part~A of Table~\ref{tab:audit_results}), the $+0.052\%$ shift between $\omega_{\text{DBI,asym}} = 0.120062$ and $\omega_{\text{cdm}} = 0.120000$ produces a maximum temperature residual of $-1.66\,\mu\text{K}^2$ ($-0.033\%$) at $\ell = 270$, an unweighted binned ($\Delta\ell = 30$, $211$ bins) Knox $\chi^2 = 0.1416$ ($0.0259\,\sigma/\text{bin}$), and $\sigma_8 = 0.82329$ vs.\ $0.82302$ ($+0.033\%$) \cite{eisenstein1998,hu2002}. Because $\rho_\phi \propto a^{-3}$ while radiation scales as $\rho_r \propto a^{-4}$, the condensate energy fraction at Big Bang Nucleosynthesis ($z = 10^9$, $T_\gamma \approx 0.24\text{ MeV}$ in the standard \texttt{CLASS} radiation background, and suppressed by a further factor of $\sim 3$ prior to $e^+e^-$ annihilation at $T \sim 1\text{ MeV}$) \cite{fields2020,cooke2018} is bounded to
+\begin{equation}
+\frac{\rho_\phi(z=10^9)}{\rho_r(z=10^9)} \approx \frac{a_{\text{BBN}}}{a_{\text{eq}}}\!\left(\frac{\omega_{\text{DBI,asym}}}{\omega_m}\right) \approx 2.9 \times 10^{-6}
+\label{eq:bbn_ratio}
+\end{equation}
+confirming $0.00000\%$ ($< 10^{-7}\%$) expansion-rate deviation $\Delta H/H$ at fixed $\omega_b$ at $z = 10^9$ and a global maximum of $0.0217\%$ near $z \sim 10\text{--}100$ (Fig.~\ref{fig:bbn_proof}), with zero dark-matter annihilation injection ($p_{\text{ann}} = 0$); in the joint real-likelihood fit (Table~\ref{tab:cobaya_results}), the inferred $\omega_b = 0.02230 \pm 0.00008$ remains fully consistent ($-0.14\sigma$) with primordial deuterium measurements ($\omega_b^{\text{BBN}} = 0.02235 \pm 0.00037$ \cite{cooke2018}).
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.92\textwidth}{phantom_bbn_expansion_proof}{phantom_bbn_expansion_proof.png}
+\vspace{-0.10cm}
+\caption{Early-universe Big Bang Nucleosynthesis (BBN) expansion verification ($z = 0 \to 10^9$, \texttt{CLASS v3.4.0}). Left: Cosmological expansion rate $H(z)$ for Planck~2018 $\Lambda\text{CDM}$ (black dashed) and covariant $\Lambda\text{TSM}$ (teal solid). Right: Fractional expansion deviation $\Delta H(z)/H_{\Lambda\text{CDM}}(z)$ in percent. At the BBN epoch ($z = 10^9$), the deviation is $0.00000\%$, and across $z \in [0, 10^9]$ it never exceeds $0.0217\%$, preserving primordial $^4\text{He}$ ($Y_p$) and deuterium ($\text{D/H}$) abundances.}
+\label{fig:bbn_proof}
+\end{figure*}
+
+Part~B of Table~\ref{tab:audit_results} verifies our finite-$M_{\text{DBI}}$ fluid implementation directly against the saturated baseline at the V11 MAP point: at $M_{\text{DBI}} = 10^{-3}\text{ meV}$, every observable matches to ODE-solver precision ($10^{-6}\text{--}10^{-14}$), with $z_{\text{rec}}$ agreeing to $3.5 \times 10^{-6}$, $r_d$ to $1.5 \times 10^{-7}\text{ Mpc}$, $\sigma_8$ to $2.6 \times 10^{-7}$, and $\Omega_{m,0}$ to $2.7 \times 10^{-14}$. Across the entire saturated plateau ($M_{\text{DBI}} \in [0.01, 0.10]\text{ meV}$), the full real-likelihood $\chi^2$ matches to $\Delta\chi^2 = -0.0062$ (with tiny numerical integrator fluctuations $\lesssim 0.09$ at $M \lesssim 0.001\text{ meV}$, nearly two orders of magnitude below the $95\%$ C.L. threshold $\Delta\chi^2 = 3.84$).
+
+Finally, as an independent foreground-free synthetic check, we audited the 5-parameter solver against the noiseless matched $\Lambda\text{CDM}$ spectrum using an exact undiluted $2\times 2$ $(T, E)$ Wishart likelihood \cite{hamimeche2008,knox1995,planck2018v} ($\ell \in [50, 2500]$, Planck Knox noise $f_{\text{sky}} = 0.65$, $\theta_{\text{FWHM}} = 5.5'$, $w_T^{-1/2} = 27\,\mu\text{K}\cdot\text{arcmin}$, $w_P^{-1/2} = 55\,\mu\text{K}\cdot\text{arcmin}$, plus a \texttt{SimAll} $\tau_{\text{reio}} = 0.0544 \pm 0.0073$ prior, where $\tilde{\mathbf{C}}_\ell$ and $\tilde{C}_\ell^{TT}$ denote the signal-plus-Knox-noise $(T, E)$ covariance matrix and $TT$ spectrum, respectively):
+\begin{equation}
+\begin{aligned}
+\Delta\chi^2_{\text{Wishart}} &= \sum\nolimits_{\ell=50}^{2000} (2\ell+1)f_{\text{sky}}\Bigl[\operatorname{Tr}\!\bigl((\tilde{\mathbf{C}}_\ell^{\text{mod}})^{-1}\tilde{\mathbf{C}}_\ell^{\text{ref}}\bigr) \\
+&\qquad\qquad\qquad\quad + \ln\!\frac{\det\tilde{\mathbf{C}}_\ell^{\text{mod}}}{\det\tilde{\mathbf{C}}_\ell^{\text{ref}}} - 2\Bigr] \\
+&\quad + \sum\nolimits_{\ell=2001}^{2500} (2\ell+1)f_{\text{sky}}\Bigl[\frac{\tilde{C}_\ell^{TT,\text{ref}}}{\tilde{C}_\ell^{TT,\text{mod}}} \\
+&\qquad\qquad\qquad\quad + \ln\!\frac{\tilde{C}_\ell^{TT,\text{mod}}}{\tilde{C}_\ell^{TT,\text{ref}}} - 1\Bigr]
+\end{aligned}
+\label{eq:wishart_chi2}
+\end{equation}
+Sampling $\{\omega_b, h, \ln(10^{10}A_s), n_s, \tau_{\text{reio}}\}$ via an affine-invariant ensemble sampler ($16$ walkers $\times$ $400$ steps, $N = 4{,}480$ post-burn-in samples, acceptance $55.1\%$, $\hat{R} \le 1.047$) \cite{goodman2010,foreman2013} recovers all parameters unbiasedly within $0.07\text{--}0.17\,\sigma_{\text{Planck}}$ ($\Delta\chi^2_{\text{Wishart}} = 0.1440$ at baseline and $0.1551$ at the finite-sample chain minimum), serving purely as a numerical consistency check prior to real-sky inference.
+
+\section{Real-likelihood \texttt{Cobaya} MCMC analysis (Full Planck~2018 + DESI BAO + Pantheon+)}
+\label{sec:cobaya}
+
+\subsection{Complete likelihood suite, priors, and convergence protocol}
+\label{sec:cobaya_protocol}
+
+To confront both the saturated ($k = 5$) and exact finite-tension ($k = 6$) $\Lambda\text{TSM}$ sectors with real cosmological observations (adopting the standard minimal neutrino mass $\Sigma m_\nu = 0.06\text{ eV}$, one massive eigenstate, $N_{\text{ur}} = 2.0308$, $N_{\text{eff}} = 3.044$), we execute a five-run Bayesian MCMC suite in \texttt{Cobaya} \cite{torrado2021,lewis2002} coupled to our patched \texttt{CLASS v3.4.0} solver. In particular, the CMB likelihood comprises the complete Planck~2018 temperature, polarization, and lensing likelihood suite:
+\begin{enumerate}
+\item High-$\ell$ foreground-marginalized \texttt{Plik\_lite} $TT+TE+EE$ ($613$ bandpowers, retaining $A_{\text{Planck}}$) \cite{planck2018v};
+\item Low-$\ell$ \texttt{Commander} $TT$ ($\ell = 2\text{--}29$, $28$ multipoles) \cite{planck2018v}, which directly probes the late-time Integrated Sachs--Wolfe (ISW) plateau where alternative dark-sector scalar models frequently fail;
+\item Low-$\ell$ \texttt{SROLL2} $EE$ polarization \cite{pagano2020};
+\item Planck~2018 CMB lensing ($9$ bandpowers) \cite{planck2018viii}.
+\end{enumerate}
+Because \texttt{SROLL2} carries an additive map-level normalization constant ($\sim 390$), only likelihood differences $\Delta\chi^2$ are physically meaningful; counting \texttt{SROLL2} as $1$ effective $\tau_{\text{reio}}$ datum versus $28$ multipoles yields $N_{\text{data}} = 651$ ($678$) for full Planck~2018 alone, and $N_{\text{data}} = 2{,}253$ ($2{,}280$) when combined with the official DESI 2024 (DR1) BAO likelihood ($12$ data points) \cite{adame2024} and Pantheon+ Type~Ia supernovae ($1{,}590$ Hubble-flow light curves) \cite{brout2022}.
+
+All runs adopt wide, uninformative flat priors on the baseline cosmological parameters $\{\omega_b, \omega_{\text{cdm}}, H_0, \ln(10^{10}A_s), n_s, \tau_{\text{reio}}\}$ (replacing $\omega_{\text{cdm}}$ by the derived lock $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$ in $\Lambda\text{TSM}$) together with the standard Planck calibration prior $A_{\text{Planck}} = 1.000 \pm 0.0025$ (common to every run and canceling in $\Delta k$). We evolve four independent MPI chains per run to Gelman--Rubin convergence ($R - 1 < 0.01$ on means and $R - 1 < 0.15$ on $95\%$ bounds, discarding $30\%$ burn-in and summarizing posteriors with \texttt{GetDist} \cite{gelman1992,lewis2019}) across five runs:
+\begin{itemize}
+\item \textit{Runs 1--2 (Planck~2018 + Commander):} $\Lambda\text{TSM}$ ($k = 5$, $R - 1 = 0.0096$) vs.\ $\Lambda\text{CDM}$ ($k = 6$, $R - 1 = 0.0085$).
+\item \textit{Runs 3--4 (Planck~2018 + Commander + DESI 2024 + Pantheon+):} $\Lambda\text{TSM}$ ($k = 5$, $R - 1 = 0.0056$) vs.\ $\Lambda\text{CDM}$ ($k = 6$, $R - 1 = 0.0039$).
+\item \textit{Run 5 (Joint dataset, finite-$M_{\text{DBI}}$ exact DBI, $k = 6$):} $\Lambda\text{TSM}$-DBI sampling $M_{\text{DBI}}$ freely alongside the five baseline parameters ($26{,}341$ accepted steps, $18{,}439$ post-burn-in, $R - 1 = 0.0082$ on means and $0.0909$ on $95\%$ bounds).
+\end{itemize}
+For Run~5, we deliberately adopt a \textit{flat linear prior} $M_{\text{DBI}} \in [10^{-4}, 1.2]\text{ meV}$ (analogous to Planck's linear prior on $\Sigma m_\nu \ge 0$), passing $\log_{10}(M_{\text{DBI}}/\text{meV})$ to \texttt{CLASS}. Unlike a logarithmic prior (whose $95\%$ upper bound shifts arbitrarily with the lower cutoff), the linear prior treats the physical dust-saturation boundary $M_{\text{DBI}} \to 0$ without volume-cutoff artifacts while avoiding the deep-desaturation regime ($M \gtrsim 1.7\text{ meV}$) already ruled out at $>10\sigma$.
+
+To eliminate stochastic chain-minimum noise in nested-model comparisons, we follow every converged MCMC run with deterministic maximum-a-posteriori optimization (\texttt{cobaya-run --minimize}) and evaluate standard information criteria \cite{akaike1974,schwarz1978,liddle2007,trotta2008}:
+\begin{equation}
+\begin{aligned}
+\Delta\chi^2_{\text{MAP}} &= \chi^2_{\text{MAP}}(\text{Model A}) - \chi^2_{\text{MAP}}(\text{Model B}), \\
+\Delta\text{AIC} &= \Delta\chi^2_{\text{MAP}} + 2\Delta k, \\
+\Delta\text{BIC} &= \Delta\chi^2_{\text{MAP}} + \Delta k\ln N_{\text{data}}
+\end{aligned}
+\label{eq:cobaya_aic_bic}
+\end{equation}
+
+\begin{table*}[t]
+\centering
+\caption{Five-run real-likelihood \texttt{Cobaya} MCMC posteriors and deterministic MAP model comparison (Full Planck~2018 including \texttt{Commander} low-$\ell$ $TT$, DESI 2024 BAO, and Pantheon+ SNe~Ia; $\Sigma m_\nu = 0.06\text{ eV}$).}
+\vspace{0.06cm}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Full Planck~2018 (+Commander, $N=651$)}} & \multicolumn{3}{c}{\textbf{Full Planck~2018 + DESI 2024 BAO + Pantheon+ SNe ($N=2{,}253$)}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-6}
+\textbf{Parameter / Metric} & \textbf{$\Lambda\text{TSM}$ ($k=5$)} & \textbf{$\Lambda\text{CDM}$ ($k=6$)} & \textbf{$\Lambda\text{TSM}$ ($k=5$)} & \textbf{$\Lambda\text{CDM}$ ($k=6$)} & \textbf{$\Lambda\text{TSM}$-DBI ($k=6$)} \\
+\midrule
+$\omega_b \equiv \Omega_b h^2$ & $0.02235 \pm 0.00008$ & $0.02238 \pm 0.00015$ & $0.02230 \pm 0.00008$ & $0.02247 \pm 0.00013$ & $0.02229 \pm 0.00008$ \\
+$\omega_{\text{DBI,asym}}$ (locked) / $\omega_{\text{cdm}}$ (fit)$^{\dagger}$ & $0.11997 \pm 0.00045$ & $0.11968 \pm 0.00117$ & $0.11967 \pm 0.00043$ & $0.11849 \pm 0.00083$ & $0.11965 \pm 0.00045$ \\
+Ratio $\omega_{\text{DBI,asym}}/\omega_b$ or $\omega_{\text{cdm}}/\omega_b$ & $5.3671$ (locked) & $5.3483 \pm 0.0768$ ($+0.24\sigma$) & $5.3671$ (locked) & $5.2745 \pm 0.0562$ ($+1.65\sigma$) & $5.3671$ (locked) \\
+$M_{\text{DBI}}$ [meV] & $\to 0$ (fixed) & --- & $\to 0$ (fixed) & --- & $< 0.513$ ($95\%$ C.L.) \\
+$H_0$ [$\text{km s}^{-1}\text{ Mpc}^{-1}$] & $67.33 \pm 0.12$ & $67.46 \pm 0.53$ & $67.42 \pm 0.12$ & $68.00 \pm 0.38$ & $67.42 \pm 0.12$ \\
+$\Omega_{m,0}$ (incl.\ $\Sigma m_\nu = 0.06\text{ eV}$) & $0.3154 \pm 0.0021$ & $0.3137 \pm 0.0072$ & $0.3138 \pm 0.0020$ & $0.3063 \pm 0.0050$ & $0.3132 \pm 0.0022$ \\
+$\ln(10^{10} A_s)$ & $3.0506 \pm 0.0114$ & $3.0514 \pm 0.0121$ & $3.0512 \pm 0.0116$ & $3.0544 \pm 0.0125$ & $3.0489 \pm 0.0118$ \\
+$n_s$ & $0.9647 \pm 0.0031$ & $0.9654 \pm 0.0040$ & $0.9655 \pm 0.0030$ & $0.9683 \pm 0.0036$ & $0.9654 \pm 0.0031$ \\
+$\tau_{\text{reio}}$ & $0.0579 \pm 0.0055$ & $0.0585 \pm 0.0060$ & $0.0585 \pm 0.0056$ & $0.0611 \pm 0.0062$ & $0.0576 \pm 0.0055$ \\
+$\sigma_8$ (derived, $\Sigma m_\nu = 0.06\text{ eV}$)$^{\ddagger}$ & $0.8134 \pm 0.0049$ & $0.8128 \pm 0.0055$ & $0.8132 \pm 0.0050$ & $0.8107 \pm 0.0053$ & $0.807^{+0.008}_{-0.079}$ \\
+$S_8 \equiv \sigma_8\sqrt{\Omega_{m,0}/0.3}$$^{\ddagger}$ & $0.8340 \pm 0.0061$ & $0.8311 \pm 0.0129$ & $0.8316 \pm 0.0060$ & $0.8191 \pm 0.0094$ & $0.825^{+0.010}_{-0.082}$ \\
+Sound Horizon $r_d$ [Mpc] & $147.14 \pm 0.21$ & $147.18 \pm 0.27$ & $147.28 \pm 0.20$ & $147.40 \pm 0.22$ & $147.29 \pm 0.21$ \\
+Derived $a_0 = cH_0/\mathcal{R}_{4/3}^{\circ}$ [$10^{-10}\text{ m s}^{-2}$] & $1.2187 \pm 0.0022$ & $1.2212 \pm 0.0096$ & $1.2204 \pm 0.0022$ & $1.2309 \pm 0.0069$ & $1.2205 \pm 0.0021$ \\
+\midrule
+Post-burn Samples / Gelman--Rubin $R - 1$ & $22{,}631$ / $0.0096$ & $17{,}638$ / $0.0085$ & $10{,}838$ / $0.0056$ & $17{,}051$ / $0.0039$ & $18{,}439$ / $0.0082$ \\
+MAP $\chi^2_{\text{MAP}}$ (\texttt{--minimize}): Total & $1005.13$ & $1005.00$ & $2429.45$ & $2426.98$ & $2428.25$ \\
+\quad CMB (\texttt{Plik} / \texttt{Cmd} $TT$ / \texttt{SROLL2} / lens) & $582.74$/$23.48$/$390.02$/$8.88$ & $582.65$/$23.43$/$390.12$/$8.79$ & $582.97$/$23.34$/$390.37$/$8.89$ & $584.64$/$22.80$/$390.41$/$8.85$ & $581.18$/$23.01$/$390.35$/$9.98$ \\
+\quad DESI 2024 BAO / Pantheon+ SNe & --- & --- & $20.03$ / $1403.87$ & $15.11$ / $1405.16$ & $19.85$ / $1403.89$ \\
+$\Delta\chi^2_{\text{MAP}}$ vs.\ $\Lambda\text{CDM}$ ($k=6$) & $+0.13$ & $0$ (Ref.) & $+2.48$ & $0$ (Ref.) & $+1.27$ \\
+$\Delta\text{AIC}$ vs.\ $\Lambda\text{CDM}$ ($k=6$) & $-1.87$ ($\Delta k=-1$) & $0$ (Ref.) & $+0.48$ ($\Delta k=-1$) & $0$ (Ref.) & $+1.27$ ($\Delta k=0$) \\
+$\Delta\text{BIC}$ vs.\ $\Lambda\text{CDM}$ ($k=6$, conditional) & $-6.35$ \textit{($-6.39$)} & $0$ (Ref.) & $-5.24$ \textit{($-5.26$)} & $0$ (Ref.) & $+1.27$ ($\Delta k=0$) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.08cm}\noindent\parbox{\textwidth}{\footnotesize\textit{Notes.} All five suites ran to Gelman--Rubin convergence ($R - 1 < 0.01$, $30\%$ burn-in discarded) using patched \texttt{CLASS v3.4.0} and \texttt{GetDist} \cite{lewis2019}. Sub-component sums and $\Delta\chi^2$ differences are computed from unrounded values. $^{\dagger}$In the archived \texttt{Cobaya} output files, the derived column named \texttt{omega\_cdm} reports the locked condensate asymptotic density $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$ for direct comparison while bare particle CDM vanishes in the physical model. $^{\ddagger}$Because Run~5 has a strongly skewed one-sided lower tail in $(M_{\text{DBI}}, S_8)$, we report weighted medians with $68\%$ equal-tailed intervals (one-tail $95\%$ lower bounds: $\sigma_8 > 0.603$, $S_8 > 0.616$; posterior means $\sigma_8 = 0.774 \pm 0.081$, $S_8 = 0.791 \pm 0.084$ reflect the linear-$M_{\text{DBI}}$ prior volume). Parenthetical $\Delta\text{BIC}$ values correspond to counting all $28$ \texttt{SROLL2} multipoles ($N = 678$ and $2{,}280$); negative $\Delta\text{BIC}$ values for $k = 5$ are conditional on the postulated lock (Section~\ref{sec:param_counting}). Comparing $\Lambda\text{TSM}$-DBI ($k = 6$) against saturated $\Lambda\text{TSM}$ ($k = 5$, $\Delta k = +1$) gives $\Delta\chi^2_{\text{MAP}} = -1.21$, $\Delta\text{AIC} = +0.79$, and $\Delta\text{BIC} = +6.51$ (MAP at $M_{\text{DBI}} = 0.459\text{ meV}$, $S_8 = 0.715$).}
+\label{tab:cobaya_results}
+\end{table*}
+
+\subsection{Saturated five-parameter baseline (\texorpdfstring{$k = 5$}{k = 5}) and interpretive scope of \texorpdfstring{$\Delta k$}{Delta k}}
+\label{sec:param_counting}
+
+Table~\ref{tab:cobaya_results} and Figs.~\ref{fig:cobaya_triangle}--\ref{fig:cobaya_ratio} present the complete five-run results. On full Planck~2018 alone (explicitly including \texttt{Commander} low-$\ell$ $TT$), free 6-parameter $\Lambda\text{CDM}$ recovers $\omega_{\text{cdm}}/\omega_b = 5.3483 \pm 0.0768$, sitting just $+0.24\sigma$ from the rigid lock $\mathcal{R}_{4/3}^{\circ} = 5.36710706$ (Fig.~\ref{fig:cobaya_ratio}). Deterministic MAP optimization yields $\chi^2_{\text{MAP}} = 1005.13$ vs.\ $1005.00$ ($\Delta\chi^2_{\text{MAP}} = +0.13$), with the individual CMB components agreeing to sub-tenth precision: \texttt{Plik\_lite} $+0.09$, \texttt{Commander} low-$\ell$ $TT$ $+0.05$ ($23.48$ vs.\ $23.43$, confirming no late-ISW anomaly), \texttt{SROLL2} $EE$ $-0.10$, and lensing $+0.09$. Freezing one degree of freedom along the geometric $\omega_{\text{cdm}}$--$H_0$ degeneracy valley at fixed acoustic scale $\theta_*$ narrows marginalized uncertainties by $4.28\times$ in $H_0$ and $a_0$ ($67.33 \pm 0.12$ vs.\ $67.46 \pm 0.53\text{ km s}^{-1}\text{ Mpc}^{-1}$), $3.41\times$ in $\Omega_{m,0}$ ($0.3154 \pm 0.0021$ vs.\ $0.3137 \pm 0.0072$), and $2.10\times$ in $S_8$, yielding $\Delta\text{AIC} = -1.87$ and conditional $\Delta\text{BIC} = -6.35$ ($-6.39$ for $N = 678$).
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.95\textwidth}{fig_v11_cmd_full_triangle}{fig_v11_cmd_full_triangle.png}
+\vspace{-0.10cm}
+\caption{Full real-likelihood \texttt{Cobaya} marginalized posterior contours ($\Lambda\text{TSM}$ $k = 5$ vs.\ $\Lambda\text{CDM}$ $k = 6$, complete Planck~2018 including \texttt{Commander} low-$\ell$ $TT$ + DESI 2024 BAO + Pantheon+ SNe). \texttt{GetDist} $68\%$ and $95\%$ credible contours across $\{H_0, \Omega_{m,0}, \omega_b, \sigma_8, S_8, a_0\}$. Locking $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$ projects the posterior onto a 1D slice across the geometric $\omega_{\text{cdm}}$--$H_0$ degeneracy valley, narrowing $H_0$ and $\Omega_{m,0}$ uncertainties by $3.20\times$ and $2.49\times$ while remaining inside the $95\%$ contour of 6-parameter $\Lambda\text{CDM}$.}
+\label{fig:cobaya_triangle}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.80\textwidth}{fig4_v11_partition_lock}{fig4_v11_partition_lock.png}
+\vspace{-0.10cm}
+\caption{Direct observational test of the $\Lambda\text{TSM}$ partition lock ($\mathcal{R}_{4/3}^{\circ} = 5.36710706$) with complete Planck~2018 (\texttt{Commander} included). Marginalized 1D posteriors of the unconstrained ratio $\omega_{\text{cdm}}/\omega_b$ in 6-parameter $\Lambda\text{CDM}$ for full Planck~2018 alone ($5.3483 \pm 0.0768$, $+0.24\sigma$ from the rigid lock; blue curve) and joint Planck~2018 + DESI 2024 BAO + Pantheon+ ($5.2745 \pm 0.0562$, $+1.65\sigma$ pull driven by DESI BAO; purple curve), compared against the zero-freedom $\Lambda\text{TSM}$ prediction (crimson dashed line).}
+\label{fig:cobaya_ratio}
+\end{figure*}
+
+On the joint Planck~2018 + DESI 2024 BAO + Pantheon+ dataset ($N = 2{,}253$), DESI BAO pulls unconstrained $\Lambda\text{CDM}$ toward lower $\Omega_{m,0} = 0.3063 \pm 0.0050$ and higher $H_0 = 68.00 \pm 0.38\text{ km s}^{-1}\text{ Mpc}^{-1}$, shifting the empirical dark-to-baryon ratio to $\omega_{\text{cdm}}/\omega_b = 5.2745 \pm 0.0562$, a moderate $+1.65\sigma$ offset from $5.3671$ (Fig.~\ref{fig:cobaya_ratio}). Deterministic MAP optimization yields $\Delta\chi^2_{\text{MAP}} = +2.48$ ($2429.45$ vs.\ $2426.98$), maintaining statistical AIC parity ($\Delta\text{AIC} = +0.48$, $|\Delta\text{AIC}| < 2$) and conditional $\Delta\text{BIC} = -5.24$ ($-5.26$ for $N = 2{,}280$). Notably, the likelihood-by-likelihood breakdown reveals that locked $\Lambda\text{TSM}$ actually \textit{outperforms} $\Lambda\text{CDM}$ on both the full Planck~2018 CMB ($1005.56$ vs.\ $1006.71$, $\Delta\chi^2_{\text{CMB}} = -1.15$, driven by $-1.67$ in high-$\ell$ \texttt{Plik\_lite}) and Pantheon+ SNe~Ia ($1403.87$ vs.\ $1405.16$, $\Delta\chi^2_{\text{SN}} = -1.29$), with the entire positive penalty arising exclusively from DESI 2024 BAO ($20.03$ vs.\ $15.11$, $\Delta\chi^2_{\text{BAO}} = +4.91$).
+
+In the saturated ($c_s^2 \to 0$) limit, however, locking $\omega_{\text{DBI,asym}}/\omega_b$ also increases late-universe tensions: preventing DESI from pulling $H_0$ upward raises the Hubble tension against SH0ES ($73.04 \pm 1.04\text{ km s}^{-1}\text{ Mpc}^{-1}$ \cite{riess2022}) from $4.55\sigma$ ($\Lambda\text{CDM}$) to $5.37\sigma$ in the joint fit ($4.78\sigma \to 5.46\sigma$ on Planck alone), and raises $S_8$ from $0.8191 \pm 0.0094$ to $0.8316 \pm 0.0060$, increasing tension with DES~Y3 ($S_8 = 0.776 \pm 0.017$ \cite{abbott2022des}) from $2.22\sigma$ to $3.08\sigma$.
+
+\medskip
+\noindent\textit{Interpretive Scope of Parameter Counting ($\Delta k$):} The information-criterion preference reported above ($\Delta\text{BIC} = -6.35$ on full Planck~2018 and $-5.24$ on Planck + DESI + Pantheon+) reflects the \textit{a priori} counting ($\Delta k = -1$) in which the dark-to-baryon partition $\mathcal{R}_{4/3}^{\circ} = \frac{16}{3}(1 + \frac{1}{16\pi^2}) \approx 5.3671$ is fixed prior to confronting cosmological likelihoods. For a reader who remains agnostic regarding the first-principles origin of this numerical value, and instead treats $\mathcal{R} \equiv \omega_{\text{DBI,asym}}/\omega_b$ as an empirically inferred cosmological parameter to avoid any risk of post-hoc data peeking, the cosmological sector alone carries the same parameter count as $\Lambda\text{CDM}$ ($\Delta k_{\text{CMB}} = 0$), yielding statistical parity ($\Delta\chi^2_{\text{MAP}} = +0.13$ on CMB, $+2.48$ joint). Even under this conservative empirical interpretation, however, the framework retains a net parameter reduction ($\Delta k_{\text{joint}} = -1$) across the joint cosmological and galactic datasets: fixing the galactic acceleration threshold via $a_0(z) = cH(z)/\mathcal{R}$ eliminates $a_0$ as an independent phenomenological parameter ($6$ global parameters versus $7$ for $\Lambda\text{CDM}$ augmented by an independent radial acceleration scale), rendering the cross-scale test falsifiable independently of any geometric ansatz for $\mathcal{R}$.
+
+\subsection{Finite-tension DBI constraints (\texorpdfstring{$M_{\text{DBI}}$}{M\_DBI} free) and late-time \texorpdfstring{$S_8$}{S\_8} thawing}
+\label{sec:dbi_constraints}
+
+To test the genuine non-dust dynamics of Eqs.~(\ref{eq:rho_scaling})--(\ref{eq:cs2_exact}) and Eqs.~(\ref{eq:continuity_phi})--(\ref{eq:euler_phi}) directly against full-sky data, we first performed a 13-point fixed-MAP Boltzmann sweep across $M_{\text{DBI}} \in [10^{-3}, 1.0]\text{ meV}$ and then executed the converged 6-parameter MCMC suite (Run~5, Table~\ref{tab:cobaya_results}) marginalizing freely over $M_{\text{DBI}} \in [10^{-4}, 1.2]\text{ meV}$ alongside all five baseline parameters and $A_{\text{Planck}}$. Table~\ref{tab:dbi_scales} and Fig.~\ref{fig:dbi_constraints} present the resulting physical scales, power-spectrum transfer suppression, and marginalized $(M_{\text{DBI}}, S_8)$ constraints.
+
+\begin{table*}[t]
+\centering
+\caption{Physical acoustic scales and clustering signatures of the exact kinetic DBI condensate across benchmark values of $M_{\text{DBI}}$ (evaluated at the converged joint posterior cosmology: $H_0 = 67.42\text{ km s}^{-1}\text{ Mpc}^{-1}$, $\Omega_{m,0} = 0.3132$, $\omega_{\text{DBI,asym}} = 0.11965$).}
+\vspace{0.06cm}
+\footnotesize
+\setlength{\tabcolsep}{5.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+\textbf{Regime / Benchmark} & \textbf{$M_{\text{DBI}}$ [meV]} & \textbf{$u_0 = a_*^3$} & \textbf{$w_{0,\text{DBI}}$} & \textbf{$c_{s,0}^2$} & \textbf{$r_{s,\phi}(0)$ [Mpc]} & \textbf{$k_J(0)$ [$\text{Mpc}^{-1}$]} & \textbf{$k_J(z=3\text{--}4)$ [$\text{Mpc}^{-1}$]} & \textbf{$S_8$ (Fixed MAP / Run~5)} \\
+\midrule
+Saturated Dust Limit & $\le 0.100$ & $\ge 9.69\times 10^4$ & $\le 1.03\times 10^{-5}$ & $\le 1.07\times 10^{-10}$ & $\le 0.016$ & $\ge 15.0$ & $\ge 1.9\text{--}4.2\times 10^3$ & $0.832$ (fixed) \\
+$68\%$ C.L. Upper Bound & $0.357$ & $596$ & $1.68\times 10^{-3}$ & $2.82\times 10^{-6}$ & $2.67$ & $0.092$ & $11.8\text{--}25.7$ & $\approx 0.810$ \\
+$S_8$-Alleviation Window & $0.400$ & $378$ & $2.64\times 10^{-3}$ & $6.98\times 10^{-6}$ & $4.20$ & $0.058$ & $7.47\text{--}16.3$ & $\approx 0.790$ (DES/KiDS band) \\
+Joint MAP Best-Fit & $0.459$ & $218$ & $4.59\times 10^{-3}$ & $2.11\times 10^{-5}$ & $7.30$ & $0.034$ & $4.30\text{--}9.39$ & $0.715$ ($\chi^2 = 2428.25$) \\
+$95\%$ C.L. Upper Bound & $0.513$ & $139$ & $7.17\times 10^{-3}$ & $5.14\times 10^{-5}$ & $11.40$ & $0.022$ & $2.75\text{--}6.01$ & $\approx 0.625$ ($\Delta\chi^2 \approx +2.1$) \\
+Ruled Out ($>3\sigma$) & $0.708$ & $38.6$ & $2.59\times 10^{-2}$ & $6.72\times 10^{-4}$ & $41.1$ & $0.006$ & $0.76\text{--}1.66$ & $0.256$ ($\Delta\chi^2 = +9.8$) \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.08cm}\noindent\parbox{\textwidth}{\footnotesize\textit{Notes.} Exact one-tail marginalized upper bounds from Run~5 (linear flat prior $M_{\text{DBI}} \in [10^{-4}, 1.2]\text{ meV}$, $R - 1 = 0.0082$): $M_{\text{DBI}} < 0.357\text{ meV}$ ($68\%$ C.L.), $M_{\text{DBI}} < 0.513\text{ meV}$ ($95\%$ C.L.), and $M_{\text{DBI}} < 0.608\text{ meV}$ ($99\%$ C.L.), identically from weighted quantiles and \texttt{GetDist}. Corresponding $95\%$ C.L. bounds are $w_{0,\text{DBI}} < 7.17\times 10^{-3}$ and $c_{s,0}^2 < 5.14\times 10^{-5}$.}
+\label{tab:dbi_scales}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.96\textwidth}{fig5_v11_dbi_constraints}{fig5_v11_dbi_constraints.jpg}
+\vspace{-0.10cm}
+\caption{Exact finite-$M_{\text{DBI}}$ cosmological dynamics and joint MCMC constraints (Run~5, complete Planck~2018 + DESI 2024 BAO + Pantheon+). \textit{Left (a):} Linear matter power spectrum transfer ratio $P_{\text{DBI}}(k, z=0)/P_{\text{sat}}(k, z=0)$ computed natively in patched \texttt{CLASS v3.4.0} across representative values of $M_{\text{DBI}}$, highlighting the $\sigma_8$ sensitivity band ($k \approx 0.1\text{--}0.3\text{ Mpc}^{-1}$); the mild $1\text{--}4\%$ excess at $k \lesssim 10^{-2}\text{ Mpc}^{-1}$ for $M \gtrsim 0.5\text{ meV}$ reflects the synchronous-gauge super-horizon response to finite $w_{\text{eff}}(0) > 0$. \textit{Right (b):} Marginalized $68\%$ and $95\%$ 2D credible contours in the $(M_{\text{DBI}}, S_8)$ plane from Run~5, showing the $95\%$ C.L. upper limit $M_{\text{DBI}} < 0.513\text{ meV}$ (red dashed line), the deterministic MAP point ($M_{\text{DBI}} = 0.459\text{ meV}, S_8 = 0.715$; gold star), and the intersection of the late-thawing trajectory ($M_{\text{DBI}} \approx 0.38\text{--}0.43\text{ meV}$) with weak-lensing bands from DES~Y3 ($0.776 \pm 0.017$, green) \cite{abbott2022des} and KiDS-1000 ($0.759^{+0.024}_{-0.021}$, orange) \cite{asgari2021kids}.}
+\label{fig:dbi_constraints}
+\end{figure*}
+
+Four key findings emerge from Run~5 and Fig.~\ref{fig:dbi_constraints}:
+\begin{enumerate}
+\item \textit{Direct cosmological bound on $M_{\text{DBI}}$:} Both weighted chain quantiles and \texttt{GetDist} confidence limits yield an identical one-tail upper limit of
+\begin{equation}
+M_{\text{DBI}} < 0.513\text{ meV} \quad (95\%\text{ C.L.})
+\label{eq:M_95_result}
+\end{equation}
+($< 0.357\text{ meV}$ at $68\%$ C.L. and $< 0.608\text{ meV}$ at $99\%$ C.L.), translating directly to present-day fluid bounds $w_{0,\text{DBI}} < 7.17 \times 10^{-3}$ and $c_{s,0}^2 < 5.14 \times 10^{-5}$ ($95\%$ C.L.). Because $\Delta\chi^2$ rises steeply once $c_s^2(0) \propto M^8$ enters the clustering window ($\Delta\chi^2 = +9.8$ by $M = 0.708\text{ meV}$, Table~\ref{tab:dbi_scales}), the $\sim 0.5\text{ meV}$ cutoff is governed by the likelihood cliff rather than the choice of linear prior in $M_{\text{DBI}}$. Moreover, because $c_s^2(a) \propto a^6$ is strongly suppressed at recombination and intermediate redshifts, the present-day sound-speed bound is looser than constant-$c_s^2$ generalized dark matter constraints ($c_s^2 \lesssim 10^{-6}$ \cite{kunz2016}) while remaining compatible with time-binned dark-matter equation-of-state bounds ($|w_{\text{dm}}| \lesssim 10^{-3}\text{--}10^{-2}$ \cite{kopp2018}). Physically, Eq.~(\ref{eq:M_95_result}) establishes that the DBI tension scale must lie at least a factor of $\sim 4.4$ below the vacuum energy density scale $\rho_\Lambda^{1/4} \equiv [\Lambda/(8\pi G)]^{1/4} \approx 2.24\text{ meV}$, separating the condensate from unified dark-sector models ruled out by large sound speeds.
+\item \textit{Background rigidity preserved:} Opening $M_{\text{DBI}}$ leaves the background expansion essentially invariant ($H_0 = 67.42 \pm 0.12\text{ km s}^{-1}\text{ Mpc}^{-1}$, $r_d = 147.29 \pm 0.21\text{ Mpc}$, and $a_0(0) = (1.2205 \pm 0.0021) \times 10^{-10}\text{ m s}^{-2}$, shifting by $< 0.01\%$ and staying within $+0.09\%$ of Part~I), while $\Omega_{m,0}$ edges down by $-0.0006$ to $0.3132 \pm 0.0022$ owing to the small late-time $\Omega_{\phi,0} < \Omega_{\text{DBI,asym}}$ factor in Eq.~(\ref{eq:rho_scaling}).
+\item \textit{Late-time $S_8$ alleviation window:} Along the flat posterior plateau from $M_{\text{DBI}} = 0$ to $\sim 0.46\text{ meV}$, the deterministic MAP lands at $M_{\text{DBI}} = 0.459\text{ meV}$ ($\chi^2_{\text{MAP}} = 2428.25$, improving by $\Delta\chi^2 = -1.21$ over saturated $k = 5$, driven by $-1.79$ in high-$\ell$ \texttt{Plik\_lite} and $-0.33$ in \texttt{Commander} low-$\ell$ $TT$, partially offset by $+1.09$ in CMB lensing). Relative to 6-parameter $\Lambda\text{CDM}$ ($\Delta k = 0$), $\Lambda\text{TSM}$-DBI closes half the total gap ($\Delta\chi^2_{\text{MAP}} = +1.27$) while outperforming $\Lambda\text{CDM}$ on both CMB ($-2.20$) and Pantheon+ ($-1.27$). Critically, $\Delta\chi^2 = -1.21$ for one extra parameter ($\Delta\text{AIC} = +0.79$, $\Delta\text{BIC} = +6.51$ vs.\ $k = 5$) is \textit{not} a statistically significant detection of $M_{\text{DBI}} > 0$; Planck + DESI + Pantheon+ alone are fully consistent with $M_{\text{DBI}} = 0$. Accordingly, because the $(M_{\text{DBI}}, S_8)$ posterior is strongly skewed by the cutoff at $M_{\text{DBI}} \gtrsim 0.35\text{ meV}$, the marginalized median remains close to the saturated baseline ($S_8 = 0.825^{+0.010}_{-0.082}$, $68\%$ C.I.; $S_8 > 0.616$ at $95\%$ C.L.), whereas the lower tail pulls the posterior mean to $0.791 \pm 0.084$ (a linear-$M_{\text{DBI}}$ prior-volume effect rather than a data preference for $M_{\text{DBI}} > 0$). Rather, Fig.~\ref{fig:dbi_constraints}(b) demonstrates that late-time DBI thawing ($M_{\text{DBI}} \approx 0.35\text{--}0.43\text{ meV}$) smoothly lowers $S_8$ from $0.832$ straight through the DES~Y3 ($0.776 \pm 0.017$) and KiDS-1000 ($0.759^{+0.024}_{-0.021}$) bands without degrading the total CMB likelihood.
+\item \textit{Compatibility with Lyman-$\alpha$ forest scales:} Unlike warm or ultralight (fuzzy) dark matter models, where suppressing $S_8$ at $z = 0$ destroys small-scale power at high redshift \cite{viel2013,irsic2017}, the steep $c_s(a) \propto a^3$ thawing keeps the Jeans wavenumber at $k_J(z = 3\text{--}4) \approx 7.5\text{--}16.3\text{ Mpc}^{-1}$ for $M_{\text{DBI}} = 0.40\text{ meV}$ (Table~\ref{tab:dbi_scales}), well above the linear scales probed by the Lyman-$\alpha$ forest.
+\end{enumerate}
+
+\section{Cross-scale link to Part~I, falsifiable predictions, and open theoretical problems}
+\label{sec:discussion}
+
+\subsection{Cross-scale link to galactic dynamics: \texorpdfstring{$a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$}{a\_0(z) = cH(z)/R\_4/3\^o}}
+\label{sec:bridge_part1}
+
+The same redshift-invariant ratio $\mathcal{R}_{4/3}^{\circ} \approx 5.36710706$ and expansion history $H(z) = H_0\sqrt{\Omega_{m,0}(1+z)^3 + \Omega_\Lambda}$ ($z \ll z_{\text{eq}}$) constrained here anchor the galactic acceleration scale evaluated in Part~I \cite{haimovich2026a} without additional free parameters:
+\begin{align}
+a_0(0) &= \frac{cH_0}{\mathcal{R}_{4/3}^{\circ}} = 1.2194 \times 10^{-10}\text{ m s}^{-2} \quad (\text{Part~I ref.}) \label{eq:a0_part2} \\
+a_0(z) &= \frac{cH(z)}{\mathcal{R}_{4/3}^{\circ}} = a_0(0)\sqrt{\Omega_{m,0}(1+z)^3 + \Omega_\Lambda} \label{eq:a0_z_part2}
+\end{align}
+All three converged $\Lambda\text{TSM}$ suites in Table~\ref{tab:cobaya_results} agree with Eq.~(\ref{eq:a0_part2}) to better than $0.1\%$: $(1.2187 \pm 0.0022)\times 10^{-10}\text{ m s}^{-2}$ ($-0.05\%$) on full Planck~2018, $(1.2204 \pm 0.0022)\times 10^{-10}\text{ m s}^{-2}$ ($+0.08\%$) on the joint $k = 5$ suite, and $(1.2205 \pm 0.0021)\times 10^{-10}\text{ m s}^{-2}$ ($+0.09\%$) with $M_{\text{DBI}}$ free (all within $+1.7\%$ of the local RAR scale $g_\dagger = 1.20 \times 10^{-10}\text{ m s}^{-2}$ \cite{mcgaugh2016}). Moreover, even at the $95\%$ C.L. upper limit $M_{\text{DBI}} = 0.513\text{ meV}$, the finite-tension DBI expansion history $H(z)$ and acceleration scale $a_0(z)$ across $0 \le z \le 1.50$ deviate from the Part~I baseline by less than $0.10\%$, leaving all five galactic analyses quantitatively invariant.
+
+Coupled to $\nu(y) = [1 - \exp(-\sqrt{y})]^{-1}$ ($y \equiv g_{\text{bar}}/a_0(z)$) without per-galaxy halo parameters, Part~I \cite{haimovich2026a} tests Eqs.~(\ref{eq:a0_part2})--(\ref{eq:a0_z_part2}) across five archives ($0 \le z \le 1.50$). On $N = 1{,}095$ Euclid DR1 ECLIPSE Grade-A strong lenses \cite{nersesian2026,lines2026}, dynamic $a_0(z_d)$ reduces geometrically impossible failures relative to static MOND by $23.1\%$ overall ($29.8\%$ vs.\ $38.7\%$) and $50\%$ at $z_d \ge 0.70$ (paired forward Monte Carlo stress tests confirming $-31\%$ to $-45\%$ at $>5\sigma$), while isolating a low-$z$ group-scale excess ($\theta_E \ge 1.3''$). On MUSE-DARK III intermediate-$z$ disks ($0.33 < z < 1.44$, $N = 79$) \cite{ciocan2026iii}, $a_0(z)$ matches the $z \sim 1$ MOND/RAR inference within $0.4\text{--}1.6\%$ and fits the 4-bin DC14 evolution under a $0.10\text{ dex}$ shared calibration prior ($\chi^2 = 4.37, p = 0.359$ vs.\ $p < 10^{-6}$ static). At low redshift, exact line-of-sight integration on SLACS ($N = 110$, Jaffe $\gamma = 2.0$) \cite{bolton2008,auger2009,shu2017} yields $R^2_{1:1} = 0.8103$ on SLACS~IX ($N = 70$) and $0.8090$ combined (noting IMF sensitivity on lower-dispersion S4TM, $N = 40$), while locally unscaled $a_0(0)$ yields a SPARC RAR scatter of $0.1797\text{ dex}$ ($0.1558\text{ dex}$ for $Q = 1$, $N = 93$), a direct-distance BTFR scatter of $0.0547\text{ dex}$ ($R^2_{1:1} = 0.8832$, $N = 57$) \cite{lelli2016}, and reduces LVDB classical dwarf spheroidal velocity-dispersion RMS from $0.7246\text{ dex}$ to $0.1634\text{ dex}$ overall ($N = 36$, zero projected axis-ratio trend $\rho = -0.005, p = 0.98$), from $0.7173\text{ dex}$ to $0.1600\text{ dex}$ in external dSphs ($N = 24$), and to $0.1297\text{ dex}$ in isolated field dwarfs ($N = 14$) \cite{wolf2010,pace2025}.
+
+\subsection{Near-term falsifiable predictions}
+\label{sec:predictions}
+
+Fixing both $\omega_{\text{DBI,asym}}/\omega_b = \mathcal{R}_{4/3}^{\circ}$ and $a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$ alongside the exact finite-$M_{\text{DBI}}$ window yields five near-term tests:
+\begin{enumerate}
+\item \textit{Cosmological ratio test:} Subsequent DESI multi-year releases (DR2/DR3), Simons Observatory, and CMB-S4 will tighten $\omega_{\text{cdm}}/\omega_b$ around the current $+1.65\sigma$ DESI DR1 pull ($5.2745 \pm 0.0562$; Fig.~\ref{fig:cobaya_ratio}); reaching $\sigma \lesssim 0.025$ near $5.27$ will reject Eq.~(\ref{eq:ratio_exact}) beyond $3\sigma$.
+\item \textit{Direct weak-lensing test of $M_{\text{DBI}}$:} Adding full cosmic-shear likelihoods (DES~Y3, KiDS-1000, HSC, and Euclid) to our patched \texttt{CLASS} solver will immediately distinguish between saturated dust ($M_{\text{DBI}} \to 0$) and a two-sided preference inside the late-thawing window $M_{\text{DBI}} \approx 0.35\text{--}0.43\text{ meV}$ (Fig.~\ref{fig:dbi_constraints}b).
+\item \textit{Euclid \& Roman strong-lens spectroscopy:} Spectroscopic source-redshift follow-up of the $15{,}072$ Grade~A/B Euclid DR1 ECLIPSE lenses \cite{nersesian2026,lines2026} and Roman surveys will separate NFW halos \cite{navarro1997}, static $cH_0/(2\pi)$, static $cH_0/\mathcal{R}_{4/3}^{\circ}$, and evolving $a_0(z_d)$.
+\item \textit{High-redshift BTFR evolution:} JWST and ALMA kinematics of low-surface-brightness disks at $z > 2$ directly test $V_\infty(z) = [GM_{\text{bar}}a_0(z)]^{1/4} \propto [E(z)]^{1/4}$ from Eq.~(\ref{eq:a0_z_part2}).
+\item \textit{External Field Effect (EFE, galactic sector):} Euclid galaxy--galaxy weak lensing in dense versus isolated environments and Gaia~DR4 wide-binary kinematics will test environmental screening in the companion galactic/nonlinear completion (Parts~I and III), absent in $\Lambda\text{CDM}$.
+\end{enumerate}
+
+\subsection{Limitations and open theoretical problems}
+\label{sec:roadmap_part3}
+
+Six open problems and empirical limitations should be noted alongside these results:
+\begin{enumerate}
+\item \textit{The Hubble tension is not resolved:} Locking the dark-to-baryon ratio pins $H_0 = 67.42 \pm 0.12\text{ km s}^{-1}\text{ Mpc}^{-1}$ across both saturated and finite-$M_{\text{DBI}}$ runs, increasing tension with SH0ES ($73.04 \pm 1.04$) to $5.37\sigma$ \cite{riess2022,verde2019,divalentino2021}. Late-time DBI thawing cannot raise $H_0$ without violating BAO and SNe distance ratios.
+\item \textit{DESI 2024 BAO tension ($\Delta\chi^2_{\text{BAO}} = +4.91$):} The rigid background assumes a constant $\Lambda$ and locked $\mathcal{R}_{4/3}^{\circ}$. If subsequent DESI multi-year releases (DR2/DR3) confirm dynamical dark energy ($w_0 w_a \neq -1, 0$) or $\omega_{\text{cdm}}/\omega_b \approx 5.27$ at high significance, the present background sector will be directly falsified \cite{adame2024}.
+\item \textit{Phenomenological status of $\mathcal{R}_{4/3}^{\circ}$:} Eq.~(\ref{eq:ratio_exact}) remains an ansatz rather than a microscopic derivation from the DBI action; accordingly, $\Delta\text{BIC}$ preferences are conditional, while the conservative $\Delta k_{\text{joint}} = -1$ cross-scale link provides the ansatz-independent test (Section~\ref{sec:param_counting}).
+\item \textit{No statistical detection of $M_{\text{DBI}} > 0$ yet:} Against Planck + DESI + Pantheon+ alone, $M_{\text{DBI}} = 0$ remains statistically preferred on AIC/BIC over free $M_{\text{DBI}}$ ($\Delta\text{AIC} = +0.79$, $\Delta\text{BIC} = +6.51$). Freeing $\Sigma m_\nu > 0.06\text{ eV}$ would additionally suppress $S_8$ and only tighten the upper bound on $M_{\text{DBI}}$. Establishing whether the $M \approx 0.35\text{--}0.43\text{ meV}$ window resolves the $S_8$ tension requires explicit joint sampling with nonlinear weak-lensing likelihoods and calibrated DBI nonlinear halo modeling beyond \texttt{halofit} \cite{takahashi2012}.
+\item \textit{Relativistic lensing completion (Part~III):} A purely minimally coupled $G_2(X)$ scalar cannot enhance null-geodesic light deflection ($\tilde{\Phi} + \tilde{\Psi} = 2\Phi_N$) in the galactic regime \cite{bekenstein2004}. Bridging the cosmological DBI condensate to weak-field AQUAL/QUMOND galactic dynamics \cite{bekenstein1984,milgrom2010} and zero-slip strong lensing ($\Psi = \Phi = \Phi_{\text{eff}}$) while maintaining $c_T = c$ requires disformal couplings or a unit-timelike vector sector (as in TeVeS/AeST \cite{bekenstein2004,skordis2021}), left to Part~III.
+\item \textit{Nonlinear galaxy--cluster separation and Solar System $Q_2$:} Pure algebraic RAR leaves a $\sim 2\text{--}3\times$ mass deficit inside X-COP galaxy cluster cores \cite{eckert2019,ettori2019} (mirroring Euclid's low-$z$ transition at $\theta_E \ge 1.3''$ \cite{haimovich2026a}), whereas at $M_{\text{DBI}} \lesssim 0.10\text{ meV}$ linear collapse occurs down to $M_J(0) \approx 1.5 \times 10^9\,M_\odot$ (creating a double-counting risk with baryons-only galactic RAR). Conversely, inside the $S_8$-alleviation window ($M_{\text{DBI}} \approx 0.40\text{ meV}$), Eq.~(\ref{eq:cs2}) implies $c_s^2(\rho_\phi) = (1 + \rho_\phi/M^4)^{-2}$, so nonlinear overdensities ($\delta \sim 10^2\text{--}10^5$) that collapsed at $z \gtrsim 1\text{--}4$ undergo nonlinear self-screening ($c_s^2$ suppressed by $10^{-4}\text{--}10^{-10}$), remaining cold and bound while only the diffuse linear background thaws. Determining whether nonlinear spatial DBI gradients ($\nabla\phi$) \cite{khoury2015} and the constrained finite-$M$ window ($M_{\text{DBI}} \lesssim 0.51\text{ meV}$) separate coherent galactic halos from inertia-driven cluster dust (including the Bullet Cluster \cite{clowe2006}), while simultaneously satisfying Solar System Cassini/DE440 quadrupole $Q_2$ bounds ($3\text{--}15\sigma$ tension for unscreened EFE \cite{park2026,will2014,vokrouhlicky2024}), requires full 3D nonlinear PDE simulations in Part~III.
+\end{enumerate}
+
+\section{Conclusions}
+\label{sec:conclusion}
+
+We have formulated, implemented, and observationally constrained the exact covariant cosmological sector of $\Lambda\text{TSM}$ in \texttt{CLASS v3.4.0} and a converged five-run real-likelihood \texttt{Cobaya} MCMC suite ($R - 1 < 0.01$, $\Sigma m_\nu = 0.06\text{ eV}$) using the complete Planck~2018 likelihood (including \texttt{Commander} low-$\ell$ $TT$), DESI 2024 (DR1) BAO, and Pantheon+ SNe~Ia. The minimally coupled, shift-symmetric kinetic DBI condensate ($V = 0$) is barotropic ($c_s^2 = c_a^2 = w_{\text{eff}}^2 = \gamma^{-2}$), upholds exact separate covariant conservation ($\nabla^\mu T_{\mu\nu} = 0$) and luminal gravitational-wave propagation ($c_T = c$), and preserves Big Bang Nucleosynthesis expansion rates to $0.00000\%$ at fixed $\omega_b$ at $z = 10^9$ (with $\omega_b = 0.02230 \pm 0.00008$ consistent with primordial D/H).
+
+In the kinetically saturated limit ($M_{\text{DBI}} \to 0$, $k = 5$), locking $\omega_{\text{DBI,asym}}/\omega_b = \mathcal{R}_{4/3}^{\circ} \approx 5.3671$ matches 6-parameter $\Lambda\text{CDM}$ across the complete Planck~2018 sky ($\Delta\chi^2_{\text{MAP}} = +0.13$, low-$\ell$ $TT$ $\chi^2 = 23.48$, $\Delta\text{AIC} = -1.87$, conditional $\Delta\text{BIC} = -6.35$) while tightening $H_0$ and $\Omega_{m,0}$ uncertainties by $4.28\times$ and $3.41\times$ along the geometric $\omega_{\text{cdm}}$--$H_0$ degeneracy. On the joint Planck + DESI + Pantheon+ dataset, it achieves $\Delta\chi^2_{\text{MAP}} = +2.48$ ($\Delta\text{AIC} = +0.48$, conditional $\Delta\text{BIC} = -5.24$), outperforming $\Lambda\text{CDM}$ on CMB ($-1.15$) and Pantheon+ ($-1.29$) while isolating the entire penalty to a falsifiable $+1.65\sigma$ DESI BAO pull ($+4.91$); even under an ansatz-agnostic empirical reading ($\Delta k_{\text{CMB}} = 0$), the cross-scale tie $a_0(z) = cH(z)/\mathcal{R}$ preserves a net parameter reduction ($\Delta k_{\text{joint}} = -1$) across cosmological and galactic data.
+
+Finally, native Boltzmann sampling of the exact finite-tension DBI fluid yields a direct cosmological bound $M_{\text{DBI}} < 0.513\text{ meV}$ ($95\%$ C.L., linear prior), restricting $w_{0,\text{DBI}} < 7.17 \times 10^{-3}$ and $c_{s,0}^2 < 5.14 \times 10^{-5}$. While fully consistent with $M_{\text{DBI}} = 0$ on primary probes alone (marginalized $S_8 = 0.825^{+0.010}_{-0.082}$), the steep $c_s \propto a^3$ late-thawing dynamics opens an observationally testable window ($M_{\text{DBI}} \approx 0.35\text{--}0.43\text{ meV}$) that softens $S_8$ into the DES~Y3 and KiDS-1000 bands while protecting both the CMB and $z = 3\text{--}4$ Lyman-$\alpha$ structure, and anchors $a_0(0) = (1.2205 \pm 0.0021)\times 10^{-10}\text{ m s}^{-2}$ within $+0.09\%$ of Part~I.
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\makeatletter
+\@addtoreset{equation}{section}
+\newcommand{\app@fmt@section}{Appendix \thesection:\quad}
+\newcommand{\app@fmt@subsection}{\thesubsection.\quad}
+\renewcommand{\@seccntformat}[1]{\csname app@fmt@#1\endcsname}
+\makeatother
+
+\section{Exact \texttt{CLASS v3.4.0} and \texttt{Cobaya} implementation}
+\label{app:A}
+
+Both the saturated $k = 5$ partition lock and the exact finite-$M_{\text{DBI}}$ DBI fluid branch are summarized below from the archived \texttt{Cobaya} YAML configurations and unified \texttt{CLASS v3.4.0} patch (\texttt{classy\_v3.4.0\_ltsm\_dbi.patch}, $282$ lines on Zenodo and GitHub).
+
+\subsection{Partition lock (\texttt{Cobaya} YAML) and DBI activation (\texttt{source/input.c})}
+
+In all $\Lambda\text{TSM}$ \texttt{Cobaya} YAML files, the structural lock $\omega_{\text{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\,\omega_b$ is enforced algebraically via a derived parameter:
+
+\begin{lstlisting}[style=ccode]
+# Cobaya YAML (ltsm_*_v11_cmd.yaml):
+omega_cdm:
+  value: 'lambda omega_b: (16.0/3.0)*(1.0 +
+    1.0/(16.0*3.141592653589793**2)) * omega_b'
+\end{lstlisting}
+
+\noindent When \texttt{log10\_M\_meV} ($> -50$) is supplied (Run~5 and finite-$M_{\text{DBI}}$ sweeps), \texttt{source/input.c} transfers the dark sector from CDM (retaining a $10^{-10}$ synchronous-gauge numerical stub) into the exact non-PPF \texttt{DBI} fluid branch:
+
+\begin{lstlisting}[style=ccode]
+/* source/input.c: DBI initialization */
+class_read_double("log10_M_meV", pba->log10_M_meV);
+if (pba->log10_M_meV > -50.) {
+  double omega_asym = pba->Omega0_cdm * pba->h * pba->h;
+  double M4_meV4 = pow(10., 4. * pba->log10_M_meV);
+  double u0 = (omega_asym * 80.958975375) / M4_meV4;
+  double frac_today = (u0 > 1.e8)
+    ? (1. / (sqrt(1. + 1./(u0*u0)) + 1./u0))
+    : (u0 / (sqrt(1. + u0*u0) + 1.));
+  double Omega_cdm_stub = 1.e-10;
+  double Omega_asym = pba->Omega0_cdm - Omega_cdm_stub;
+  pba->dbi_u0 = u0;
+  pba->Omega0_cdm = Omega_cdm_stub;
+  pba->Omega0_fld = Omega_asym * frac_today;
+  pba->fluid_equation_of_state = DBI;
+  pba->use_ppf = _FALSE_;
+}
+\end{lstlisting}
+
+\subsection{Exact finite-$M_{\text{DBI}}$ fluid (\texttt{background.c}, \texttt{perturbations.c}, \texttt{wrap\_hyrec.c})}
+
+In \texttt{source/background.c} and \texttt{source/perturbations.c}, the \texttt{DBI} branch evaluates the exact cancellation-free $w(a)$, $dw/da$, $\ln[\rho(a)/\rho(1)]$, and barotropic $c_s^2 = c_a^2 = w^2$ (for $u > 10^8$, alongside $\rho_m \mathrel{+}= \rho_{\text{fld}}$, \texttt{Omega0\_nfsm += Omega0\_fld}, adiabatic initial conditions, and clustering matter source inclusion):
+
+\begin{lstlisting}[style=ccode]
+case DBI: {
+  double u = pba->dbi_u0 / (a * a * a);
+  *w_fld = (u > 1.e8)
+    ? ((1./u) / sqrt(1. + 1./(u*u)))
+    : (1. / sqrt(1. + u*u));
+  break;
+}
+case DBI:
+  *dw_over_da_fld = (3./a)*(*w_fld)*(1. - (*w_fld)*(*w_fld));
+  break;
+case DBI: {
+  double u0 = pba->dbi_u0, u = u0 / (a * a * a);
+  double log_gm1_a = (u > 1.e8)
+    ? (log(u) - log(sqrt(1. + 1./(u*u)) + 1./u))
+    : log((u * u) / (sqrt(1. + u*u) + 1.));
+  double log_gm1_0 = (u0 > 1.e8)
+    ? (log(u0) - log(sqrt(1. + 1./(u0*u0)) + 1./u0))
+    : log((u0 * u0) / (sqrt(1. + u0*u0) + 1.));
+  *integral_fld = log_gm1_a - log_gm1_0;
+  break;
+}
+
+/* source/perturbations.c: exact barotropic cs2 = ca2 */
+if (pba->fluid_equation_of_state == DBI) {
+  ca2 = w_fld * w_fld;
+  cs2 = ca2;
+  ppw->delta_p_fld = ca2 * ppw->delta_rho_fld;
+}
+\end{lstlisting}
+
+\noindent The \texttt{HyRec2020} recombination wrapper reconstructs the exact high-$z$ asymptotic dust density:
+
+\begin{lstlisting}[style=ccode]
+/* external/HyRec2020/wrap_hyrec.c: early dust ocbh2 */
+double Omega_cb_rec = pba->Omega0_nfsm;
+if (pba->fluid_equation_of_state == DBI) {
+  double u0 = pba->dbi_u0;
+  double frac0 = (u0 > 1.e8)
+    ? (1. / (sqrt(1. + 1./(u0*u0)) + 1./u0))
+    : (u0 / (sqrt(1. + u0*u0) + 1.));
+  double Omega_asym = (frac0 > 0.) ? (pba->Omega0_fld/frac0)
+                                   : pba->Omega0_fld;
+  Omega_cb_rec = pba->Omega0_b + pba->Omega0_cdm
+                 + Omega_asym;
+}
+phy->data->cosmo->ocbh2 = Omega_cb_rec * pba->h * pba->h;
+\end{lstlisting}
+
+\section*{Acknowledgements}
+The author gratefully acknowledges the Planck, DESI, Pantheon+, DES, KiDS, Euclid (ECLIPSE), MUSE-DARK, SLACS, SPARC, and Local Volume Database (LVDB) collaborations for making their observational catalogs and likelihoods publicly available, as well as the developers of \texttt{CLASS}, \texttt{HyRec2020}, \texttt{Cobaya}, \texttt{GetDist}, \texttt{NumPy}, \texttt{SciPy}, and \texttt{Matplotlib}. In accordance with publisher guidelines on artificial intelligence, the author discloses that generative AI tools (Google Gemini) were used during manuscript preparation for language editing, LaTeX formatting, and auxiliary scripting assistance; the author conceived the study, independently verified all analyses and numerical results, and takes full responsibility for the content of this manuscript.
+
+\section*{Declarations}
+
+\noindent\textbf{Data Availability Statement:} {\sloppy The complete Part~II (V11) reproducibility package---including the patched \texttt{CLASS v3.4.0} C source files and \texttt{diff} (\texttt{background.c}, \texttt{background.h}, \texttt{input.c}, \texttt{perturbations.c}, \texttt{wrap\_hyrec.c}), the five-run \texttt{Cobaya} YAML configuration suite, deterministic MAP minimizer and convergence outputs, finite-$M_{\text{DBI}}$ sweep scripts, Wishart/Knox benchmark scripts, and publication figures---is openly archived on Zenodo (Part~II: \href{https://doi.org/10.5281/zenodo.23077417}{https://doi.org/\allowbreak 10.5281/\allowbreak zenodo.23077417}; companion Part~I: \href{https://doi.org/10.5281/zenodo.23293328}{https://doi.org/\allowbreak 10.5281/\allowbreak zenodo.23293328}) and GitHub (\href{https://github.com/Tomer-Haimovich/The-Phantom-Metric}{https://github.com/\allowbreak Tomer-Haimovich/\allowbreak The-Phantom-Metric}).\par}
+\smallskip
+
+\noindent\textbf{Funding:} This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\smallskip
+
+\noindent\textbf{Conflict of Interest:} The author declares no competing financial or non-financial interests.
+\smallskip
+
+\noindent\textbf{Author Contributions:} Tomer Haimovich: Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing, Visualization.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.3pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{planck2018}
+Planck Collaboration, N. Aghanim \textit{et al.}, ``Planck 2018 results. VI. Cosmological parameters,'' \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{lesgourgues2011}
+J. Lesgourgues, ``The Cosmic Linear Anisotropy Solving System (CLASS) I: Overview,'' \texttt{arXiv:1104.2932} (2011).
+
+\bibitem{blas2011}
+D. Blas, J. Lesgourgues, and T. Tram, ``The Cosmic Linear Anisotropy Solving System (CLASS) II: Approximation schemes,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2011}(07), 034 (2011).
+
+\bibitem{lee2020hyrec}
+N. Lee and Y. Ali-Ha\"{i}moud, ``HYREC-2: a highly accurate sub-millisecond recombination code,'' \textit{Phys. Rev. D} \textbf{102}, 083517 (2020).
+
+\bibitem{takahashi2012}
+R. Takahashi, M. Sato, T. Nishimichi, A. Taruya, and M. Oguri, ``Revising the Halofit Model for the Nonlinear Matter Power Spectrum,'' \textit{Astrophys. J.} \textbf{761}, 152 (2012).
+
+\bibitem{haimovich2026a}
+T. Haimovich, ``Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23293328}{10.5281/zenodo.23293328}.
+
+\bibitem{lelli2016}
+F. Lelli, S. S. McGaugh, and J. M. Schombert, ``SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves,'' \textit{Astron. J.} \textbf{152}(6), 157 (2016).
+
+\bibitem{bolton2008}
+A. S. Bolton \textit{et al.}, ``The Sloan Lens ACS Survey. V. The Full ACS Strong-Lens Sample,'' \textit{Astrophys. J.} \textbf{682}(2), 964--989 (2008).
+
+\bibitem{auger2009}
+M. W. Auger \textit{et al.}, ``The Sloan Lens ACS Survey. IX. Colors, Lensing, and Stellar Masses of Early-Type Galaxies,'' \textit{Astrophys. J.} \textbf{705}(2), 1099--1115 (2009).
+
+\bibitem{shu2017}
+Y. Shu \textit{et al.}, ``The Sloan Lens ACS Survey. XIII. Discovery of 40 New Galaxy-Scale Strong Lenses,'' \textit{Astrophys. J.} \textbf{851}(1), 48 (2017).
+
+\bibitem{navarro1997}
+J. F. Navarro, C. S. Frenk, and S. D. M. White, ``A Universal Density Profile from Hierarchical Clustering,'' \textit{Astrophys. J.} \textbf{490}(2), 493--508 (1997).
+
+\bibitem{clowe2006}
+D. Clowe, M. Brada\v{c}, A. H. Gonzalez, M. Markevitch, S. W. Randall, C. Jones, and D. Zaritsky, ``A Direct Empirical Proof of the Existence of Dark Matter,'' \textit{Astrophys. J. Lett.} \textbf{648}(2), L109--L113 (2006).
+
+\bibitem{eckert2019}
+D. Eckert \textit{et al.}, ``Non-thermal pressure support in X-COP galaxy clusters,'' \textit{Astron. Astrophys.} \textbf{621}, A40 (2019).
+
+\bibitem{ettori2019}
+S. Ettori \textit{et al.}, ``Hydrostatic mass profiles in X-COP galaxy clusters,'' \textit{Astron. Astrophys.} \textbf{621}, A39 (2019).
+
+\bibitem{wolf2010}
+J. Wolf, G. D. Martinez, J. S. Bullock, M. Kaplinghat, M. Geha, R. R. Mu\~{n}oz, J. D. Simon, and F. F. Avedo, ``Accurate masses for dispersion-supported galaxies,'' \textit{Mon. Not. R. Astron. Soc.} \textbf{406}(2), 1220--1237 (2010).
+
+\bibitem{pace2025}
+A. B. Pace, ``The Local Volume Database: a repository of the observed properties of nearby dwarf galaxies and star clusters,'' GitHub Repository, \href{https://github.com/apace7/local_volume_database}{https://github.com/apace7/local\_volume\_database} (2025).
+
+\bibitem{riess2022}
+A. G. Riess \textit{et al.}, ``A Comprehensive Measurement of the Local Value of the Hubble Constant with $1\text{ km s}^{-1}\text{ Mpc}^{-1}$ Uncertainty from the Hubble Space Telescope and the SH0ES Team,'' \textit{Astrophys. J. Lett.} \textbf{934}(1), L7 (2022).
+
+\bibitem{peebles1970}
+P. J. E. Peebles and J. T. Yu, ``Primeval Adiabatic Perturbation in an Expanding Universe,'' \textit{Astrophys. J.} \textbf{162}, 815--836 (1970).
+
+\bibitem{sunyaev1970}
+R. A. Sunyaev and Y. B. Zeldovich, ``Small-Scale Fluctuations of Relic Radiation,'' \textit{Astrophys. Space Sci.} \textbf{7}(1), 3--19 (1970).
+
+\bibitem{hu1995}
+W. Hu and N. Sugiyama, ``Anisotropies in the Cosmic Microwave Background: An Analytic Approach,'' \textit{Astrophys. J.} \textbf{444}, 489--506 (1995).
+
+\bibitem{ma1995}
+C.-P. Ma and E. Bertschinger, ``Cosmological Perturbation Theory in the Synchronous and Conformal Newtonian Gauges,'' \textit{Astrophys. J.} \textbf{455}, 7--25 (1995).
+
+\bibitem{ballesteros2010}
+G. Ballesteros and J. Lesgourgues, ``Dark energy with non-adiabatic sound speed: initial conditions and detectability,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2010}(10), 014 (2010).
+
+\bibitem{hu2002}
+W. Hu and S. Dodelson, ``Cosmic Microwave Background Anisotropies,'' \textit{Annu. Rev. Astron. Astrophys.} \textbf{40}, 171--216 (2002).
+
+\bibitem{eisenstein1998}
+D. J. Eisenstein and W. Hu, ``Baryonic Features in the Matter Transfer Function,'' \textit{Astrophys. J.} \textbf{496}(2), 605--614 (1998).
+
+\bibitem{bertone2005}
+G. Bertone, D. Hooper, and J. Silk, ``Particle Dark Matter: Evidence, Candidates and Constraints,'' \textit{Phys. Rep.} \textbf{405}(5--6), 279--390 (2005).
+
+\bibitem{aprile2023}
+E. Aprile \textit{et al.} [XENON Collaboration], ``First Dark Matter Search with Nuclear Recoils from the XENONnT Experiment,'' \textit{Phys. Rev. Lett.} \textbf{131}(4), 041003 (2023).
+
+\bibitem{aalbers2023}
+J. Aalbers \textit{et al.} [LUX-ZEPLIN Collaboration], ``First Dark Matter Search Results from the LUX-ZEPLIN (LZ) Experiment,'' \textit{Phys. Rev. Lett.} \textbf{131}(4), 041002 (2023).
+
+\bibitem{verde2019}
+L. Verde, T. Treu, and A. G. Riess, ``Tensions between the Early and the Late Universe,'' \textit{Nat. Astron.} \textbf{3}, 891--895 (2019).
+
+\bibitem{divalentino2021}
+E. Di Valentino \textit{et al.}, ``In the Realm of the Hubble Tension---A Review of Solutions,'' \textit{Class. Quantum Grav.} \textbf{38}(15), 153001 (2021).
+
+\bibitem{abbott2022des}
+T. M. C. Abbott \textit{et al.} [DES Collaboration], ``Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing,'' \textit{Phys. Rev. D} \textbf{105}(2), 023520 (2022).
+
+\bibitem{asgari2021kids}
+M. Asgari \textit{et al.} [KiDS Collaboration], ``KiDS-1000 cosmology: Cosmic shear constraints and comparison between two point statistics,'' \textit{Astron. Astrophys.} \textbf{645}, A104 (2021).
+
+\bibitem{mcgaugh2016}
+S. S. McGaugh, F. Lelli, and J. M. Schombert, ``Radial Acceleration Relation in Rotationally Supported Galaxies,'' \textit{Phys. Rev. Lett.} \textbf{117}(20), 201101 (2016).
+
+\bibitem{milgrom1983}
+M. Milgrom, ``A Modification of the Newtonian Dynamics as a Possible Alternative to the Hidden Mass Hypothesis,'' \textit{Astrophys. J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{bekenstein1984}
+J. Bekenstein and M. Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?,'' \textit{Astrophys. J.} \textbf{286}, 7--14 (1984).
+
+\bibitem{milgrom2010}
+M. Milgrom, ``Quasi-linear formulation of MOND,'' \textit{Mon. Not. R. Astron. Soc.} \textbf{403}(2), 886--895 (2010).
+
+\bibitem{bekenstein2004}
+J. D. Bekenstein, ``Relativistic Gravitation Theory for the Modified Newtonian Dynamics Paradigm,'' \textit{Phys. Rev. D} \textbf{70}(8), 083509 (2004).
+
+\bibitem{skordis2021}
+C. Skordis and T. Z{\l}o\'{s}nik, ``New Relativistic Theory for Modified Newtonian Dynamics,'' \textit{Phys. Rev. Lett.} \textbf{127}(16), 161302 (2021).
+
+\bibitem{horndeski1974}
+G. W. Horndeski, ``Second-order scalar-tensor field equations in a four-dimensional space,'' \textit{Int. J. Theor. Phys.} \textbf{10}(6), 363--384 (1974).
+
+\bibitem{kobayashi2011}
+T. Kobayashi, M. Yamaguchi, and J. Yokoyama, ``Generalized G-Inflation: Inflation with the Most General Second-Order Field Equations,'' \textit{Prog. Theor. Phys.} \textbf{126}(3), 511--529 (2011).
+
+\bibitem{abbott2017}
+B. P. Abbott \textit{et al.} [LIGO Scientific and Virgo Collaborations], ``Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A,'' \textit{Astrophys. J. Lett.} \textbf{848}(2), L13 (2017).
+
+\bibitem{born1934}
+M. Born and L. Infeld, ``Foundations of the New Field Theory,'' \textit{Proc. R. Soc. Lond. A} \textbf{144}(852), 425--451 (1934).
+
+\bibitem{dirac1962}
+P. A. M. Dirac, ``An Extensible Model of the Electron,'' \textit{Proc. R. Soc. Lond. A} \textbf{268}(1332), 57--67 (1962).
+
+\bibitem{alishahiha2004}
+M. Alishahiha, E. Silverstein, and D. Tong, ``DBI in the Sky: Non-Gaussianity from Inflation with a Speed Limit,'' \textit{Phys. Rev. D} \textbf{70}(12), 123505 (2004).
+
+\bibitem{scherrer2004}
+R. J. Scherrer, ``Purely Kinetic $k$-Essence as Unified Dark Matter,'' \textit{Phys. Rev. Lett.} \textbf{93}, 011301 (2004).
+
+\bibitem{khoury2015}
+J. Khoury, ``Alternative to particle dark matter,'' \textit{Phys. Rev. D} \textbf{91}(2), 024022 (2015), \texttt{arXiv:1409.0012}.
+
+\bibitem{armendariz1999}
+C. Armendariz-Picon, T. Damour, and V. Mukhanov, ``$k$-Inflation,'' \textit{Phys. Lett. B} \textbf{458}(2--3), 209--218 (1999).
+
+\bibitem{garriga1999}
+J. Garriga and V. F. Mukhanov, ``Perturbations in $k$-Inflation,'' \textit{Phys. Lett. B} \textbf{458}(2--3), 219--225 (1999).
+
+\bibitem{kunz2016}
+M. Kunz, S. Nesseris, and I. Sawicki, ``Constraints on dark-matter properties from large-scale structure,'' \textit{Phys. Rev. D} \textbf{94}, 023510 (2016).
+
+\bibitem{kopp2018}
+M. Kopp, C. Skordis, D. B. Thomas, and S. Ili\'{c}, ``Dark Matter Equation of State through Cosmic History,'' \textit{Phys. Rev. Lett.} \textbf{120}, 221102 (2018).
+
+\bibitem{viel2013}
+M. Viel, G. D. Becker, J. S. Bolton, and M. G. Haehnelt, ``Warm dark matter as a solution to the small scale crisis: New constraints from high redshift Lyman-$\alpha$ forest data,'' \textit{Phys. Rev. D} \textbf{88}, 043502 (2013).
+
+\bibitem{irsic2017}
+V. Ir\v{s}i\v{c}, M. Viel, M. G. Haehnelt, J. S. Bolton, and G. D. Becker, ``First Constraints on Fuzzy Dark Matter from Lyman-$\alpha$ Forest Data and Hydrodynamical Simulations,'' \textit{Phys. Rev. Lett.} \textbf{119}, 031302 (2017).
+
+\bibitem{will2014}
+C. M. Will, ``The Confrontation between General Relativity and Experiment,'' \textit{Living Rev. Relativ.} \textbf{17}(1), 4 (2014).
+
+\bibitem{vokrouhlicky2024}
+D. Vokrouhlick\'{y}, D. Nesvorn\'{y}, and S. Tremaine, ``Testing MOND on small bodies in the remote solar system,'' \textit{Astrophys. J.} \textbf{968}, 47 (2024).
+
+\bibitem{park2026}
+R. S. Park, A. Hees, B. Famaey, H. Desmond, and A. Durakovic, ``Improved constraints on modified Newtonian gravity from Cassini radio tracking data,'' \textit{Phys. Rev. D} \textbf{114}(2), 024066 (2026).
+
+\bibitem{planck2018v}
+Planck Collaboration, N. Aghanim \textit{et al.}, ``Planck 2018 results. V. CMB power spectra and likelihoods,'' \textit{Astron. Astrophys.} \textbf{641}, A5 (2020).
+
+\bibitem{planck2018viii}
+Planck Collaboration, N. Aghanim \textit{et al.}, ``Planck 2018 results. VIII. Gravitational lensing,'' \textit{Astron. Astrophys.} \textbf{641}, A8 (2020).
+
+\bibitem{pagano2020}
+L. Pagano, J.-M. Delouis, S. Mottet, J.-L. Puget, and L. Vibert, ``Reionization optical depth determination from Planck HFI data with ten percent accuracy,'' \textit{Astron. Astrophys.} \textbf{635}, A99 (2020).
+
+\bibitem{adame2024}
+A. G. Adame \textit{et al.} [DESI Collaboration], ``DESI 2024 VI: Cosmological Constraints from the Measurements of Baryon Acoustic Oscillations,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2025}(02), 021 (2025), \texttt{arXiv:2404.03002}.
+
+\bibitem{brout2022}
+D. Brout \textit{et al.}, ``The Pantheon+ Analysis: Cosmological Constraints,'' \textit{Astrophys. J.} \textbf{938}(2), 110 (2022).
+
+\bibitem{fields2020}
+B. D. Fields, K. A. Olive, T.-H. Yeh, and C. Young, ``Big-Bang Nucleosynthesis after Planck,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2020}(03), 010 (2020).
+
+\bibitem{cooke2018}
+R. J. Cooke, M. Pettini, and C. C. Steidel, ``One Percent Determination of the Primordial Deuterium Abundance,'' \textit{Astrophys. J.} \textbf{855}(2), 102 (2018).
+
+\bibitem{liddle2007}
+A. R. Liddle, ``Information Criteria for Astrophysical Model Selection,'' \textit{Mon. Not. R. Astron. Soc. Lett.} \textbf{377}(1), L74--L78 (2007).
+
+\bibitem{goodman2010}
+J. Goodman and J. Weare, ``Ensemble samplers with affine invariance,'' \textit{Commun. Appl. Math. Comput. Sci.} \textbf{5}(1), 65--80 (2010).
+
+\bibitem{foreman2013}
+D. Foreman-Mackey, D. W. Hogg, D. Lang, and J. Goodman, ``\texttt{emcee}: The MCMC Hammer,'' \textit{Publ. Astron. Soc. Pac.} \textbf{125}(925), 306--312 (2013).
+
+\bibitem{gelman1992}
+A. Gelman and D. B. Rubin, ``Inference from Iterative Simulation Using Multiple Sequences,'' \textit{Stat. Sci.} \textbf{7}(4), 457--472 (1992).
+
+\bibitem{lewis2002}
+A. Lewis and S. Bridle, ``Cosmological parameters from CMB and other data: A Monte Carlo approach,'' \textit{Phys. Rev. D} \textbf{66}(10), 103511 (2002).
+
+\bibitem{torrado2021}
+J. Torrado and A. Lewis, ``Cobaya: Code for Bayesian Analysis of hierarchical physical models,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2021}(05), 057 (2021).
+
+\bibitem{lewis2019}
+A. Lewis, ``GetDist: a Python package for analysing Monte Carlo samples,'' \texttt{arXiv:1910.13970} (2019).
+
+\bibitem{knox1995}
+L. Knox, ``Determination of inflationary observables by cosmic microwave background anisotropy experiments,'' \textit{Phys. Rev. D} \textbf{52}(8), 4307--4318 (1995).
+
+\bibitem{hamimeche2008}
+S. Hamimeche and A. Lewis, ``Likelihood analysis of CMB temperature and polarization power spectra,'' \textit{Phys. Rev. D} \textbf{77}(10), 103013 (2008).
+
+\bibitem{akaike1974}
+H. Akaike, ``A new look at the statistical model identification,'' \textit{IEEE Trans. Autom. Control} \textbf{19}(6), 716--723 (1974).
+
+\bibitem{schwarz1978}
+G. Schwarz, ``Estimating the dimension of a model,'' \textit{Ann. Stat.} \textbf{6}(2), 461--464 (1978).
+
+\bibitem{trotta2008}
+R. Trotta, ``Bayes in the sky: Bayesian inference and model selection in cosmology,'' \textit{Contemp. Phys.} \textbf{49}(2), 71--104 (2008).
+
+\bibitem{ciocan2026iii}
+B. I. Ciocan, N. F. Bouch\'{e}, J. Fensch, D. Krajnovi\'{c}, J. Freundlich, H. Desmond, B. Famaey, and R. Techi, ``MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts,'' \textit{Astron. Astrophys.}, in press, \texttt{arXiv:2604.22613} (2026).
+
+\bibitem{nersesian2026}
+Euclid Collaboration: A. Nersesian \textit{et al.}, ``Euclid Data Release 1 (DR1). Euclid Lens Identification Pipeline and Scientific Exploration (ECLIPSE) D: Photometric redshifts and the first census of strong lenses in the galaxy evolution framework,'' \texttt{arXiv:2611.15877} (2026); ECLIPSE DR1 Catalogue \texttt{v20261103}, DOI: \href{https://doi.org/10.5281/zenodo.19654904}{10.5281/zenodo.19654904}.
+
+\bibitem{lines2026}
+Euclid Collaboration: N. E. P. Lines \textit{et al.}, ``Euclid Data Release 1 (DR1). Euclid Lens Identification Pipeline and Scientific Exploration (ECLIPSE) A: Strong lens catalogue overview,'' \texttt{arXiv:2611.15883} (2026).
+
+\end{thebibliography}
+
+\end{document}
