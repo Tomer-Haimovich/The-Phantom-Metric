@@ -214,9 +214,6 @@ python3 05_analysis_and_verification_scripts/06_finalize_v11_master_and_plots.py
 
 ## Citation
 
-If you use this code, data, or theoretical framework in your research, please cite the permanent Zenodo Concept DOIs (which always resolve to the latest versions, currently Part I Version 11 and Part II Version 11):
-
-```bibtex
 @misc{haimovich2026a,
   author       = {Haimovich, Tomer},
   title        = {Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals},
@@ -236,4 +233,3 @@ If you use this code, data, or theoretical framework in your research, please ci
   doi          = {10.5281/zenodo.23077417},
   url          = {[https://doi.org/10.5281/zenodo.23077417](https://doi.org/10.5281/zenodo.23077417)}
 }
-```
