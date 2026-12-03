@@ -1,0 +1,5 @@
+Archive,N,z_med,Lookback_Gyr,a0_obs_1e10,a0_err_1e10,R_eff,R_err_lo,R_err_hi,MOND_stat_R
+"SPARC Disks (Q<3, i>=30)",149,0.0,0.0,1.16,0.087,5.64,0.423,0.423,5.367
+SLACS IX Lensing (Salp),70,0.193,2.4,1.36,0.17,5.33,0.59,0.73,5.925645212785813
+MUSE-DARK III (App. E),79,1.0,7.8,2.19,0.056,5.343,0.137,0.137,9.59567969752013
+Planck 2018 (omega_c/wb),651,1089.0,13.8,nan,nan,5.348,0.077,0.077,nan
