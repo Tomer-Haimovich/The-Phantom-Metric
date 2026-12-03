@@ -268,32 +268,38 @@ python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
 
 ```bibtex
 @misc{haimovich2026a,
-  author       = {Haimovich, Tomer},
-  title        = {Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals},
-  year         = {2026},
-  month        = dec,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.23293328},
-  url          = {https://doi.org/10.5281/zenodo.23293328}
+  author    = {Haimovich, Tomer},
+  title     = {Testing a Cosmologically Anchored, Redshift-Dependent
+               Radial Acceleration Scale Across Strong Lensing, Disk
+               Kinematics, and 3D Dwarf Spheroidals},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23293328},
+  url       = {https://doi.org/10.5281/zenodo.23293328}
 }
 
 @misc{haimovich2026tsm,
-  author       = {Haimovich, Tomer},
-  title        = {The Topological Saturation Model ($\Lambda$TSM): Exact Covariant DBI Cosmology, Finite-Tension Constraints, and Full Cobaya MCMC Analysis},
-  year         = {2026},
-  month        = dec,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.23077417},
-  url          = {https://doi.org/10.5281/zenodo.23077417}
+  author    = {Haimovich, Tomer},
+  title     = {The Topological Saturation Model ($\Lambda$TSM): Exact
+               Covariant DBI Cosmology, Finite-Tension Constraints,
+               and Full Cobaya MCMC Analysis},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.23077417},
+  url       = {https://doi.org/10.5281/zenodo.23077417}
 }
 
 @misc{haimovich2026part3,
-  author       = {Haimovich, Tomer},
-  title        = {Screened Vector--DBI Completion of the Topological Saturation Model ($\Lambda$TSM): Acoustic Scale Separation and Multi-Archive Galaxy Cluster Audit},
-  year         = {2026},
-  month        = dec,
-  publisher    = {Zenodo},
-  doi          = {10.5281/zenodo.24779642},
-  url          = {https://doi.org/10.5281/zenodo.24779642}
+  author    = {Haimovich, Tomer},
+  title     = {Screened Vector--DBI Completion of the Topological
+               Saturation Model ($\Lambda$TSM): Acoustic Scale
+               Separation and Multi-Archive Galaxy Cluster Audit},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24779642},
+  url       = {https://doi.org/10.5281/zenodo.24779642}
 }
 ```
