@@ -1,0 +1,582 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \usepackage[english, bidi=basic, provide=*]{babel}
+  \babelprovide[import, onchar=ids fonts]{english}
+  \babelfont{rm}{Noto Serif}
+  \babelfont{sf}{Noto Sans}
+  \babelfont{tt}{Noto Sans Mono}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\fi
+\usepackage[margin=1.55cm, top=1.85cm, bottom=1.80cm, headheight=13pt, headsep=0.40cm, columnsep=0.60cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\renewcommand{\figurename}{Fig.}
+
+% Running headers (pages 2+)
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape T. Haimovich: Screened Vector--DBI completion of $\Lambda$TSM across galaxy clusters and strong lensing}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Smart figure loader: loads .png or .pdf when present, or a clean framed placeholder otherwise
+\newcommand{\smartfigure}[3]{%
+  \IfFileExists{#2.png}{%
+    \includegraphics[width=#1]{#2.png}%
+  }{%
+    \IfFileExists{#2.pdf}{%
+      \includegraphics[width=#1]{#2.pdf}%
+    }{%
+      \framebox{\parbox{#1}{\centering\vspace{0.8cm}\textbf{Figure:} \texttt{\detokenize{#3}}\vspace{0.8cm}}}%
+    }%
+  }%
+}
+
+\setlength{\emergencystretch}{2.0em}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{6pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.88}
+\raggedbottom
+
+% Section styling: period after numbering, bold sections, italic non-bold subsections
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-2.0ex \@plus -0.4ex \@minus -.2ex}%
+                                   {0.8ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-1.4ex\@plus -0.3ex \@minus -.2ex}%
+                                     {0.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\itshape\raggedright}}
+\makeatother
+
+\begin{document}
+\thispagestyle{plain}
+
+\twocolumn[{
+  \begin{center}
+    {\Large\bfseries Screened Vector--DBI Completion of the Topological Saturation Model ($\Lambda\text{TSM}$): Acoustic Scale Separation and Multi-Archive Galaxy Cluster Audit\par}
+    \vspace{0.15cm}
+    {\large\bfseries Tomer Haimovich\,\IfFileExists{orcid.png}{\href{https://orcid.org/0009-0002-1536-1397}{\raisebox{-0.15ex}{\includegraphics[height=0.85em]{orcid.png}}}}{\href{https://orcid.org/0009-0002-1536-1397}{\footnotesize[ORCID]}}\par}
+    \vspace{0.04cm}
+    {\small\itshape Independent Researcher, Modi'in, Israel\par}
+    \vspace{0.03cm}
+    {\small Corresponding author e-mail: \href{mailto:tomerhaimovich@gmail.com}{tomerhaimovich@gmail.com}\par}
+    \vspace{0.18cm}
+    {\small\textsc{ABSTRACT}\par}
+    \vspace{0.06cm}
+  \end{center}
+  \begin{quotation}\small
+    \noindent We formulate and empirically audit the relativistic galaxy-cluster and gravitational-lensing completion of the Topological Saturation Model ($\Lambda\text{TSM}$), unifying the cosmologically anchored galactic Radial Acceleration Relation ($a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$, Part~I) with the exact shift-symmetric Dirac--Born--Infeld (DBI) cosmological condensate ($\mathcal{R}_{4/3}^{\circ} \approx 5.3671$, $M_{\text{DBI}} < 0.513\text{ meV}$, Part~II). Embedding the Part~II kinetic DBI sector into a unit-timelike vector--scalar architecture ($A_\mu A^\mu = -1$, $Q \equiv A^\mu\nabla_\mu\phi$, $Y \equiv q^{\mu\nu}\nabla_\mu\phi\nabla_\nu\phi$, $\theta \equiv \nabla_\mu A^\mu$) preserves $100\%$ of the Part~II FLRW background, CMB spectra, and luminal tensor propagation ($c_T = c$) while enforcing zero gravitational slip ($\Psi = \Phi$). Without introducing new mass scales beyond Part~II, the finite DBI tension window $M_{\text{DBI}} \approx 0.42\text{--}0.46\text{ meV}$ generates an intrinsic potential-depth saturation wall $|\Phi|_{\text{sat}}/c^2 = c_{s,0}^2/2 \approx (0.52\text{--}1.05)\times 10^{-5}$ and a late-time acoustic cutoff in patched \texttt{CLASS v3.4.0}: at $M_{\text{DBI}} = 0.420\text{ meV}$ ($S_8 = 0.771$), linear perturbations are washed out on galaxy scales ($P_{\text{DBI}}/P_{\Lambda\text{CDM}} = 4.0\times 10^{-4}$ at $k = 1.0\,h\,\text{Mpc}^{-1}$) while preserving clusters ($92.6\%$ at $k = 0.15\,h\,\text{Mpc}^{-1}$) and $z = 3$ Lyman-$\alpha$ structure ($99.73\%$). Confronting eight galactic and cluster archives ($0 \le z \le 1.50$) anchored to Planck~2018 CMB---SPARC, LVDB, SLACS~IX, MUSE-DARK~III, Euclid~DR1 ECLIPSE, X-COP, CLASH, and JWST Bullet Cluster lensing---we establish that: (i)~$\mathcal{R}_{\text{eff}}(z) \equiv cH(z)/a_0^{\text{obs}}(z)$ remains invariant across $7.8\text{ Gyr}$ ($5.343 \pm 0.137$ at $z = 1.0$, rejecting static MOND at $>10\sigma$); (ii)~unscreened cluster models fail via outer-halo double-counting and missing-baryon excess, yielding negative implied condensate densities in $8/12$ X-COP clusters at $R_{500}$ (Models~A/B) and requiring unseen missing baryons exceeding $100\%$ of the entire cosmic baryon budget ($f_b = 15.7\%$) in $8/16$--$13/16$ CLASH lensing clusters (median $1.04\text{--}1.44\times$, compressed to $r_s/R_{s,\text{NFW}} = 0.15$); and (iii)~a covariant overdensity screening gate $S(\mathcal{D})$ ($\mathcal{D} \equiv \rho_{\text{DBI}}/\rho_{\text{crit}}(z)$, with dimensionless structural parameters $K_B, \mathcal{D}_c, \lambda_s$) eliminates double-counting, yielding a self-consistent X-COP mass budget locked at $M_{\text{DBI}}/M_{\text{bar}}(R_{500}) = 5.339$ ($-0.52\%$ vs.\ $\mathcal{R}_{4/3}^{\circ}$), maintaining consistency with physical CLASH $M(r)$ NFW halos ($c_{200c} = 4.07$, $0/20 < 1$, $10.3\text{--}165.9\times$ above saturation), and accommodating the $3\text{--}9\times 10^{13}\,M_\odot$ aperture lensing cores in the Bullet Cluster.
+    \vspace{0.10cm}
+
+    \noindent\textbf{Key words.} galaxy clusters -- gravitational lensing -- Dirac--Born--Infeld field theory -- vector--scalar gravity -- Radial Acceleration Relation -- large-scale structure of Universe.
+  \end{quotation}
+  \vspace{0.08cm}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+Modified-gravity alternatives to particulate Cold Dark Matter (CDM) \cite{milgrom1983,bekenstein1984,bekenstein2004,skordis2021} face a well-known three-front barrier: reproducing the full-sky Cosmic Microwave Background (CMB) \cite{planck2018} and linear matter power spectrum, matching null-geodesic gravitational lensing ($\Psi = \Phi$) with luminal gravitational waves ($c_T = c$) \cite{abbott2017}, and resolving the persistent $2\text{--}3\times$ mass deficit observed in galaxy cluster cores and colliding cluster mergers \cite{clowe2006,eckert2019,ettori2019,mistele2025,cha2025}. In two companion papers, we established the galactic empirical baseline and the exact linear cosmological sector of the Topological Saturation Model ($\Lambda\text{TSM}$). Part~I \cite{haimovich2026a} tested a single cosmologically anchored, redshift-dependent Radial Acceleration Relation (RAR) scale,
+\begin{equation}
+\begin{aligned}
+a_0(z) &= \frac{c\,H(z)}{\mathcal{R}_{4/3}^{\circ}}, \\
+\mathcal{R}_{4/3}^{\circ} &\equiv \frac{16}{3}\!\left(1 + \frac{1}{16\pi^2}\right) \approx 5.36710706,
+\end{aligned}
+\label{eq:a0_lock}
+\end{equation}
+across five independent galactic archives spanning $0 \le z \le 1.50$: SPARC rotation curves ($N = 175$) \cite{lelli2016,mcgaugh2016}, Local Volume Database (LVDB) 3D dwarf spheroidals ($N = 158$) \cite{pace2025}, SLACS strong gravitational lenses ($N = 110$) \cite{auger2009,shu2017}, MUSE-DARK~III intermediate-redshift disks ($N = 79$) \cite{ciocan2026iii}, and Euclid~DR1 ECLIPSE high-redshift strong lenses ($N = 1{,}095$) \cite{nersesian2026,lines2026}. In Part~II \cite{haimovich2026b}, we formulated the exact covariant cosmological sector in \texttt{CLASS v3.4.0} \cite{lesgourgues2011,blas2011}, replacing particulate CDM with a shift-symmetric Dirac--Born--Infeld (DBI) condensate constrained against Planck~2018 \cite{planck2018}, DESI BAO, and Pantheon+ ($M_{\text{DBI}} < 0.513\text{ meV}$ at $95\%$ C.L.). Two foundational problems remained open:
+\begin{enumerate}
+\item \textit{Relativistic lensing and galactic--cosmological unification:} A purely minimally coupled scalar field $G_2(X)$ cannot enhance null-geodesic light deflection in the galactic regime ($\Psi + \Phi = 2\Phi_N$), nor does it generate the spatial MOND/RAR gradient force of Part~I \cite{bekenstein2004,skordis2021}.
+\item \textit{The galaxy-to-cluster transition and double-counting problem:} Pure algebraic RAR leaves a $\sim 3\times$ core mass deficit in X-COP galaxy clusters \cite{eckert2019,ettori2019}, fails to account for the $70\%\text{--}100\%$ geometric lensing violations in Euclid~DR1 galaxy groups ($\theta_E \ge 1.3''$) \cite{haimovich2026a}, and cannot decouple the lensing potential from shocked intracluster gas in the Bullet Cluster \cite{clowe2006,cha2025}. Conversely, simply adding a collapsed DBI halo on top of an unscreened galactic RAR risks catastrophic double-counting in cluster outskirts.
+\end{enumerate}
+
+In this paper, we construct and empirically audit the \textit{Screened Vector--DBI} completion of $\Lambda\text{TSM}$. Building transparently on the ghost-free unit-timelike vector--scalar architecture of Aether--Scalar--Tensor (AeST) gravity \cite{skordis2021}---and contrasting with Superfluid Dark Matter (SFDM) \cite{berezhiani2015,khoury2015}, which invokes thermal condensation of dark-matter particles with a static $a_0$---we replace AeST's static dust potential with the finite-tension Part~II DBI condensate ($c_s(a) \propto a^3$ acoustic washout without dark-matter particles) and introduce covariant Hubble-expansion and overdensity screening couplings. We demonstrate four concrete results:
+\begin{itemize}
+\item \textit{Exact Part~II preservation and zero-slip lensing:} The covariant action reduces identically to Part~II on FLRW backgrounds and in linear Boltzmann perturbation theory, obeys $c_T = c$ identically, and enforces $\Psi = \Phi$.
+\item \textit{Intrinsic saturation wall and acoustic scale separation:} Without introducing new mass scales beyond Part~II (alongside three dimensionless structural parameters $K_B, \mathcal{D}_c, \lambda_s$), the tension window ($M_{\text{DBI}} \approx 0.40\text{--}0.46\text{ meV}$) predicts a potential-depth saturation wall $|\Phi|_{\text{sat}}/c^2 = c_{s,0}^2/2 \approx (0.35\text{--}1.05)\times 10^{-5}$ separating galaxies from clusters, and drives late-time acoustic washout of the condensate on galaxy scales ($k \ge 1\,h\,\text{Mpc}^{-1}$) while preserving rich clusters ($k \sim 0.15\,h\,\text{Mpc}^{-1}$) and $z = 3$ Lyman-$\alpha$ structure ($>99.4\%$).
+\item \textit{Direct empirical falsification of unscreened cluster models:} Across $12$ X-COP clusters, unscreened additive (Model~A) and naively coupled (Model~B) combinations produce negative implied condensate densities at $R_{500}$ in $8/12$ halos; independently, in $16$ CLASH lensing clusters with baryon profiles \cite{mistele2025}, enforcing an unscreened galaxy-scale RAR demands an additional unseen mass component exceeding $100\%$ of the cosmic baryon budget in $8/16$ (best-fit) to $13/16$ ($1/r^4$) clusters, compressed $6.8\times$ tighter than the NFW scale radius.
+\item \textit{Empirical consistency of Screened Vector--DBI (Model~C):} A covariant overdensity screening gate $S(\mathcal{D})$ ($\mathcal{D} \equiv \rho_{\text{DBI}}/\rho_{\text{crit}}(z)$) leaves all galactic benchmarks invariant ($<0.5\%$), yields a positive X-COP mass-budget reconstruction locked at $M_{\text{DBI}}/M_{\text{bar}}(R_{500}) = 5.339$ ($-0.52\%$ vs.\ $\mathcal{R}_{4/3}^{\circ}$), remains consistent with physical CLASH $M(r)$ NFW halos ($c_{200c} = 4.07$, $0/20 < 1$; $10.3\text{--}165.9\times$ above saturation), and accommodates the $3\text{--}9\times 10^{13}\,M_\odot$ Einstein-radius lensing cores in JWST Bullet Cluster observations \cite{cha2025}.
+\end{itemize}
+
+\section{Covariant Screened Vector--DBI action}
+\label{sec:action}
+
+\subsection{Relativistic field content and covariant invariants}
+
+Working in metric signature $(-,+,+,+)$ with reduced Planck mass $M_P^2 \equiv (8\pi G)^{-1}$ (and $c = 1$ unless explicitly restored), we couple the shift-symmetric DBI scalar field $\phi(x^\mu)$ of Part~II to a unit-timelike four-vector field $A_\mu$ constrained by a Lagrange multiplier $\lambda(A_\mu A^\mu + 1)$ \cite{skordis2021}. The vector field defines the local rest frame of the cosmic medium and decomposes the spacetime gradient $\nabla_\mu\phi$ into orthogonal timelike and spatial projections:
+\begin{align}
+Q &\equiv A^\mu\nabla_\mu\phi, \qquad q^{\mu\nu} \equiv g^{\mu\nu} + A^\mu A^\nu, \label{eq:QY_def} \\
+Y &\equiv q^{\mu\nu}\nabla_\mu\phi\,\nabla_\nu\phi, \qquad \theta \equiv \nabla_\mu A^\mu, \label{eq:theta_def} \\
+F_{\mu\nu} &\equiv \nabla_\mu A_\nu - \nabla_\nu A_\mu, \qquad J^\mu \equiv A^\nu\nabla_\nu A^\mu. \label{eq:FJ_def}
+\end{align}
+On a spatially flat FLRW background ($A_\mu = (-1, \mathbf{0})$), $Q = \dot{\phi}$, $\theta = 3H(t)$, and $Y = F_{\mu\nu} = J^\mu = 0$ identically. In a static weak-field metric $ds^2 = -(1 + 2\Phi)dt^2 + (1 - 2\Psi)\delta_{ij}dx^i dx^j$, $J_i = \partial_i\Phi$ and $Y = |\nabla\varphi|^2$ for the spatial scalar perturbation $\varphi$.
+
+The complete covariant \textit{Screened Vector--DBI} action is
+\begin{equation}
+\begin{aligned}
+S = \int d^4x\sqrt{-g}\,\Bigl[&\frac{M_P^2}{2}\Bigl(R - \frac{K_B}{2}F_{\mu\nu}F^{\mu\nu} \\
+&\quad + 2(2 - K_B)J^\mu\nabla_\mu\phi - (2 - K_B)Y \\
+&\quad - \mathcal{F}_{\text{MOND}}\bigl(Y; a_{0,\text{eff}}\bigr)\Bigr) \\
+&+ M_{\text{DBI}}^4\!\left(1 - \sqrt{1 - \frac{Q^2}{M_{\text{DBI}}^4}}\right) \\
+&- \Lambda_0 - \lambda(A_\mu A^\mu + 1)\Bigr] + S_m[g_{\mu\nu}, \psi_m],
+\end{aligned}
+\label{eq:action_part3}
+\end{equation}
+where $0 < K_B < 2$ is the dimensionless Maxwell-like vector kinetic constant---further bounded to $0 < K_B \lesssim 0.2$ by Big Bang Nucleosynthesis limits on $|G/G_N - 1| \lesssim 0.1$ between the cosmological ($G$) and weak-field ($G_N = G/(1 - K_B/2)$) couplings, as in AeST \cite{skordis2021}---and $S_m$ is minimally coupled ($\delta S_m/\delta\phi = \delta S_m/\delta A_\mu = 0$). From $\theta$ and $Q$ we construct two purely covariant local scalars:
+\begin{align}
+a_0(\theta) &\equiv \frac{c\,\theta}{3\,\mathcal{R}_{4/3}^{\circ}} \;\xrightarrow{\;\text{FLRW}\;}\; \frac{c\,H(z)}{\mathcal{R}_{4/3}^{\circ}}, \label{eq:a0_cov} \\
+\mathcal{D}(Q,\theta) &\equiv \frac{3\,M_{\text{DBI}}^4\bigl[\gamma(Q) - 1\bigr]}{M_P^2\,\theta^2} \;=\; \frac{\rho_{\text{DBI}}(x^\mu)}{\rho_{\text{crit}}(z)}. \label{eq:D_cov}
+\end{align}
+The effective spatial acceleration scale entering $\mathcal{F}_{\text{MOND}}$ is screened by the local condensate overdensity via
+\begin{equation}
+a_{0,\text{eff}}(\theta, Q) \equiv a_0(\theta)\,S(\mathcal{D}), \qquad S(\mathcal{D}) = \frac{1}{1 + (\mathcal{D}/\mathcal{D}_c)^2},
+\label{eq:screening_S}
+\end{equation}
+where $\mathcal{D}_c \approx 10$ marks the onset of nonlinear halo collapse. Note that while the DBI saturation wall in Section~\ref{sec:sat_wall} introduces no new mass scales beyond Part~II, the complete action Eq.~(\ref{eq:action_part3}) introduces three dimensionless structural parameters ($K_B, \mathcal{D}_c, \lambda_s$) that are insensitive across broad ranges ($0 < K_B \lesssim 0.2$, $\mathcal{D}_c \in [5, 30]$, $\lambda_s \ge 10^3$). Furthermore, Eq.~(\ref{eq:action_part3}) is formulated as a quasi-static effective parametrization; its ghost-free dynamical completion via decoupled auxiliary fields $(\chi,\psi)$ is detailed in Section~\ref{sec:discussion}.
+
+\subsection{Exact reduction to Part~II, luminal tensors, and zero-slip lensing}
+\label{sec:sympy_proofs}
+
+Symbolic verification confirms four structural properties of Eq.~(\ref{eq:action_part3}):
+\begin{enumerate}
+\item \textit{Exact Part~II FLRW background and linear perturbation preservation:} On FLRW backgrounds, $Y = J^\mu = F_{\mu\nu} = 0$, reducing Eq.~(\ref{eq:action_part3}) identically to the Part~II action $\frac{M_P^2}{2}R + M_{\text{DBI}}^4(1 - \sqrt{1 - \dot{\phi}^2/M_{\text{DBI}}^4}) - \Lambda_0$ with exact barotropic sound speed $c_s^2 = c_a^2 = w_{\text{eff}}^2 = \gamma^{-2}$ \cite{haimovich2026b}. Because $\mathcal{F}_{\text{MOND}}(Y; a_{0,\text{eff}}) \propto Y^{3/2} = \mathcal{O}(\epsilon^3)$ near $Y = 0$, the spatial MOND sector vanishes identically at quadratic order in linear cosmological perturbation theory; all Part~II \texttt{CLASS} CMB spectra, BBN bounds, and linear $P(k)$ results remain $100\%$ unaltered.
+\item \textit{Luminal gravitational waves ($c_T = c$):} Because $F_{\mu\nu}$ contains no metric derivatives of transverse-traceless tensor modes $h_{ij}^{TT}$ and $J^\mu = Y = 0$ on the background, $c_T = c$ holds identically across all redshifts, satisfying GW170817 ($|c_T/c - 1| \le 10^{-15}$) \cite{abbott2017}.
+\item \textit{Zero gravitational slip ($\Psi = \Phi$):} Expanding Eq.~(\ref{eq:action_part3}) in the static weak-field limit and varying with respect to $\Psi$ yields $2M_P^2\nabla^2(\Psi - \Phi) = 0$, enforcing $\Psi = \Phi$ identically. Both stellar kinematics and null-geodesic strong lensing respond to the same total gravitational potential $\Phi = \hat{\Phi} + \varphi$.
+\item \textit{Convex UV-complete spatial response:} Decomposing $\Phi = \hat{\Phi} + \varphi$ in the quasi-static approximation---where spatial gradients of $\mathcal{D}$ and $\theta$ (and variation terms $\partial\mathcal{F}_{\text{MOND}}/\partial Q$ and $\nabla_\mu(\partial\mathcal{F}_{\text{MOND}}/\partial\theta)$; Section~\ref{sec:discussion}) are subdominant to $\nabla\varphi$---yields two coupled field equations:
+\begin{align}
+\nabla^2\hat{\Phi} &= 4\pi G_N\bigl(\rho_b + \rho_{\text{DBI}}\bigr), \label{eq:poisson_hat} \\
+\nabla\cdot\!\left[\mu_\varphi\!\left(\frac{|\nabla\varphi|}{a_{0,\text{eff}}}\right)\nabla\varphi\right] &= 4\pi G_N\bigl(\rho_b + \rho_{\text{DBI}}\bigr), \label{eq:poisson_phi}
+\end{align}
+where $G_N \equiv G/(1 - K_B/2)$, $\rho_{\text{DBI}}$ enters Eq.~(\ref{eq:poisson_phi}) because $Q = A^0\dot{\phi}$ couples to the full potential $\Phi = \hat{\Phi} + \varphi$, and $\mathcal{F}_{\text{MOND}}$ is defined by $\frac{2}{2 - K_B}\,\partial\mathcal{F}_{\text{MOND}}/\partial Y \equiv \mu_\varphi(\sqrt{Y}/a_{0,\text{eff}})$ with the convex spatial response function ($u \equiv \sqrt{Y}/a_{0,\text{eff}}$)
+\begin{equation}
+\mu_\varphi(u) = \frac{u}{\exp(-u - 2u^2) + u/\lambda_s}, \qquad \lambda_s = 10^4.
+\label{eq:mu_uv}
+\end{equation}
+Notice how Eq.~(\ref{eq:poisson_phi}) sharpens the screening verdict: without $S(\mathcal{D})$, Eq.~(\ref{eq:poisson_phi}) reproduces the naively coupled Model~B falsified below, whereas inside a collapsed cluster ($\mathcal{D} \gg \mathcal{D}_c$, $S(\mathcal{D}) \to 0$), $u \to \infty$ drives $\mu_\varphi(u) \to \lambda_s = 10^4$ and suppresses $|\nabla\varphi| \to \lambda_s^{-1} g_{\text{tot}} = 10^{-4}\,g_{\text{tot}}$, collapsing total gravity cleanly to $g_{\text{tot}} = g_{\text{bar}} + g_{\text{DBI}}$. Symbolic differentiation confirms $d[u\,\mu_\varphi(u)]/du > 0$ for all $u > 0$ (strict convexity of the quasi-static spatial response; full dynamical Hamiltonian stability of the screening couplings is addressed in Section~\ref{sec:discussion}). In the deep-MOND limit ($u \ll 1$), $\mu_\varphi(u) \to u$, recovering $g_\varphi = \sqrt{g_N a_{0,\text{eff}}}$ \cite{milgrom1983,bekenstein1984}. On SPARC ($N = 149$ clean disks, $2{,}700$ points) \cite{lelli2016,mcgaugh2016}, Eq.~(\ref{eq:mu_uv}) yields a RAR scatter of $0.1331\text{ dex}$ with $0.0000\text{ dex}$ bias (matching the empirical Part~I $\nu_{\text{RAR}}$ \cite{haimovich2026a} at $0.1329\text{ dex}$ to $0.0002\text{ dex}$); on SLACS~IX ($N = 70$, Salpeter) \cite{auger2009}, it yields $R^2_{1:1}(\log M) = 0.8998$ and $0.0882\text{ dex}$ RMS (vs.\ $0.9089$ and $0.0841\text{ dex}$ for $\nu_{\text{RAR}}$). At Saturn's orbit ($9.54\text{ AU}$, $y = 5.34\times 10^5$), $u_{\text{Sat}} = 53.39$, so $\exp(-u - 2u^2) \approx 10^{-2500}$ and the anomalous radial force vanishes exponentially, leaving pure $1/r^2$ Newtonian gravity absorbed into $G_{N,\text{obs}} = G_N(1 + \lambda_s^{-1})$.
+\end{enumerate}
+
+\subsection{The DBI potential-depth saturation wall}
+\label{sec:sat_wall}
+
+A central discovery of Eq.~(\ref{eq:action_part3}) requires \textit{no new mass scales} beyond Part~II. Inside a static gravitational well ($\Phi = -|\Phi| < 0$), $A^0 = (1 - 2|\Phi|/c^2)^{-1/2}$ boosts the timelike invariant $Q = A^0\dot{\phi} = Q_0/\sqrt{1 - 2|\Phi|/c^2}$. Substituting this into the DBI square root of Eq.~(\ref{eq:action_part3}) gives
+\begin{equation}
+1 - \frac{Q^2}{M_{\text{DBI}}^4} \approx \frac{1}{\gamma_0^2} - \frac{2|\Phi|}{c^2} = c_{s,0}^2 - \frac{2|\Phi|}{c^2}.
+\label{eq:dbi_well}
+\end{equation}
+The square root hits a sharp \textit{saturation wall} ($\gamma_{\text{loc}} \to \infty$, $c_{s,\text{loc}}^2 \to 0$) at the critical gravitational potential depth
+\begin{equation}
+\frac{|\Phi|_{\text{sat}}(z)}{c^2} = \frac{c_s^2(z)}{2} = \frac{1}{2\,\gamma(z)^2}.
+\label{eq:phi_sat}
+\end{equation}
+Evaluated directly at the Part~II V11 finite-tension window without tuning, Eq.~(\ref{eq:phi_sat}) predicts $|\Phi|_{\text{sat}}(0)/c^2 = 5.16\times 10^{-6}$ at $M_{\text{DBI}} = 0.420\text{ meV}$ and $1.05\times 10^{-5}$ at the Part~II MAP ($M_{\text{DBI}} = 0.459\text{ meV}$). Below this wall at $z \approx 0$ (dwarf spheroidals, spiral disks, and typical isolated ellipticals, $|\Phi|/c^2 \sim 10^{-10}\text{--}10^{-6}$), the condensate remains acoustically smooth ($\mathcal{D} \approx 0.26\text{--}0.74$, $S(\mathcal{D}) > 0.995$), leaving the pure Part~I RAR intact. Above the wall (massive galaxy groups and rich clusters, $|\Phi|/c^2 \sim 10^{-5}\text{--}3\times 10^{-4}$), the local sound speed collapses ($c_{s,\text{loc}} \sim 0.01\text{--}2.5\text{ km s}^{-1}$), the condensate undergoes nonlinear collisionless collapse ($\mathcal{D} \sim 150\text{--}25{,}000 \gg \mathcal{D}_c$), and $S(\mathcal{D}) \to 0$ automatically screens the spatial RAR branch to prevent double-counting. (The high-redshift scaling $|\Phi|_{\text{sat}}(z) \propto (1+z)^{-6}$ in $z \approx 1$ disks is examined critically in Section~\ref{sec:discussion}.)
+
+\section{Acoustic scale separation in patched \texttt{CLASS v3.4.0}}
+\label{sec:class_audit}
+
+To test whether the Part~II finite-tension condensate genuinely separates galaxy scales from cluster scales in linear perturbation theory without violating high-redshift Lyman-$\alpha$ forest constraints, we executed a 13-point sweep across $M_{\text{DBI}} \in [0.100, 0.513]\text{ meV}$ in our patched \texttt{CLASS v3.4.0} solver \cite{lesgourgues2011,blas2011,haimovich2026b} at the locked Part~II V11 joint cosmology ($H_0 = 67.42\text{ km s}^{-1}\text{ Mpc}^{-1}$, $\omega_b = 0.02230$, $\omega_{\text{DBI,asym}} = 0.119686$, $A_s = 2.1168\times 10^{-9}$, $n_s = 0.9657$, $\Sigma m_\nu = 0.06\text{ eV}$; saturated reference $\sigma_8 = 0.8138$, $S_8 = 0.8323$). Table~\ref{tab:class_sweep} and Fig.~\ref{fig:class_sep} summarize the resulting transfer ratios $P_{\text{DBI}}(k,z)/P_{\Lambda\text{CDM}}(k,z)$ and condensate-to-baryon perturbation ratios $\delta_{\text{DBI}}/\delta_b$.
+
+\begin{table*}[t]
+\centering
+\caption{Fine 13-point scale-separation sweep in patched \texttt{CLASS v3.4.0} at the Part~II V11 joint cosmology ($\omega_{\text{DBI,asym}} = 0.119686$, saturated reference $S_8 = 0.8323$). Columns report the present-day Lorentz factor $\gamma_0$, sound speed $c_{s,0}$, saturation wall $|\Phi|_{\text{sat}}/c^2 = c_{s,0}^2/2$, comoving sound horizon $r_{s,\phi}(0)$, $S_8$, linear power ratios $P_{\text{DBI}}/P_{\Lambda\text{CDM}}$ at cluster ($k = 0.15$), group ($0.35$), galaxy ($1.00\,h\,\text{Mpc}^{-1}$), and $z = 3$ Lyman-$\alpha$ ($2.50\,h\,\text{Mpc}^{-1}$) scales, and the $z = 0$ half-power cutoff $k_{1/2}$.}
+\vspace{0.04cm}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+$M_{\text{DBI}}$ [meV] & $\gamma_0$ & $c_{s,0}$ [$\text{km s}^{-1}$] & $|\Phi|_{\text{sat}}/c^2$ & $r_{s,\phi}(0)$ [Mpc] & $S_8$ & $P/P_0(0.15)$ & $P/P_0(0.35)$ & $P/P_0(1.00)$ & $P/P_0|_{z=3}(2.5)$ & $k_{1/2}$ [$h\,\text{Mpc}^{-1}$] \\
+\midrule
+$0.100$ (Sat.) & $96{,}897$ & $3$ & $5.33\times 10^{-11}$ & $0.02$ & $0.832$ & $1.000$ & $1.000$ & $1.000$ & $1.0000$ & $>8.0$ \\
+$0.250$ & $2{,}480.6$ & $121$ & $8.13\times 10^{-8}$ & $0.64$ & $0.831$ & $0.999$ & $0.994$ & $0.945$ & $1.0000$ & $3.518$ \\
+$0.300$ & $1{,}196.3$ & $251$ & $3.49\times 10^{-7}$ & $1.33$ & $0.828$ & $0.996$ & $0.972$ & $0.780$ & $0.9998$ & $1.667$ \\
+$0.340$ & $725.1$ & $413$ & $9.51\times 10^{-7}$ & $2.19$ & $0.820$ & $0.987$ & $0.923$ & $0.496$ & $0.9995$ & $1.026$ \\
+$0.357$ ($68\%$ UL) & $596.5$ & $503$ & $1.41\times 10^{-6}$ & $2.67$ & $0.814$ & $0.981$ & $0.888$ & $0.346$ & $0.9993$ & $0.820$ \\
+$0.380$ & $464.7$ & $645$ & $2.32\times 10^{-6}$ & $3.42$ & $0.803$ & $0.968$ & $0.820$ & $0.150$ & $0.9988$ & $0.655$ \\
+$0.400$ & $378.5$ & $792$ & $3.49\times 10^{-6}$ & $4.20$ & $0.789$ & $0.950$ & $0.739$ & $0.047$ & $0.9982$ & $0.524$ \\
+\textbf{0.420 (Sweet Spot)} & \textbf{311.4} & \textbf{963} & $\mathbf{5.16\times 10^{-6}}$ & \textbf{5.11} & \textbf{0.771} & \textbf{0.926} & \textbf{0.635} & $\mathbf{<0.001^{\dagger}}$ & \textbf{0.9973} & \textbf{0.435} \\
+$0.440$ & $258.5$ & $1{,}160$ & $7.48\times 10^{-6}$ & $6.15$ & $0.748$ & $0.894$ & $0.511$ & $0.001$ & $0.9960$ & $0.361$ \\
+$0.459$ (Part~II MAP) & $218.3$ & $1{,}373$ & $1.05\times 10^{-5}$ & $7.28$ & $0.720$ & $0.852$ & $0.381$ & $0.001$ & $0.9944$ & $0.311$ \\
+$0.480$ & $182.5$ & $1{,}642$ & $1.50\times 10^{-5}$ & $8.71$ & $0.684$ & $0.793$ & $0.237$ & $0.007$ & $0.9920$ & $0.258$ \\
+$0.500$ & $155.0$ & $1{,}934$ & $2.08\times 10^{-5}$ & $10.26$ & $0.644$ & $0.722$ & $0.120$ & $0.051$ & $0.9889$ & $0.214$ \\
+$0.513$ ($95\%$ UL) & $139.9$ & $2{,}143$ & $2.55\times 10^{-5}$ & $11.37$ & $0.616$ & $0.668$ & $0.064$ & $0.084$ & $0.9864$ & $0.198$ \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.04cm}\noindent\parbox{\textwidth}{\scriptsize $^{\dagger}$Exact linear transfer ratio at $M_{\text{DBI}} = 0.420\text{ meV}$ is $P/P_0(1.00) = 4.0\times 10^{-4}$ ($0.04\%$).}
+\label{tab:class_sweep}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.91\textwidth}{Fig3_CLASS_Acoustic_Scale_Separation}{Fig3_CLASS_Acoustic_Scale_Separation.png}
+\caption{Acoustic scale separation in patched \texttt{CLASS v3.4.0}. \textit{Left (a):} Linear matter power ratio $P_{\text{DBI}}(k,z)/P_{\Lambda\text{CDM}}(k,z)$ at $z = 0$ across $M_{\text{DBI}} \in [0.250, 0.513]\text{ meV}$, alongside the $z = 3$ curve for $M_{\text{DBI}} = 0.459\text{ meV}$ (red dashed, $>99.4\%$ preservation at $k = 2.5\,h\,\text{Mpc}^{-1}$). \textit{Right (b):} Condensate-to-baryon transfer ratio $\delta_{\text{DBI}}(k,0)/\delta_b(k,0)$, illustrating full cluster collapse ($\sim 0.92\text{--}0.98$ at $k = 0.15\,h\,\text{Mpc}^{-1}$) paired with complete acoustic washout on galaxy scales ($k \ge 1\,h\,\text{Mpc}^{-1}$).}
+\label{fig:class_sep}
+\end{figure*}
+
+Three results stand out from Table~\ref{tab:class_sweep}:
+\begin{enumerate}
+\item \textit{Natural galaxy--cluster scale separation:} In the $S_8$-alleviation window $M_{\text{DBI}} = 0.400\text{--}0.459\text{ meV}$, the half-power cutoff $k_{1/2} = 0.311\text{--}0.524\,h\,\text{Mpc}^{-1}$ falls precisely between galaxy groups and isolated galaxies. At the sweet spot $M_{\text{DBI}} = 0.420\text{ meV}$, $S_8 = 0.771$ matches DES~Y3 ($0.776 \pm 0.017$) \cite{abbott2022des} and KiDS-1000 ($0.759^{+0.024}_{-0.021}$) \cite{asgari2021kids}, rich clusters retain $92.6\%$ of their $\Lambda\text{CDM}$ linear power, groups retain $63.5\%$, and galactic condensate perturbations at $k = 1.0\,h\,\text{Mpc}^{-1}$ are acoustically erased to $0.04\%$, leaving isolated galaxies governed solely by baryons and the Part~I RAR.
+\item \textit{Lyman-$\alpha$ forest immunity at $z = 3$:} Because $c_s(a) \propto a^3$ decays as $(1 + z)^{-3}$ toward the past, the condensate is strictly cold at $z = 3$. Even at $M_{\text{DBI}} = 0.459\text{ meV}$, $P_{\text{DBI}}/P_{\Lambda\text{CDM}}$ at $k = 2.5\,h\,\text{Mpc}^{-1}$ is $99.44\%$ ($99.73\%$ at $0.420\text{ meV}$), evading warm/fuzzy dark matter Lyman-$\alpha$ exclusions \cite{viel2013,irsic2017}.
+\item \textit{Note on the $r_{s,\phi}(0)/c_{s,0}$ ratio:} Across all saturated rows of Table~\ref{tab:class_sweep}, $r_{s,\phi}(0)/c_{s,0} = 5.300\text{ kpc}/(\text{km s}^{-1})$ is constant simply because $c_s(a) \approx c_{s,0}a^3$ factors out of the sound-horizon integral, leaving an effective lookback crossing time $t_{\text{eff}} = H_0^{-1}\int_0^1 [a/E(a)]\,da = 5.182\text{ Gyr}$; its numerical proximity to $\mathcal{R}_{4/3}^{\circ} = 5.367$ is strictly a unit-conversion coincidence ($1\text{ kpc}/(\text{km s}^{-1}) = 0.9778\text{ Gyr}$), not a dimensionless identity.
+\end{enumerate}
+
+\section{Multi-scale observational audit across eight archives}
+\label{sec:obs_audit}
+
+\subsection{Cosmic-time invariance of \texorpdfstring{$\mathcal{R}_{4/3}^{\circ}$}{R\_4/3\^o} across 8~Gyr}
+\label{sec:R43_invariance}
+
+Before attributing cluster residuals to new degrees of freedom, we test whether the denominator $\mathcal{R}_{4/3}^{\circ} \approx 5.3671$ in $a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$ is truly redshift-invariant or merely a $z = 0$ coincidence of a time-varying factor $\mathcal{R}_{\text{eff}}(z) = 5.3671\,f(z)$ with $f(0) = 1$. Table~\ref{tab:R43_z} and Fig.~\ref{fig:R43_z} compile direct empirical measurements of $\mathcal{R}_{\text{eff}}(z) \equiv cH(z)/a_0^{\text{obs}}(z)$ across four epochs spanning $13.8\text{ Gyr}$, anchored to Planck~2018 \cite{planck2018}.
+
+\begin{table}[t]
+\centering
+\caption{Empirical cosmic-time invariance of $\mathcal{R}_{\text{eff}}(z) \equiv cH(z)/a_0^{\text{obs}}(z)$ across galactic \cite{lelli2016,auger2009,ciocan2026iii} and Planck~2018 CMB \cite{planck2018} archives ($0 \le z \le 1089$) vs.\ static MOND ($a_0 = \text{const}$) \cite{milgrom1983}.}
+\vspace{0.04cm}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Archive} & $N$ & $z_{\text{med}}$ & $a_0^{\text{obs}}$ [$10^{-10}\text{ m s}^{-2}$] & $\mathcal{R}_{\text{eff}}(z)$ & Static MOND \\
+\midrule
+SPARC Disks & $149$ & $0.000$ & $1.160 \pm 0.087$ & $5.64 \pm 0.42$ & $5.37$ \\
+SLACS~IX Lensing & $70$ & $0.193$ & $1.360 \pm 0.170$ & $5.33^{+0.73}_{-0.59}$ & $5.93$ \\
+MUSE-DARK~III & $79$ & $1.000$ & $2.190 \pm 0.056^{\dagger}$ & $5.343 \pm 0.137$ & $9.60$ \\
+Planck~2018 ($\omega_c/\omega_b$) & $651$ & $1089$ & --- & $5.348 \pm 0.077$ & --- \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.05cm}\noindent\parbox{\columnwidth}{\scriptsize $^{\dagger}$Effective $1\sigma$ uncertainty converted from the published $95\%$ C.I.\ ($2.19^{+0.12}_{-0.10}\times 10^{-10}\text{ m s}^{-2}$) \cite{ciocan2026iii}.}
+\label{tab:R43_z}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\smartfigure{0.93\columnwidth}{Fig1_R43_Redshift_Invariance}{Fig1_R43_Redshift_Invariance.png}
+\caption{Effective dimensionless ratio $\mathcal{R}_{\text{eff}}(z) \equiv cH(z)/a_0^{\text{obs}}(z)$ across $0 \le z \le 1.0$ from SPARC \cite{lelli2016}, SLACS~IX \cite{auger2009}, and MUSE-DARK~III \cite{ciocan2026iii}, compared to the $\Lambda\text{TSM}$ lock $\mathcal{R}_{4/3}^{\circ} = 5.3671$ (blue), Planck~2018 $\omega_c/\omega_b = 5.35 \pm 0.08$ \cite{planck2018} (green band), and static MOND ($a_0 = \text{const}$ \cite{milgrom1983}, red dashed, rejected at $>10\sigma$ at $z = 1$).}
+\label{fig:R43_z}
+\end{figure}
+
+At $z = 1.00$ ($7.8\text{ Gyr}$ lookback time), MUSE-DARK~III \cite{ciocan2026iii} measures $\mathcal{R}_{\text{eff}}(1.0) = 5.343 \pm 0.137$ ($-0.44\%$ from $5.3671$), rejecting static MOND \cite{milgrom1983} ($\mathcal{R}(1) = 9.60$) at $>10\sigma$. Complementary redshift-sliced diagnostics on size-matched isolated Euclid~DR1 lenses ($0.5'' \le \theta_E < 0.9''$, $N = 503$) \cite{nersesian2026,lines2026} confirm that $\Lambda\text{TSM}$ ($f(z) = 1$) reduces unphysical horizon violations ($\beta_{\text{req}} > \beta_{\max}$) from $20.9\%$ (static MOND) to $15.1\%$ while preserving a smooth implied source-redshift offset ($z_s - z_d \approx 1.19\text{--}1.45$), whereas steep late-time scalings such as $f(z) = \Omega_m(z)/\Omega_{m,0}$ ($28.8\%$ violations) or $f(z) = \Omega_\Lambda(z)/\Omega_{\Lambda,0}$ (which artificially collapses $z_s - z_d \to 0.61$ at $z_d \ge 0.95$) are ruled out.
+
+\subsection{Universal regime map and the SLACS/Euclid group onset}
+\label{sec:regime_map}
+
+Figure~\ref{fig:regime_map} maps six of the eight audited archives in the $(g_{\text{bar}}/a_0(z), |\Phi|/c^2)$ plane. Crucially, X-COP galaxy clusters \cite{eckert2019,ettori2019} span $g_{\text{bar}}/a_0 \approx 0.04\text{--}0.17$, overlapping \textit{identically} with SPARC spiral disks \cite{lelli2016} along the horizontal acceleration axis. No modification of $\nu(g_{\text{bar}}/a_0)$ can therefore resolve clusters without destroying spiral rotation curves. Along the vertical potential-depth axis, however, all systems separate cleanly across the intrinsic DBI saturation wall $|\Phi|_{\text{sat}}/c^2 = 1.05\times 10^{-5}$:
+\begin{itemize}
+\item \textit{LVDB dwarfs ($N = 100$) \cite{pace2025} and SPARC spirals ($N = 120$) \cite{lelli2016}:} $|\Phi|/c^2 \sim 10^{-10}\text{--}10^{-6}$, strictly below saturation, with zero residual correlation against $|\Phi|/c^2$ in SPARC ($\rho = +0.11, p = 0.22$).
+\item \textit{SLACS~IX ellipticals ($N = 70$) \cite{auger2009} --- first onset:} While normal ellipticals ($\sigma_{\text{obs}} < 260\text{ km s}^{-1}$) match pure RAR ($M_{\text{obs}}/M_{\text{RAR}} = 0.90\text{--}0.92$), the $8$ deepest systems ($\sigma_{\text{obs}} \ge 310\text{ km s}^{-1}$, $|\Phi|/c^2 \gtrsim 3\times 10^{-6}$) exhibit a $+20\%$ excess ($M_{\text{obs}}/M_{\text{RAR}} = 1.201$), with significant Spearman correlations against $\sigma_{\text{obs}}$ ($\rho = +0.307, p = 0.0097$) and $R_{\text{eff}}$ ($\rho = +0.304, p = 0.0104$).
+\item \textit{Euclid~DR1 groups ($\theta_E \ge 1.3''$, $N = 190$) \cite{nersesian2026,lines2026}:} As $|\Phi|/c^2$ approaches $\sim 10^{-5}$, pure-RAR horizon violations jump sharply from $6.6\%$ ($\theta_E < 0.7''$) to $70.2\%$ ($1.3''\text{--}1.7''$) and $96.5\%\text{--}100\%$ ($\theta_E \ge 1.7''$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\smartfigure{0.94\columnwidth}{Fig2_Universal_Regime_Map}{Fig2_Universal_Regime_Map.png}
+\caption{Universal regime map across six of the eight audited archives (excluding MUSE-DARK~III and the Bullet Cluster): LVDB dwarfs \cite{pace2025}, SPARC spirals \cite{lelli2016}, SLACS~IX ellipticals (including the $N = 8$ extreme $\sigma \ge 310\text{ km s}^{-1}$ onset) \cite{auger2009}, Euclid~DR1 groups ($\theta_E \ge 1.3''$) \cite{nersesian2026}, X-COP 12 clusters ($0.05\to 1.5\,R_{500}$) \cite{eckert2019,ettori2019}, and CLASH 20 cores \cite{mistele2025}. Clusters share the same $g_{\text{bar}}/a_0$ band as SPARC spirals but lie $100\times$ deeper in $|\Phi|/c^2$, above the DBI saturation wall ($1.05\times 10^{-5}$, red dashed).}
+\label{fig:regime_map}
+\end{figure}
+
+\subsection{X-COP 12 galaxy clusters: falsifying Models~A and~B}
+\label{sec:xcop}
+
+Using the complete radial hydrostatic NFW \cite{navarro1997} mass ($M_{\text{NFW}}$), gas ($M_{\text{gas}}$), stellar ($M_\star$), and entropy profiles of all $12$ X-COP clusters \cite{eckert2019,ettori2019,ghirardini2019} rescaled to our Part~II V11 cosmology ($H_0 = 67.42\text{ km s}^{-1}\text{ Mpc}^{-1}$), we directly test three coupling schemes for the implied condensate mass $M_{\text{DBI}}(<r)$ and 3D density $\rho_{\text{DBI}}(r) = (4\pi r^2)^{-1}dM_{\text{DBI}}/dr$:
+\begin{itemize}
+\item \textit{Model~A (Additive, unscreened):} $g_{\text{tot}} = g_{\text{RAR}}(g_{\text{bar}}) + g_{\text{DBI}}$.
+\item \textit{Model~B (Coupled / naive AeST):} $g_{\text{tot}} = (g_{\text{bar}} + g_{\text{DBI}})\,\nu[(g_{\text{bar}} + g_{\text{DBI}})/a_0]$.
+\item \textit{Model~C (Screened Vector--DBI):} $S(\mathcal{D}) \to 0$ inside the collapsed cluster halo ($\mathcal{D} \sim 146\text{--}24{,}970 \gg \mathcal{D}_c$), suppressing $|\nabla\varphi|$ in Eq.~(\ref{eq:poisson_phi}) and yielding $g_{\text{tot}} = g_{\text{bar}} + g_{\text{DBI}}$.
+\end{itemize}
+
+\begin{table*}[t]
+\centering
+\caption{X-COP 12-cluster audit comparing implied condensate-to-baryon ratios $M_{\text{DBI}}/M_{\text{bar}}$ at $R_{500}$ and implied outer densities $\rho_A(R_{500})$ across Models~C, A, and~B, with official X-COP Cool-Core (CC) / Non-Cool-Core (NCC) classifications \cite{ghirardini2019}.}
+\vspace{0.04cm}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccccccc}
+\toprule
+\textbf{Cluster} & \textbf{Type} & $z$ & $R_{500}$ [kpc] & $|\Phi(0.05)|/c^2$ & $|\Phi(1.0)|/c^2$ & $M_{\text{DBI}}/M_b$ (C) & $M_{\text{DBI}}/M_b$ (A) & $M_{\text{DBI}}/M_b$ (B) & $\rho_A(R_{500})$ [$10^3\,M_\odot\text{ kpc}^{-3}$] \\
+\midrule
+A1644 & CC & $0.0473$ & $1094$ & $4.80\times 10^{-5}$ & $2.59\times 10^{-5}$ & $6.009$ & $1.934$ & $0.779$ & $+2.12$ \\
+A1795 & CC & $0.0622$ & $1197$ & $6.88\times 10^{-5}$ & $2.63\times 10^{-5}$ & $5.384$ & $1.720$ & $0.743$ & $-4.01$ \\
+A2029 & CC & $0.0766$ & $1468$ & $1.03\times 10^{-4}$ & $3.97\times 10^{-5}$ & $5.294$ & $2.065$ & $0.995$ & $-2.52$ \\
+A2142 & NCC & $0.0900$ & $1478$ & $1.00\times 10^{-4}$ & $4.41\times 10^{-5}$ & $4.632$ & $1.626$ & $0.802$ & $-1.26$ \\
+A2255 & NCC & $0.0809$ & $1242$ & $6.59\times 10^{-5}$ & $3.69\times 10^{-5}$ & $4.894$ & $1.477$ & $0.660$ & $+2.87$ \\
+A2319 & NCC & $0.0557$ & $1420$ & $9.90\times 10^{-5}$ & $3.91\times 10^{-5}$ & $3.763$ & $0.946$ & $0.467$ & $-9.88$ \\
+A3158 & NCC & $0.0590$ & $1166$ & $6.24\times 10^{-5}$ & $2.96\times 10^{-5}$ & $5.153$ & $1.505$ & $0.643$ & $-2.83$ \\
+A3266 & NCC & $0.0589$ & $1485$ & $8.00\times 10^{-5}$ & $3.35\times 10^{-5}$ & $5.742$ & $2.391$ & $1.142$ & $+6.47$ \\
+A644 & NCC & $0.0704$ & $1298$ & $8.84\times 10^{-5}$ & $3.40\times 10^{-5}$ & $5.771$ & $2.157$ & $0.964$ & $-4.43$ \\
+A85 & CC & $0.0555$ & $1282$ & $7.59\times 10^{-5}$ & $3.39\times 10^{-5}$ & $5.080$ & $1.641$ & $0.737$ & $-2.90$ \\
+RXC1825 & NCC & $0.0650$ & $1147$ & $5.96\times 10^{-5}$ & $2.55\times 10^{-5}$ & $5.732$ & $1.869$ & $0.782$ & $-4.82$ \\
+ZW1215 & NCC & $0.0766$ & $1410$ & $8.30\times 10^{-5}$ & $3.99\times 10^{-5}$ & $7.516$ & $3.604$ & $1.628$ & $+8.30$ \\
+\midrule
+\textbf{Median} & \textbf{4CC/8NCC} & $0.0636$ & $1290$ & $7.79\times 10^{-5}$ & $3.40\times 10^{-5}$ & \textbf{5.339} & $1.795$ & $0.780$ & $\mathbf{-2.68}$ \textbf{(8/12 neg.)} \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.05cm}\noindent\parbox{\textwidth}{\scriptsize\textit{Note.} Official X-COP central-core ($r \le 0.01\,R_{500}$) classifications from Ghirardini et al.~\cite{ghirardini2019} (4~CC: A85, A1644, A1795, A2029; 8~NCC: remaining clusters including the merger A2255). Pure-RAR median core deficits at $0.10\,R_{500}$ are $3.06\times$ (CC) vs.\ $3.26\times$ (NCC); all Model~C vs.\ A/B mass and density results are independent of CC/NCC labeling.}
+\label{tab:xcop}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.93\textwidth}{Fig4_XCOP_ModelC_Audit}{Fig4_XCOP_ModelC_Audit.png}
+\caption{X-COP 12-cluster radial audit ($0.05\to 1.5\,R_{500}$). \textit{Left (a):} Median enclosed $M_{\text{DBI}}(<r)/M_{\text{bar}}(<r)$ showing Model~C converging directly to the cosmic partition lock $\mathcal{R}_{4/3}^{\circ} = 5.367$ at $R_{500}$ ($5.339$, $-0.52\%$), while Models~A ($1.795$) and~B ($0.780$) fail. \textit{Center (b):} Implied 3D density $\rho_{\text{DBI}}(r)$ showing catastrophic outer-halo negativity in Models~A and~B ($\ge R_{500}$) vs.\ strictly positive NFW-like collapse in Model~C. \textit{Right (c):} Pure-RAR core deficit in Cool-Core ($3.06\times$) vs.\ Non-Cool-Core ($3.26\times$) systems.}
+\label{fig:xcop}
+\end{figure*}
+
+Table~\ref{tab:xcop} and Fig.~\ref{fig:xcop} deliver a sharp empirical verdict:
+\begin{itemize}
+\item \textit{Models~A and~B are physically ruled out:} Because $g_{\text{bar}}/a_0 \approx 0.04\text{--}0.06$ at $1.0\text{--}1.5\,R_{500}$, an unscreened RAR branch overshoots the total halo mass gradient, forcing \textit{negative} implied condensate densities in $8/12$ X-COP clusters at $R_{500}$ (median $-2.68\times 10^3\,M_\odot\text{ kpc}^{-3}$ in Model~A and $-2.45\times 10^3$ in Model~B) and breaking the cosmic baryon lock ($1.795$ and $0.780$).
+\item \textit{Model~C satisfies every consistency test and recovers the cosmic partition:} Every cluster sits $2.4\times\text{--}7.6\times$ above $|\Phi|_{\text{sat}}/c^2$ out to $1.5\,R_{500}$. Inside the screened regime ($g_{\text{tot}} = g_{\text{bar}} + g_{\text{DBI}}$, locally equivalent to GR plus collisionless matter), because $M_C \equiv \max(M_{\text{tot}} - M_{\text{bar}}, 0)$ is an empirical mass-budget reconstruction rather than a forward nonlinear field-equation solution, obtaining positive NFW-like profiles ($0/12$ negative; inner slope $-1.38$, outer slope $-2.01$; $\rho_{\text{DBI}} \propto |\Phi|^{3.54}$, ruling out linear Helmholtz scaling $\alpha = 1$) serves as a necessary consistency check rather than an ab initio dynamical prediction; the decisive empirical result is the direct falsification of Models~A/B via outer-halo negativity alongside the close empirical match to the Part~II cosmic partition at $R_{500}$: $M_{\text{DBI}}/M_{\text{bar}}(R_{500}) = 5.339$ vs.\ $\mathcal{R}_{4/3}^{\circ} = 5.367$ ($-0.52\%$). Both Cool-Core ($3.06\times$) and Non-Cool-Core ($3.26\times$) core deficits reflect thermal/AGN displacement of intracluster gas relative to the collisionless DBI halo sitting at the potential bottom.
+\end{itemize}
+
+\subsection{CLASH 20 lensing clusters (\texorpdfstring{$0.19 \le z \le 0.69$}{0.19 <= z <= 0.69})}
+\label{sec:clash}
+
+To test Model~C independently via gravitational lensing rather than X-ray hydrostatic equilibrium, we audit all $20$ CLASH clusters \cite{postman2012,umetsu2016} using the non-parametric weak-lensing mass-profile NFW \cite{navarro1997} fits ($M(r)$) and unscreened-RAR missing-baryon fits ($N = 16$ clusters with full baryonic profiles) of Mistele et al.~\cite{mistele2025} ($0.187 \le z \le 0.686$, median $\log_{10}(M_{200c}/M_\odot) = 15.15$, $R_{200c} = 2.05\text{ Mpc}$, $R_{s,\text{NFW}} = 529\text{ kpc}$). Table~\ref{tab:clash} and Fig.~\ref{fig:clash} establish two independent lensing diagnostics supporting overdensity screening:
+\begin{itemize}
+\item \textit{Universal saturation-wall exceedance and physical NFW consistency ($N = 20$):} Every CLASH cluster exceeds the redshift-dependent DBI saturation wall $|\Phi|_{\text{sat}}(z)/c^2$ all the way to $R_{200c}$ by factors of $10.3\times\text{--}165.9\times$ (median $38.1\times$; core depths $|\Phi(0)|/c^2 = 0.92\text{--}3.0\times 10^{-4}$). Because $S(\mathcal{D}) \to 0$ throughout the halo, Model~C remains consistent with the physical $M(r)$ NFW lensing distribution (median $c_{200c} = 4.07$, range $1.43\text{--}8.30$, $0/20 < 1$).
+\item \textit{Missing-baryon crisis and radial compression of unscreened RAR ($N = 16$):} When Mistele et al.~\cite{mistele2025} enforce an unscreened galaxy-scale RAR across the $16$ CLASH clusters with baryonic profiles, explaining the observed lensing requires an \textit{additional} unseen mass component $M_{\text{mm,tot}}$ (on top of observed X-ray gas and stars) with median $\log_{10}(M_{\text{mm,tot}}/M_\odot) = 14.39$ (best-fit) to $14.45$ ($1/r^4$ extrapolation)---corresponding to $16.3\%\text{--}22.7\%$ of $M_{200c}$, or $1.04\times$ ($8/16 > 1\times$) to $1.44\times$ ($13/16 > 1\times$) of the \textit{entire} cosmic baryon budget $f_b = (1 + \mathcal{R}_{4/3}^{\circ})^{-1} = 15.71\%$. Equally telling, this unseen component must drop off steeply as $(1 + r/r_s)^{-4}$ with median scale radius $r_s = 92\text{ kpc}$ ($r_s/R_{s,\text{NFW}} = 0.146$, $6.8\times$ more compact than the NFW halo)---an independent lensing signature of the outer-halo RAR double-counting diagnosed directly in X-COP.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Summary of the CLASH lensing audit ($0.187 \le z \le 0.686$; Mistele et al.~\cite{mistele2025}, CLASH data \cite{postman2012,umetsu2016}): valid $M(r)$ NFW halos ($N = 20$, Model~C screened regime) vs.\ unscreened galaxy-scale RAR missing-baryon fits ($N = 16$).}
+\vspace{0.04cm}
+\footnotesize
+\setlength{\tabcolsep}{3.4pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcc}
+\toprule
+\textbf{CLASH Lensing Metric} & \textbf{Model~C (Screened, $N=20$)} & \textbf{Unscreened RAR ($N=16$)} \\
+\midrule
+Median $\log_{10}(M/M_\odot)$ & $15.15$ ($M_{200c}$) & $14.39$ / $14.45$ ($M_{\text{mm,tot}}$)$^{\dagger}$ \\
+Median $c_{200c}$ / Scale Radius & \textbf{4.07} ($0/20 < 1$; $R_s = 529\text{ kpc}$) & $r_s = 92\text{ kpc}$ ($6.8\times$ tighter) \\
+Unseen Mass / Cosmic $f_b M_{200c}$ & \textbf{0} (saturated DBI halo) & $1.04\times$ ($8/16 > 1$) / $1.44\times$ ($13/16 > 1$) \\
+Median $|\Phi(R_{200})|/|\Phi|_{\text{sat}}(z)$ & \textbf{38.1$\times$} ($10.3\text{--}165.9\times$) & --- \\
+\bottomrule
+\end{tabular}%
+}
+\par\vspace{0.04cm}\noindent\parbox{\columnwidth}{\scriptsize $^{\dagger}$Best-fit / $1/r^4$ extrapolated $M_b$ missing-mass fits from Mistele et al.~\cite{mistele2025} Table~2, normalized to $f_b = 1/(1 + \mathcal{R}_{4/3}^{\circ}) = 0.1571$.}
+\label{tab:clash}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.89\textwidth}{Fig5_CLASH_Lensing_Audit}{Fig5_CLASH_Lensing_Audit.png}
+\caption{CLASH strong+weak lensing audit ($0.19 \le z \le 0.69$; Mistele et al.~\cite{mistele2025}). \textit{Left (a):} Outer virial potential depth $|\Phi(R_{200})|/|\Phi|_{\text{sat}}(z)$ confirming all $20$ halos exceed the DBI saturation wall by $10.3\text{--}165.9\times$. \textit{Right (b):} Unscreened RAR missing-baryon crisis across the $16$ clusters with baryonic profiles: required unseen mass $M_{\text{mm,tot}}/(f_b M_{200c})$ vs.\ compactness $r_s/R_{s,\text{NFW}}$, exceeding $100\%$ of the cosmic baryon budget in $8/16$ (best-fit, red) to $13/16$ ($1/r^4$, orange) clusters while compressed $6.8\times$ tighter than the NFW halo.}
+\label{fig:clash}
+\end{figure*}
+
+\subsection{Bullet Cluster JWST strong lensing (Cha et al.~2025)}
+\label{sec:bullet}
+
+Finally, we audit the $146$-image, $37$-family JWST strong-lensing catalog of the Bullet Cluster ($z = 0.296$, including $6$ spectroscopically confirmed source systems at $z_s = 2.79\text{--}3.54$) from Cha et al.~\cite{cha2025} (Table~\ref{tab:bullet} and Fig.~\ref{fig:bullet}). Both the Main East cluster ($27$ families, $112$ images; median $R_E = 87.2\text{ kpc}$, $M(<R_E) = 5.14\times 10^{13}\,M_\odot$, reaching $9.07\times 10^{13}\,M_\odot$ in spec-$z$ System~11 at $114.8\text{ kpc}$) and the Bullet West subcluster ($10$ families, $34$ images; median $R_E = 67.2\text{ kpc}$, $M(<R_E) = 3.07\times 10^{13}\,M_\odot$, confirmed by spec-$z$ System~24 at $z_s = 2.990$, $67.4\text{ kpc}$, $3.11\times 10^{13}\,M_\odot$) exhibit local Einstein-radius depths $GM/(R_E c^2) = (2.2\text{--}2.9)\times 10^{-5}$ and integrated core depths $|\Phi_0|/c^2 \approx (6\text{--}10)\times 10^{-5}$, sitting $6\text{--}10\times$ above $|\Phi|_{\text{sat}}/c^2$. Because these aperture estimates use effective Einstein radii rather than a full multi-subcluster 2D/3D lens reconstruction, they serve as an order-of-magnitude consistency check: in Model~C, the saturated DBI condensate is deep enough ($6\text{--}10\times$ above $|\Phi|_{\text{sat}}/c^2$) to accommodate compact $3\text{--}9\times 10^{13}\,M_\odot$ cores decoupled from the ram-pressure-shocked X-ray gas \cite{clowe2006,cha2025}, subject to the nonlinear shell-crossing and full 3D merger-simulation caveats discussed in Section~\ref{sec:discussion}.
+
+\begin{table}[t]
+\centering
+\caption{Bullet Cluster ($z = 0.296$) JWST strong-lensing component summary from the $146$-image Cha et al.~\cite{cha2025} catalog.}
+\vspace{0.04cm}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Component / System} & $N_{\text{fam}}$ & $N_{\text{img}}$ & $R_E$ [kpc] & $M(<R_E)$ [$10^{13}\,M_\odot$] & $GM/(R_E c^2)$ \\
+\midrule
+Main East (Median) & $27$ & $112$ & $87.2$ & $5.14$ & $2.9\times 10^{-5}$ \\
+\quad Spec-$z$ Sys.~11 ($z_s=2.79$) & $1$ & $12$ & $114.8$ & $9.07$ & $3.8\times 10^{-5}$ \\
+Bullet West (Median) & $10$ & $34$ & $67.2$ & $3.07$ & $2.2\times 10^{-5}$ \\
+\quad Spec-$z$ Sys.~24 ($z_s=2.99$) & $1$ & $6$ & $67.4$ & $3.11$ & $2.2\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}%
+}
+\label{tab:bullet}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\smartfigure{0.89\textwidth}{Fig6_Bullet_Cluster_JWST}{Fig6_Bullet_Cluster_JWST.png}
+\caption{Bullet Cluster JWST strong-lensing audit (Cha et al.~\cite{cha2025}, $146$ images, $37$ families, $6$ spec-$z$ systems). \textit{Left (a):} Sky distribution separating the Main East cluster ($112$ images) and Bullet West subcluster ($34$ images). \textit{Right (b):} Enclosed lensing mass $M(<R_E)$ vs.\ effective Einstein radius $R_E$, confirming compact $3\text{--}9\times 10^{13}\,M_\odot$ cores within $67\text{--}115\text{ kpc}$ decoupled from the shocked gas.}
+\label{fig:bullet}
+\end{figure*}
+
+\section{Discussion, open problems, and falsifiable predictions}
+\label{sec:discussion}
+
+Transparency regarding what is established versus what remains open is essential:
+\begin{enumerate}
+\item \textit{Phenomenological status of $\mathcal{R}_{4/3}^{\circ}$:} While Table~\ref{tab:R43_z} proves empirically that $\mathcal{R}_{\text{eff}}(z) \approx 5.35$ is constant across $7.8\text{ Gyr}$ and matches Planck's $\omega_c/\omega_b = 5.35 \pm 0.08$ \cite{planck2018}, the action Eq.~(\ref{eq:action_part3}) still treats the initial condensate density $a_*$ and the coupling constant $\mathcal{R}_{4/3}^{\circ}$ in $a_0(\theta)$ as matched inputs rather than a dynamical attractor.
+\item \textit{High-redshift saturation-wall scaling ($z \approx 1$ disks):} Because Eq.~(\ref{eq:phi_sat}) scales as $|\Phi|_{\text{sat}}(z)/c^2 \propto (1 + z)^{-6}$, evaluating the static threshold at $z = 1.0$ yields $(0.81\text{--}1.64)\times 10^{-7}$ for $M_{\text{DBI}} = 0.420\text{--}0.459\text{ meV}$, lying $3\text{--}18\times$ below the potential depths of $z \sim 1$ MUSE-DARK~III disks ($|\Phi|/c^2 \sim 5\times 10^{-7}\text{--}1.5\times 10^{-6}$) \cite{ciocan2026iii}. Equation~(\ref{eq:phi_sat}) assumes a static background $Q_0$ and instantaneous collapse; whether finite halo collapse timescales and late-time acoustic evaporation prevent local overdensities from crossing $\mathcal{D}_c \approx 10$ inside $z \sim 1$ galaxies (preserving the observed MUSE-DARK~III RAR) requires full nonlinear cosmological field simulations.
+\item \textit{Effective-action scope and ghost-free dynamical completion (Part~IV):} Equation~(\ref{eq:action_part3}) should be read as a quasi-static effective parametrization of the screened vector--DBI sector rather than a final UV-complete action. A preliminary perturbative kinetic audit around inhomogeneous backgrounds reveals two specific pathologies when $S(\mathcal{D})$ and $a_0(\theta)$ are inserted algebraically as direct functions of $Q$ and $\theta$ inside $\mathcal{F}_{\text{MOND}}$: (i)~at large condensate Lorentz factor ($\gamma \gg 1$), the second derivative $\mathcal{F}_{QQ} \propto \gamma^6$ overwhelms the healthy DBI kinetic coefficient $\mathcal{L}_{QQ}^{\text{DBI}} = \gamma^3$, inducing a kinetic ghost across the screening wall; and (ii)~for any bounded UV response $\mu_\varphi(u) \le \lambda_s$, the integrated asymptotic offset forces an effective Einstein--Aether coefficient $c_2^{\text{eff}} = \frac{1}{2}\mathcal{F}_{\theta\theta} < 0$ in the high-acceleration regime ($u \gtrsim 2.22$). Both pathologies are resolved cleanly by decoupling the screening and cosmological-tracking dependencies from the direct kinetic invariants: replacing $S(\mathcal{D}(Q))$ with a canonically normalized screening scalar $\chi$ conformally coupled to the DBI sector (sourced by $\rho_{\text{DBI}} - 3P_{\text{DBI}}$ with strictly positive $\partial^2\mathcal{L}/\partial Q^2 > 0$), and tracking $\theta/3 \simeq H(z)$ via a light cosmological scalar $\psi$ frozen on sub-horizon scales ($c_2^{\text{eff}} \equiv 0$). The full Hamiltonian/Ostrogradsky stability analysis of this $(\chi,\psi)$ completion---along with explicit tensor/vector perturbation proofs of $c_T = c$ and $\Psi = \Phi$---is deferred to Part~IV.
+\item \textit{Single-stream caustic limitation in high-velocity mergers:} A classical shift-symmetric $P(X)$ scalar fluid is single-stream; during a $\sim 3{,}000\text{ km s}^{-1}$ Bullet Cluster collision, naive fluid evolution can form caustics \cite{felder2002} unless UV wave-like or multi-stream degrees of freedom regularize the shell-crossing core (a known shared limitation with AeST \cite{skordis2021}). Full 3D nonlinear merger simulations are required to test core survival and NFW halo formation quantitatively.
+\item \textit{Solar System quadrupole $Q_2$:} While Eq.~(\ref{eq:mu_uv}) eliminates anomalous radial forces at Saturn, the external Milky Way field still induces a subtle quadrupole $Q_2$ constrained by Cassini/DE440 \cite{park2026,vokrouhlicky2024}, which must be evaluated in full 3D boundary-value solutions of Eq.~(\ref{eq:poisson_phi}).
+\item \textit{Near-term falsifiable predictions:} (i)~Spectroscopic source redshifts for Euclid~DR1 ECLIPSE lenses \cite{nersesian2026,lines2026} will directly test the $\theta_E \ge 1.3''$ group transition and $a_0(z) \propto H(z)$; (ii)~joint CMB + DES~Y3/KiDS/Euclid weak-lensing sampling in patched \texttt{CLASS} will test whether $M_{\text{DBI}}$ is detected inside the $0.40\text{--}0.46\text{ meV}$ sweet spot ($S_8 \approx 0.72\text{--}0.79$) or pushed toward zero; and (iii)~high-resolution Lyman-$\alpha$ and dwarf-halo counts at $z = 0$ vs.\ $z = 3$ will test the steep $c_s(a) \propto a^3$ acoustic washout signature.
+\end{enumerate}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have formulated and empirically audited the \textit{Screened Vector--DBI} completion of $\Lambda\text{TSM}$ across eight galactic and cluster archives anchored to Planck~2018 CMB \cite{planck2018}. Embedding the Part~II finite-tension DBI condensate into a unit-timelike vector--scalar action preserves $100\%$ of the Part~II CMB, BBN, and linear perturbation results, enforces $c_T = c$ and $\Psi = \Phi$, and links $a_0(z) = cH(z)/\mathcal{R}_{4/3}^{\circ}$ covariantly to $\theta = \nabla_\mu A^\mu$ (confirmed invariant across $7.8\text{ Gyr}$ by MUSE-DARK~III at $5.343 \pm 0.137$ \cite{ciocan2026iii}). Without introducing new mass scales beyond Part~II, the tension window ($M_{\text{DBI}} \approx 0.42\text{--}0.46\text{ meV}$) generates both a potential-depth saturation wall $|\Phi|_{\text{sat}}/c^2 \approx (0.52\text{--}1.05)\times 10^{-5}$ and a late-time acoustic cutoff in \texttt{CLASS} that erases galactic condensate perturbations ($0.04\%$ at $k = 1\,h\,\text{Mpc}^{-1}$) while preserving rich clusters ($92.6\%$), $z = 3$ Lyman-$\alpha$ structure ($99.73\%$), and weak-lensing $S_8 = 0.771$. Across $12$ X-COP clusters, additive and naively coupled models are directly falsified by outer-halo negativity ($8/12$), while in $16$ CLASH lensing clusters an unscreened galaxy-scale RAR demands unseen missing baryons exceeding the entire cosmic baryon budget in $8/16\text{--}13/16$ halos ($1.04\text{--}1.44\times$, compressed $6.8\times$ tighter than $R_{s,\text{NFW}}$). Conversely, covariant overdensity screening (Model~C) yields a positive X-COP mass budget locked at $M_{\text{DBI}}/M_{\text{bar}}(R_{500}) = 5.339$ ($-0.52\%$ vs.\ $\mathcal{R}_{4/3}^{\circ}$), remains consistent with physical CLASH $M(r)$ NFW halos ($c_{200c} = 4.07$, $0/20 < 1$; $10.3\text{--}165.9\times$ above saturation), and accommodates the $3\text{--}9\times 10^{13}\,M_\odot$ aperture lensing cores in the Bullet Cluster, setting the stage for the ghost-free $(\chi,\psi)$ dynamical completion and Solar System $Q_2$ audit in Part~IV.
+
+\section*{Acknowledgements}
+The author thanks the Planck, X-COP, CLASH, Euclid (ECLIPSE), MUSE-DARK, SLACS, SPARC, LVDB, and JWST Bullet Cluster teams (as well as DESI and Pantheon+ via the companion Part~II baseline) for public data releases. Generative AI tools (Google Gemini) were used for language editing, formatting, and auxiliary scripting; the author conceived the study, independently verified all analyses and numerical results, and takes full responsibility for this manuscript.
+
+\section*{Declarations}
+
+\noindent\textbf{Data Availability Statement:} {\sloppy The complete reproducibility package for this study---including the symbolic verification script, patched \texttt{CLASS v3.4.0} scale-separation sweep, multi-archive cluster and lensing audit scripts (X-COP, CLASH, Euclid~DR1, Bullet Cluster), all synchronized CSV tables, and 300~DPI publication figures---is openly archived alongside companion Parts~I and~II on Zenodo (Part~I: \href{https://doi.org/10.5281/zenodo.23293328}{https://doi.org/\allowbreak 10.5281/\allowbreak zenodo.23293328}; Part~II: \href{https://doi.org/10.5281/zenodo.23077417}{https://doi.org/\allowbreak 10.5281/\allowbreak zenodo.23077417}; Part~III V1.1: \href{https://doi.org/10.5281/zenodo.24779642}{https://doi.org/\allowbreak 10.5281/\allowbreak zenodo.24779642}) and GitHub (\href{https://github.com/Tomer-Haimovich/The-Phantom-Metric}{https://github.com/\allowbreak Tomer-Haimovich/\allowbreak The-Phantom-Metric}).\par}
+\smallskip
+
+\noindent\textbf{Funding:} This research received no specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+\smallskip
+
+\noindent\textbf{Conflict of Interest:} The author declares no competing financial or non-financial interests.
+\smallskip
+
+\noindent\textbf{Author Contributions:} Tomer Haimovich: Conceptualization, Methodology, Software, Validation, Formal analysis, Data curation, Writing, Visualization.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0.1pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{haimovich2026a}
+T. Haimovich, ``Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23293328}{10.5281/zenodo.23293328}.
+
+\bibitem{haimovich2026b}
+T. Haimovich, ``The Topological Saturation Model ($\Lambda\text{TSM}$): Exact Covariant DBI Cosmology, Finite-Tension Constraints, and Full \texttt{Cobaya} MCMC Analysis,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23077417}{10.5281/zenodo.23077417}.
+
+\bibitem{planck2018}
+Planck Collaboration, N. Aghanim \textit{et al.}, ``Planck 2018 results. VI. Cosmological parameters,'' \textit{Astron. Astrophys.} \textbf{641}, A6 (2020).
+
+\bibitem{milgrom1983}
+M. Milgrom, ``A Modification of the Newtonian Dynamics as a Possible Alternative to the Hidden Mass Hypothesis,'' \textit{Astrophys. J.} \textbf{270}, 365--370 (1983).
+
+\bibitem{bekenstein1984}
+J. Bekenstein and M. Milgrom, ``Does the missing mass problem signal the breakdown of Newtonian gravity?,'' \textit{Astrophys. J.} \textbf{286}, 7--14 (1984).
+
+\bibitem{skordis2021}
+C. Skordis and T. Z{\l}o\'{s}nik, ``New Relativistic Theory for Modified Newtonian Dynamics,'' \textit{Phys. Rev. Lett.} \textbf{127}(16), 161302 (2021).
+
+\bibitem{bekenstein2004}
+J. D. Bekenstein, ``Relativistic Gravitation Theory for the Modified Newtonian Dynamics Paradigm,'' \textit{Phys. Rev. D} \textbf{70}(8), 083509 (2004).
+
+\bibitem{berezhiani2015}
+L. Berezhiani and J. Khoury, ``Theory of dark matter superfluidity,'' \textit{Phys. Rev. D} \textbf{92}(10), 103510 (2015).
+
+\bibitem{khoury2015}
+J. Khoury, ``Alternative to particle dark matter,'' \textit{Phys. Rev. D} \textbf{91}(2), 024022 (2015).
+
+\bibitem{abbott2017}
+B. P. Abbott \textit{et al.} [LIGO Scientific and Virgo Collaborations], ``Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A,'' \textit{Astrophys. J. Lett.} \textbf{848}(2), L13 (2017).
+
+\bibitem{lesgourgues2011}
+J. Lesgourgues, ``The Cosmic Linear Anisotropy Solving System (CLASS) I: Overview,'' \texttt{arXiv:1104.2932} (2011).
+
+\bibitem{blas2011}
+D. Blas, J. Lesgourgues, and T. Tram, ``The Cosmic Linear Anisotropy Solving System (CLASS) II: Approximation schemes,'' \textit{J. Cosmol. Astropart. Phys.} \textbf{2011}(07), 034 (2011).
+
+\bibitem{navarro1997}
+J. F. Navarro, C. S. Frenk, and S. D. M. White, ``A Universal Density Profile from Hierarchical Clustering,'' \textit{Astrophys. J.} \textbf{490}(2), 493--508 (1997).
+
+\bibitem{eckert2019}
+D. Eckert \textit{et al.}, ``Non-thermal pressure support in X-COP galaxy clusters,'' \textit{Astron. Astrophys.} \textbf{621}, A40 (2019).
+
+\bibitem{ettori2019}
+S. Ettori \textit{et al.}, ``Hydrostatic mass profiles in X-COP galaxy clusters,'' \textit{Astron. Astrophys.} \textbf{621}, A39 (2019).
+
+\bibitem{ghirardini2019}
+V. Ghirardini \textit{et al.}, ``Universal thermodynamic properties of the intracluster medium over two decades in radius in the X-COP sample,'' \textit{Astron. Astrophys.} \textbf{621}, A41 (2019).
+
+\bibitem{postman2012}
+M. Postman \textit{et al.}, ``The Cluster Lensing and Supernova survey with Hubble: An Overview,'' \textit{Astrophys. J. Suppl. Ser.} \textbf{199}(2), 25 (2012).
+
+\bibitem{umetsu2016}
+K. Umetsu \textit{et al.}, ``CLASH: Joint Analysis of Strong-Lensing, Weak-Lensing Shear, and Magnification Data for 20 Galaxy Clusters,'' \textit{Astrophys. J.} \textbf{821}(2), 116 (2016).
+
+\bibitem{mistele2025}
+T. Mistele \textit{et al.}, ``Mass models of galaxy clusters from a non-parametric weak-lensing reconstruction,'' \textit{Open J. Astrophys.} \textbf{8}, DOI: \href{https://doi.org/10.33232/001c.144242}{10.33232/001c.144242} (2025), \texttt{arXiv:2506.13716}.
+
+\bibitem{clowe2006}
+D. Clowe \textit{et al.}, ``A Direct Empirical Proof of the Existence of Dark Matter,'' \textit{Astrophys. J. Lett.} \textbf{648}(2), L109--L113 (2006).
+
+\bibitem{cha2025}
+S. Cha \textit{et al.}, ``A High-Caliber View of the Bullet Cluster through JWST Strong and Weak Lensing Analyses,'' \textit{Astrophys. J. Lett.} \textbf{987}(1), L15 (2025), \texttt{arXiv:2503.21870}.
+
+\bibitem{lelli2016}
+F. Lelli, S. S. McGaugh, and J. M. Schombert, ``SPARC: Mass Models for 175 Disk Galaxies with Spitzer Photometry and Accurate Rotation Curves,'' \textit{Astron. J.} \textbf{152}(6), 157 (2016).
+
+\bibitem{mcgaugh2016}
+S. S. McGaugh, F. Lelli, and J. M. Schombert, ``Radial Acceleration Relation in Rotationally Supported Galaxies,'' \textit{Phys. Rev. Lett.} \textbf{117}(20), 201101 (2016).
+
+\bibitem{pace2025}
+A. B. Pace, ``The Local Volume Database: a library of the observed properties of nearby dwarf galaxies and star clusters,'' \texttt{arXiv:2411.07424} (2025).
+
+\bibitem{auger2009}
+M. W. Auger \textit{et al.}, ``The Sloan Lens ACS Survey. IX. Colors, Lensing, and Stellar Masses of Early-Type Galaxies,'' \textit{Astrophys. J.} \textbf{705}(2), 1099--1115 (2009).
+
+\bibitem{shu2017}
+Y. Shu \textit{et al.}, ``The Sloan Lens ACS Survey. XIII. Discovery of 40 New Galaxy-Scale Strong Lenses,'' \textit{Astrophys. J.} \textbf{851}(1), 48 (2017).
+
+\bibitem{ciocan2026iii}
+B. I. Ciocan \textit{et al.}, ``MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts,'' \textit{Astron. Astrophys.} \textbf{709}, L16 (2026), \texttt{arXiv:2604.22613}.
+
+\bibitem{nersesian2026}
+Euclid Collaboration: A. Nersesian \textit{et al.}, ``Euclid DR1 ECLIPSE D: Photometric redshifts and the first census of strong lenses,'' \texttt{arXiv:2611.15877} (2026); ECLIPSE DR1 Catalogue \texttt{v20261103}, DOI: \href{https://doi.org/10.5281/zenodo.19654904}{10.5281/zenodo.19654904}.
+
+\bibitem{lines2026}
+Euclid Collaboration: N. E. P. Lines \textit{et al.}, ``Euclid DR1 ECLIPSE A: Strong lens catalogue overview,'' \texttt{arXiv:2611.15883} (2026).
+
+\bibitem{abbott2022des}
+T. M. C. Abbott \textit{et al.} [DES Collaboration], ``Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing,'' \textit{Phys. Rev. D} \textbf{105}(2), 023520 (2022).
+
+\bibitem{asgari2021kids}
+M. Asgari \textit{et al.} [KiDS Collaboration], ``KiDS-1000 cosmology: Cosmic shear constraints and comparison between two point statistics,'' \textit{Astron. Astrophys.} \textbf{645}, A104 (2021).
+
+\bibitem{viel2013}
+M. Viel \textit{et al.}, ``Warm dark matter as a solution to the small scale crisis: New constraints from high redshift Lyman-$\alpha$ forest data,'' \textit{Phys. Rev. D} \textbf{88}, 043502 (2013).
+
+\bibitem{irsic2017}
+V. Ir\v{s}i\v{c} \textit{et al.}, ``First Constraints on Fuzzy Dark Matter from Lyman-$\alpha$ Forest Data and Hydrodynamical Simulations,'' \textit{Phys. Rev. Lett.} \textbf{119}, 031302 (2017).
+
+\bibitem{felder2002}
+G. Felder, L. Kofman, and A. Starobinsky, ``Caustics in tachyon matter and other Born--Infeld scalars,'' \textit{J. High Energy Phys.} \textbf{2002}(09), 026 (2002).
+
+\bibitem{vokrouhlicky2024}
+D. Vokrouhlick\'{y}, D. Nesvorn\'{y}, and S. Tremaine, ``Testing MOND on small bodies in the remote solar system,'' \textit{Astrophys. J.} \textbf{968}, 47 (2024).
+
+\bibitem{park2026}
+R. S. Park \textit{et al.}, ``Improved constraints on modified Newtonian gravity from Cassini radio tracking data,'' \textit{Phys. Rev. D} \textbf{114}(2), 024066 (2026).
+
+\end{thebibliography}
+
+\end{document}
