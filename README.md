@@ -266,7 +266,6 @@ python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
 
 ## Citation
 
-```bibtex
 @misc{haimovich2026a,
   author    = {Haimovich, Tomer},
   title     = {Testing a Cosmologically Anchored, Redshift-Dependent
