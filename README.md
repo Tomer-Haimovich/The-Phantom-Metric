@@ -3,6 +3,7 @@
 [![Zenodo Part I](https://img.shields.io/badge/Zenodo_Part_I_(V11_Latest)-10.5281%2Fzenodo.23293328-blue.svg)](https://doi.org/10.5281/zenodo.23293328)
 [![Zenodo Part II](https://img.shields.io/badge/Zenodo_Part_II_(V11_Latest)-10.5281%2Fzenodo.23077417-blue.svg)](https://doi.org/10.5281/zenodo.23077417)
 [![Zenodo Part III](https://img.shields.io/badge/Zenodo_Part_III_(V1.1_Latest)-10.5281%2Fzenodo.24779642-blue.svg)](https://doi.org/10.5281/zenodo.24779642)
+[![Zenodo Part IV](https://img.shields.io/badge/Zenodo_Part_IV_(V1.0_Latest)-10.5281%2Fzenodo.24889726-blue.svg)](https://doi.org/10.5281/zenodo.24889726)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0002--1536--1397-A6CE39.svg)](https://orcid.org/0009-0002-1536-1397)
 [![Boltzmann Solver](https://img.shields.io/badge/CLASS-v3.4.0_%2B_HyRec2020-success.svg)](https://github.com/lesgourg/class_public)
 [![MCMC](https://img.shields.io/badge/Cobaya-5--Run_MCMC_(R--1_%3C0.01)-informational.svg)](https://cobaya.readthedocs.io/)
@@ -10,7 +11,7 @@
 [![Python](https://img.shields.io/badge/Python-3.9%2B-yellow.svg)](https://www.python.org/)
 
 **Author:** Tomer Haimovich ([ORCID: 0009-0002-1536-1397](https://orcid.org/0009-0002-1536-1397)) | **Contact:** tomerhaimovich@gmail.com  
-**Current Release:** Part I (V11), Part II (V11) & Part III (V1.1) (December 5, 2026) *(All Zenodo links below use permanent DOIs)*
+**Current Release:** Part I (V11), Part II (V11), Part III (V1.1) & Part IV (V1.0) (December 6, 2026) *(All Zenodo links below use permanent DOIs)*
 
 * **Part I — Galactic Lensing, Disk Kinematics & 3D Dwarf Spheroidals (V11):**  
   *Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals*  
@@ -21,6 +22,9 @@
 * **Part III — Screened Vector–DBI Completion, Acoustic Scale Separation & Galaxy Cluster Audit (V1.1):**  
   *Screened Vector–DBI Completion of the Topological Saturation Model (ΛTSM): Acoustic Scale Separation and Multi-Archive Galaxy Cluster Audit*  
   PDF: [`Part_III_Screened_Vector_DBI_Completion_of_the_TSM_V1.1.pdf`](./Part_III_Vector_DBI_Clusters_V1.1_Package/01_manuscript/Part_III_Screened_Vector_DBI_Completion_of_the_TSM_V1.1.pdf) | Package: [`Part_III_Vector_DBI_Clusters_V1.1_Package/`](./Part_III_Vector_DBI_Clusters_V1.1_Package/README.md) | Concept DOI: [10.5281/zenodo.24779642](https://doi.org/10.5281/zenodo.24779642)
+* **Part IV — Five-Sector Covariant EFT Completion, Horndeski Tidal Decoupling & Forward-PDE Cluster Solutions (V1.0):**  
+  *Covariant Completion of the Topological Saturation Model (ΛTSM): Horndeski Tidal Decoupling, Galactic Ponderomotive Expulsion, and Forward-PDE Cluster Solutions*  
+  PDF: [`Part_IV_Unified_Completion_of_LTSM_V1.0.pdf`](./Part_IV_Unified_Completion_V1.0_Package/Part_IV_Unified_Completion_of_LTSM_V1.0.pdf) | Package: [`Part_IV_Unified_Completion_V1.0_Package/`](./Part_IV_Unified_Completion_V1.0_Package/README.md) | Concept DOI: [10.5281/zenodo.24889726](https://doi.org/10.5281/zenodo.24889726) *(Version 1.0 DOI: [10.5281/zenodo.24889727](https://doi.org/10.5281/zenodo.24889727))*
 
 ---
 
@@ -28,9 +32,9 @@
 
 Standard six-parameter ΛCDM cosmology treats the cold dark matter physical density as an unconstrained parameter ($`\omega_{\mathrm{cdm}} = 0.12000 \pm 0.00120`$ in Planck 2018) alongside numerous per-galaxy halo parameters across galactic kinematics and strong-lensing catalogs.
 
-This repository provides the complete, SHA-256-verified reproducibility suites for **Part I (V11)**, **Part II (V11)**, and **Part III (V1.1)** of the **Topological Saturation Model (ΛTSM)**: a unified 282-line C patch for **`CLASS v3.4.0`** and **`HyRec2020`**, a converged five-run real-likelihood **`Cobaya` MCMC** suite (**Full Planck 2018 including `Commander` low-ℓ $`TT`$ + DESI 2024 DR1 BAO + Pantheon+**), deterministic MAP minimizations, the relativistic **Screened Vector–DBI** galaxy-cluster and strong-lensing completion, standalone Python verification pipelines across **eight independent galactic and cluster archives**, and an interactive Excel workbench.
+This repository provides the complete, SHA-256-verified reproducibility suites for **Part I (V11)**, **Part II (V11)**, **Part III (V1.1)**, and **Part IV (V1.0)** of the **Topological Saturation Model (ΛTSM)**: a unified 282-line C patch for **`CLASS v3.4.0`** and **`HyRec2020`**, a converged five-run real-likelihood **`Cobaya` MCMC** suite (**Full Planck 2018 including `Commander` low-ℓ $`TT`$ + DESI 2024 DR1 BAO + Pantheon+**), deterministic MAP minimizations, the quasi-static **Screened Vector–DBI** galaxy-cluster audit (Part III), the five-sector **Covariant EFT Completion** resolving Cassini/DE440 Solar System quadrupole ($`Q_2`$), pulsar preferred-frame ($`\alpha_2`$), $`z \approx 1`$ frozen-halo, and forward-PDE cluster obstacles at a single fiducial parameter set (Part IV), standalone Python verification pipelines across **eight independent galactic and cluster archives**, and an interactive Excel workbench.
 
-In the cosmological sector (Part II), Cold Dark Matter is replaced by a minimally coupled, shift-symmetric Horndeski $`G_2(X)`$ **Dirac–Born–Infeld (DBI)** scalar condensate ($`V = 0`$, tension scale $`M_{\mathrm{DBI}}`$). Being strictly barotropic with $`w_{\mathrm{eff}}(a) = [1 + (a_*/a)^6]^{-1/2}`$ and $`c_s^2 = c_a^2 = w_{\mathrm{eff}}^2 = \gamma^{-2}`$, it satisfies exact separate covariant conservation ($`\nabla^\mu T_{\mu\nu} = 0`$) and luminal gravitational-wave propagation ($`c_T = c`$). Postulating a single redshift-invariant partition ansatz, $`\mathcal{R}_{4/3}^{\circ} \equiv \omega_{\mathrm{DBI,asym}}/\omega_b = \frac{16}{3}\left(1 + \frac{1}{16\pi^2}\right) \approx 5.36710706`$, defines a nested five-parameter ($`k = 5`$) saturated limit ($`M_{\mathrm{DBI}} \to 0`$) and a six-parameter ($`k = 6`$) finite-tension extension ($`M_{\mathrm{DBI}} > 0`$). Embedding this DBI condensate into a unit-timelike **Screened Vector–DBI** architecture (Part III) preserves 100% of Part II linear cosmology, enforces zero gravitational slip ($`\Psi = \Phi`$), generates an intrinsic potential-depth saturation wall ($`\vert{}\Phi\vert{}_{\mathrm{sat}}/c^2 = c_{s,0}^2/2`$, with no new mass scales beyond Part II) and late-time acoustic scale separation in `CLASS v3.4.0`, and resolves the galaxy-to-cluster transition across **X-COP**, **CLASH**, and **JWST Bullet Cluster** lensing alongside the five Part I galactic archives (**SLACS**, **Euclid DR1 ECLIPSE**, **MUSE-DARK III**, **SPARC**, and **LVDB**).
+In the cosmological sector (Part II), Cold Dark Matter is replaced by a minimally coupled, shift-symmetric Horndeski $`G_2(X)`$ **Dirac–Born–Infeld (DBI)** scalar condensate ($`V = 0`$, tension scale $`M_{\mathrm{DBI}}`$). Being strictly barotropic with $`w_{\mathrm{eff}}(a) = [1 + (a_*/a)^6]^{-1/2}`$ and $`c_s^2 = c_a^2 = w_{\mathrm{eff}}^2 = \gamma^{-2}`$, it satisfies exact separate covariant conservation ($`\nabla^\mu T_{\mu\nu} = 0`$) and luminal gravitational-wave propagation ($`c_T = c`$). Postulating a single redshift-invariant partition ansatz, $`\mathcal{R}_{4/3}^{\circ} \equiv \omega_{\mathrm{DBI,asym}}/\omega_b = \frac{16}{3}\left(1 + \frac{1}{16\pi^2}\right) \approx 5.36710706`$, defines a nested five-parameter ($`k = 5`$) saturated limit ($`M_{\mathrm{DBI}} \to 0`$) and a six-parameter ($`k = 6`$) finite-tension extension ($`M_{\mathrm{DBI}} > 0`$). Part III embedded this DBI condensate into a quasi-static **Screened Vector–DBI** parametrization ($`\Psi = \Phi`$, $`c_T = c`$), auditing the galaxy-to-cluster transition across **X-COP**, **CLASH**, and **JWST Bullet Cluster** lensing alongside the five Part I galactic archives (**SLACS**, **Euclid DR1 ECLIPSE**, **MUSE-DARK III**, **SPARC**, and **LVDB**). **Part IV** upgrades that quasi-static parametrization into a five-sector covariant EFT—coupling the gravity–Aether and ponderomotive DBI sectors to a saturating Horndeski Gauss–Bonnet scalar $`\sigma`$, a 3D gradient-barrier Symmetron $`\chi`$, an analytic $`C^\infty`$ logarithmic tracker $`\psi`$, and a capless response $`\mu_M(u)`$—eliminating the $`\mathcal{F}_{QQ}`$ kinetic ghost and $`c_2^{\mathrm{eff}} < 0`$ instability, lowering Saturn's quadrupole to $`Q_2 = 6.39 \times 10^{-28}\,\mathrm{s}^{-2}`$ (8.1× below Cassini/DE440), clearing $`z = 1`$ galactic halos in < 0.15 Gyr at $`M_{\mathrm{DBI}} = 0.300`$ meV, and verifying forward nonlinear PDE cluster solutions on 12/12 X-COP and 20/20 CLASH halos without regressing SPARC, SLACS IX, CMB, or Lyman-α fits.
 
 > **Terminological & Referee Note:** $`\omega_{\mathrm{DBI,asym}}`$ (denoted $`\omega_{\mathrm{phantom}}`$ in Part I, with local energy density $`\rho_\phi`$) represents **neither** a phantom ghost ($`w < -1`$) **nor** particulate dark matter; it denotes the early-universe asymptotic dust density of the ghost-free, causal ($`0 < c_s^2 < 1`$) shift-symmetric DBI condensate. In archived `Cobaya` outputs, the derived column labeled `omega_cdm` stores $`\omega_{\mathrm{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\omega_b`$ for direct one-to-one comparison with ΛCDM in `GetDist`.
 
@@ -44,20 +48,26 @@ In natural particle-physics units ($`\hbar = c = 1`$), the minimally coupled, sh
 S = \int d^4x \sqrt{-g} \left[ \frac{R - 2\Lambda}{16\pi G} - M_{\mathrm{DBI}}^4\sqrt{1 - \frac{2X}{M_{\mathrm{DBI}}^4}} + M_{\mathrm{DBI}}^4 + \mathcal{L}_m(\psi_m, g_{\mu\nu}) \right]
 ```
 
-In Part III, this kinetic DBI sector is embedded into a unit-timelike vector–scalar architecture ($`A_\mu A^\mu = -1`$, $`Q \equiv A^\mu\nabla_\mu\phi`$, $`Y \equiv (g^{\mu\nu} + A^\mu A^\nu)\nabla_\mu\phi\nabla_\nu\phi`$, $`\theta \equiv \nabla_\mu A^\mu`$), which reduces identically to the Part II action on FLRW backgrounds and in linear Boltzmann perturbation theory while enforcing $`c_T = c`$ and $`\Psi = \Phi`$.
+In Part III, this kinetic DBI sector is embedded into a unit-timelike vector–scalar architecture ($`A_\mu A^\mu = -1`$, $`Q \equiv A^\mu\nabla_\mu\phi`$, $`Y \equiv (g^{\mu\nu} + A^\mu A^\nu)\nabla_\mu\phi\nabla_\nu\phi`$, $`\theta \equiv \nabla_\mu A^\mu`$), which reduces identically to the Part II action on FLRW backgrounds and in linear Boltzmann perturbation theory while enforcing $`c_T = c`$ and $`\Psi = \Phi`$. In **Part IV**, algebraic screening closures are replaced by a five-sector covariant EFT,
 
-Every cross-scale link across Parts I–III is anchored by the phenomenological partition postulate $`\mathcal{R}_{4/3}^{\circ}`$ (classified explicitly as a falsifiable phenomenological ansatz rather than a first-principles derivation from the DBI action):
+```math
+S = \int d^4x \sqrt{-g} \left[ \mathcal{L}_{\mathrm{grav}+A} + \mathcal{L}_{\mathrm{DBI}} + \mathcal{L}_{\chi} + \mathcal{L}_{\psi} + \mathcal{L}_{\sigma} - \Lambda_0 - \lambda(A_\mu A^\mu + 1) \right] + S_m[g_{\mu\nu}, \psi_m]
+```
 
-| Physical Quantity | Analytical Relation | Value (Baseline / V11 Joint Posterior) | Physical Role & Cross-Scale Synchronization |
+with bare Aether expansion stiffness $`c_2 = 5.0 \times 10^{-9}`$ ($`c_1 = -c_3 = K_B = 1 \times 10^{-9}`$), decoupling factor $`B(\chi,\sigma) = \exp(-\sigma^2/\sigma_{\max}^2)/[1 + \alpha_B(\chi/\chi_0)^2]`$, capless monotonic response $`\mu_M(u) = u\exp(1.039\,u + 5.774\,u^4)`$, ponderomotive DBI coupling $`g(u) = g_{\max}u^4/(u_0^4 + u^4)`$, analytic tracker $`\Theta = \sqrt{\theta^2/9 + \epsilon_{\mathrm{IR}}^2 H_0^2}`$, and saturating Horndeski Gauss–Bonnet coupling $`\frac{1}{2}f(\sigma)\mathcal{G}`$.
+
+Every cross-scale link across Parts I–IV is anchored by the phenomenological partition postulate $`\mathcal{R}_{4/3}^{\circ}`$ (classified explicitly as a falsifiable phenomenological ansatz rather than a first-principles derivation from the DBI action):
+
+| Physical Quantity | Analytical Relation | Value (Baseline / V11 Joint / Part IV Fiducial) | Physical Role & Cross-Scale Synchronization |
 | :--- | :--- | :--- | :--- |
 | **Partition Ansatz** | $`\mathcal{R}_{4/3}^{\circ} \equiv \frac{\omega_{\mathrm{DBI,asym}}}{\omega_b} = \frac{16}{3}\left(1 + \frac{1}{16\pi^2}\right)`$ | 5.36710706 | Fixes $`\omega_{\mathrm{DBI,asym}}`$ ($`\Delta k = -1`$ a priori; $`\Delta k_{\mathrm{joint}} = -1`$ empirically) |
 | **Asymptotic Condensate Density** | $`\omega_{\mathrm{DBI,asym}} = \mathcal{R}_{4/3}^{\circ}\omega_b`$ | 0.120062 (at $`\omega_b = 0.02237`$) | Within +0.052% of Planck 2018 $`\omega_{\mathrm{cdm}}`$; +0.24σ on Planck+Commander MCMC |
 | **Exact Barotropic DBI Fluid** | $`u(a) = u_0 a^{-3}`$, $`\gamma(a) = \sqrt{1 + u(a)^2}`$ | $`w_{\mathrm{eff}} = \gamma^{-1}`$, $`c_s^2 = c_a^2 = \gamma^{-2}`$ | Exact $`\nabla^\mu T_{\mu\nu} = 0`$, $`c_T = c`$, zero entropy perturbations ($`\Gamma_\phi \equiv 0`$) |
-| **Cosmological Tension Bound** | Linear flat prior $`M_{\mathrm{DBI}} \in [10^{-4}, 1.2]`$ meV | $`M_{\mathrm{DBI}} < 0.513`$ meV (95% C.L.) | $`w_{0,\mathrm{DBI}} < 7.17 \times 10^{-3}`$, $`c_{s,0}^2 < 5.14 \times 10^{-5}`$; sweet spot 0.420 meV ($`S_8 = 0.771`$) |
-| **Potential-Depth Saturation Wall** | $`\vert{}\Phi\vert{}_{\mathrm{sat}}(z)/c^2 = c_s^2(z)/2 = [2\gamma(z)^2]^{-1}`$ | $`(0.52\text{--}1.05) \times 10^{-5}`$ at $`z = 0`$ | Intrinsic boundary (no new mass scales) separating galaxies (RAR) from clusters (screened DBI) |
+| **Cosmological Tension Scale** | Linear prior $`M_{\mathrm{DBI}} \in [10^{-4}, 1.2]`$ meV | $`< 0.513`$ meV (95% C.L.); **0.300 meV** (Part IV) | Part IV lowers $`M_{\mathrm{DBI}}`$ from 0.420 to 0.300 meV ($`S_8 = 0.828`$, CMB $`\le 0.0067`$%, linear shear −10.2%) |
+| **Galactic Clearing & Screening** | $`\Phi_{\mathrm{eff}} = \Phi_{\mathrm{grav}} + \frac{c^2}{2}g(u)`$; 3D Symmetron $`\chi`$ | $`v_{\mathrm{exp}} = 948`$ km s⁻¹, $`M_\chi/M_P = 2 \times 10^{-3}`$ | Expels cold $`z \le 1`$ galactic halos in < 0.15 Gyr while retaining 93.6–96.6% in clusters (Part IV) |
+| **Solar System Tidal Decoupling** | $`\frac{1}{2}f(\sigma)\mathcal{G}`$, $`B_{\mathrm{ODE}} = \exp(-\sigma^2/\sigma_{\max}^2)`$ | $`R_{\mathrm{sc}}(\odot) = 10{,}000`$ AU, $`\eta_{\mathrm{GB}} = 0.25`$ | Lowers Saturn $`Q_2`$ to $`6.39 \times 10^{-28}\,\mathrm{s}^{-2}`$ (8.1× < Cassini) with $`B_{\mathrm{SPARC}} = 1.000000`$ (Part IV) |
 | **Background Expansion** | $`\Omega_{m,0} = (\omega_b + \omega_{\mathrm{DBI,asym}} + \omega_\nu)/h^2`$ | $`H_0 = 67.42 \pm 0.12`$ km s⁻¹ Mpc⁻¹ | Joint V11: $`\Omega_{m,0} = 0.3138 \pm 0.0020`$ ($`k=5`$) / $`0.3132 \pm 0.0022`$ ($`k=6`$) |
-| **Present-Day RAR Scale** | $`a_0(0) = \frac{cH_0}{\mathcal{R}_{4/3}^{\circ}}`$ | 1.2194 × 10⁻¹⁰ m s⁻² (Part I ref.) | Joint V11: (1.2204 ± 0.0022) [$`k=5`$] / (1.2205 ± 0.0021) [$`k=6`$] × 10⁻¹⁰ m s⁻² (+0.09%) |
-| **Redshift-Dependent RAR** | $`a_0(\theta) = \frac{c\theta}{3\mathcal{R}_{4/3}^{\circ}} \to \frac{cH(z)}{\mathcal{R}_{4/3}^{\circ}}`$ | $`a_{0,\mathrm{eff}} = a_0(\theta)S(\mathcal{D})`$ | Screened by $`S(\mathcal{D}) = [1 + (\mathcal{D}/\mathcal{D}_c)^2]^{-1}`$ across $`0 \le z \le 1.50`$ |
+| **Present-Day & Evolving RAR** | $`a_0(\psi) = \frac{cH_0}{\mathcal{R}_{4/3}^{\circ}}e^{\psi/\mu_0} \to \frac{cH(z)}{\mathcal{R}_{4/3}^{\circ}}`$ | 1.2194 (Part I) / 1.2204 (V11) × 10⁻¹⁰ m s⁻² | Tracked dynamically to $`\le 1.36`$% ($`z \in [0, 3]`$) by analytic $`\psi`$ with $`\rho_\psi/\rho_{\mathrm{crit}} \le 4.3 \times 10^{-13}`$ |
 
 ---
 
@@ -138,7 +148,7 @@ Inside [`Part_I_Topological_Saturation_of_Spatial_Metrics_Package/`](./Part_I_To
 
 ## 4. Part III: Screened Vector–DBI Completion, Acoustic Scale Separation & Galaxy Cluster Audit (`Part_III_Vector_DBI_Clusters_V1.1_Package`)
 
-Inside [`Part_III_Vector_DBI_Clusters_V1.1_Package/`](./Part_III_Vector_DBI_Clusters_V1.1_Package/README.md), the Part II DBI condensate is embedded into a covariant unit-timelike vector–scalar action with overdensity screening gate $`S(\mathcal{D}) = [1 + (\mathcal{D}/\mathcal{D}_c)^2]^{-1}`$ ($`\mathcal{D} \equiv \rho_{\mathrm{DBI}}/\rho_{\mathrm{crit}}(z)`$), resolving the relativistic lensing No-Go theorem ($`\Psi = \Phi`$, $`c_T = c`$) and auditing the galaxy-to-cluster transition across eight archives:
+Inside [`Part_III_Vector_DBI_Clusters_V1.1_Package/`](./Part_III_Vector_DBI_Clusters_V1.1_Package/README.md), the Part II DBI condensate is embedded into a quasi-static unit-timelike vector–scalar parametrization with overdensity screening gate $`S(\mathcal{D}) = [1 + (\mathcal{D}/\mathcal{D}_c)^2]^{-1}`$ ($`\mathcal{D} \equiv \rho_{\mathrm{DBI}}/\rho_{\mathrm{crit}}(z)`$), resolving the relativistic lensing No-Go theorem ($`\Psi = \Phi`$, $`c_T = c`$) and auditing the galaxy-to-cluster transition across eight archives *(superseded dynamically by the five-sector covariant completion in Part IV below)*:
 
 | Audit Pillar | Sample / Solver | Verified Version 1.1 Result |
 | :--- | :--- | :--- |
@@ -164,21 +174,49 @@ Inside [`Part_III_Vector_DBI_Clusters_V1.1_Package/`](./Part_III_Vector_DBI_Clus
 
 ---
 
-## 5. Open Limitations, Falsifiability Criteria & Roadmap to Part IV
+## 5. Part IV: Five-Sector Covariant Completion, Horndeski Tidal Decoupling & Forward-PDE Cluster Solutions (`Part_IV_Unified_Completion_V1.0_Package`)
 
-All three manuscripts (**Part I V11**, **Part II V11**, and **Part III V1.1**) explicitly specify the remaining theoretical limits and falsification tests:
+Inside [`Part_IV_Unified_Completion_V1.0_Package/`](./Part_IV_Unified_Completion_V1.0_Package/README.md), all four open obstacles identified in Section 5 of Part III are resolved simultaneously at a single fiducial parameter set ($`K_B = 1 \times 10^{-9}`$, $`c_2 = 5.0 \times 10^{-9}`$, $`M_{\mathrm{DBI}} = 0.300`$ meV, $`R_{\mathrm{sc}}(\odot) = 10{,}000`$ AU, $`\eta_{\mathrm{GB}} = 0.25`$, $`M_\chi/M_P = 2.0 \times 10^{-3}`$, $`g_{\max} = 1.0 \times 10^{-5}`$, $`\alpha_B = 5.0`$), with all 62 manuscript numbers auto-exported from a single shared physics module (`00_common_physics.py`) into `part4_numbers.tex`:
 
-* **Hubble Tension Unresolved:** Locking $`\omega_{\mathrm{DBI,asym}}/\omega_b = \mathcal{R}_{4/3}^{\circ}`$ pins $`H_0 = 67.42 \pm 0.12`$ km s⁻¹ Mpc⁻¹, maintaining a **5.37σ** tension with SH0ES ($`73.04 \pm 1.04`$).
-* **DESI BAO & Weak-Lensing Falsifiability:** Free ΛCDM on Planck+DESI+Pantheon+ yields $`\omega_{\mathrm{cdm}}/\omega_b = 5.2745 \pm 0.0562`$ (+1.65σ from 5.3671, $`\Delta\chi^2_{\mathrm{BAO}} = +4.91`$). Upcoming **DESI DR2/DR3**, **Simons Observatory**, and joint **CMB + DES Y3 / KiDS / Euclid** cosmic-shear sampling will directly test both the rigid background lock and whether $`M_{\mathrm{DBI}}`$ is detected inside the 0.40–0.46 meV acoustic sweet spot.
-* **Effective-Action Scope & Ghost-Free Dynamical Completion (Part IV):** Eq. (5) of Part III is a quasi-static effective parametrization; a perturbative kinetic audit reveals an $`\mathcal{F}_{QQ}`$ ghost across the screening wall and $`c_2^{\mathrm{eff}} < 0`$ at $`u \gtrsim 2.22`$ when $`S(\mathcal{D}(Q))`$ and $`a_0(\theta)`$ enter algebraically. Full Hamiltonian/Ostrogradsky stability of the ghost-free conformal $`(\chi, \psi)`$ completion is deferred to Part IV.
-* **High-Redshift Saturation Scaling ($`z \approx 1`$ Disks) & 3D Merger Caustics (Part IV):** Static evaluation of $`\vert{}\Phi\vert{}_{\mathrm{sat}}(z) \propto (1+z)^{-6}`$ falls below $`z \sim 1`$ MUSE-DARK III disk depths, and classical single-stream $`P(X)`$ fluids can form caustics in high-velocity (~3,000 km s⁻¹) Bullet Cluster collisions; full 3D nonlinear cosmological and merger simulations are required.
-* **Solar System Quadrupole $`Q_2`$ & First-Principles Origin of $`\mathcal{R}_{4/3}^{\circ}`$ (Part IV):** While the UV-complete spatial response $`\mu_\varphi(u)`$ suppresses anomalous radial forces at Saturn exponentially, full 3D boundary-value solutions under the Milky Way External Field Effect are required to bound $`Q_2`$ against Cassini/DE440, alongside a first-principles derivation of $`\mathcal{R}_{4/3}^{\circ}`$.
+| Verification Pillar | Solver / Benchmark | Verified Version 1.0 Result |
+| :--- | :--- | :--- |
+| **Perturbative, PPN & Tracker Stability** | `SymPy` symbolic audit + `Radau` ODE ($`z = 10^6 \to 0`$) under exact $`c_1 = -c_3 = K_B`$ | Positive-definite 4 × 4 scalar kinetic Hessian ($`\mathrm{diag}(\tilde{\gamma}^3\Omega^2, 1, 1, 1) > 0`$), exact $`\Psi = \Phi`$, $`c_T = c_V = c`$, $`c_S^2 = 5.00 \ge 1`$, $`\vert{}\alpha_1\vert{} = 4.00 \times 10^{-9}`$, $`\vert{}\alpha_2\vert{} = 4.00 \times 10^{-10}`$ (**5.0× below pulsar bound**), $`\vert{}G_c/G_N - 1\vert{} = 8.0 \times 10^{-9}`$; analytic $`C^\infty`$ tracker $`\Theta = \sqrt{\theta^2/9 + \epsilon_{\mathrm{IR}}^2 H_0^2}`$ locks $`a_0(z)`$ within **$`\le 1.36`$%** ($`z \in [0, 3]`$, $`\rho_\psi/\rho_{\mathrm{crit}} \le 4.3 \times 10^{-13}`$); Horndeski GB $`\vert{}\Delta G\vert{}/G \le 1.55 \times 10^{-12}`$ at Saturn, $`3.03 \times 10^{-45}`$ at $`10\,M_\odot`$ BH, and binary-pulsar scalar charge $`\alpha_{\mathrm{NS}} \lesssim 2 \times 10^{-11}`$. |
+| **Solar System $`Q_2`$ & Horndeski ODE** | Exact spherical ODE ($`N = 1000`$, res. $`3.48 \times 10^{-14}`$) + 3D axisymmetric coupled PDE ($`220 \times 56 \to 320 \times 80`$) | Exact $`B_{\mathrm{ODE}}(r) = \exp[-\sigma(r)^2/\sigma_{\max}^2]`$ lowers Saturn's quadrupole from $`3.79 \times 10^{-24}`$ (729× excluded UV-capped shell) to **$`6.39 \times 10^{-28}\,\mathrm{s}^{-2}`$** (**8.1× below Cassini/DE440 UL95**; 1.51% grid shift; Richardson limit $`6.30 \times 10^{-28}\,\mathrm{s}^{-2}`$; shell-backreaction estimate $`\approx 9.0 \times 10^{-28}\,\mathrm{s}^{-2}`$, 5.8× < UL95), with scalar mass $`M_\sigma/M_\odot \le 2.09 \times 10^{-12}`$, Newtonian Gaia wide binaries ($`B_{\mathrm{ODE}}(3\,\mathrm{kAU}) = 0.00034`$), and unscreened SPARC disks ($`B_{\mathrm{ODE}} = 1.000000`$). |
+| **$`z = 1`$ Expulsion & 3D Symmetron Barrier** | 3D Symmetron Schrödinger eigenvalue solver (11 halos) + 1D conservative Rusanov hydrodynamics ($`0 \to 0.5`$ Gyr) | Ponderomotive barrier ($`v_{\mathrm{exp}} = 948`$ km s⁻¹) clears cold NFW halos in **LVDB (0.0004%)**, **SPARC (0.0002%)**, and **$`z = 1`$ MUSE-DARK III (0.0008%**, exp-disk test **0.0008%**) in **< 0.15 Gyr** (vs. 94.63% frozen control), while the 3D Symmetron barrier separates **11/11 halos** and retains **93.6–96.6%** in X-COP clusters. |
+| **Forward Nonlinear PDE Cluster Checks** | Coupled 3D Symmetron + $`(\Phi,\varphi)`$ PDE ($`N = 450`$) on X-COP $`M_{\mathrm{FORW}}`$ (12) & CLASH (20) | Self-consistent screening-activation checks: **12/12 X-COP positive** (0/12 negative, RAR leakage **0.026%** at $`R_{500}`$, relative Einasto diagonal $`\chi^2/\mathrm{dof} = 1.134`$ vs. 1.144 in GR, CC median 1.072, RMS 0.0300 dex; raw hydrostatic median $`M_{\mathrm{DBI}}/M_{\mathrm{bar}} = 5.337`$, shifting to **5.74–6.04** for $`b_{\mathrm{HSE}} = 6\text{--}10`$%); **20/20 CLASH condensed** (**+0.027%** at $`R_{500}`$, **+0.313%** at $`R_{200}`$). |
+| **Multi-Archive Regression & Shear/DESI** | SPARC (149, $`\sigma_V/V \le 10`$%), SLACS IX (70, forward Abel), patched `CLASS v3.4.0`, linear Limber shear | Preserves **SPARC** (**0.13313 dex** vs. 0.13290 dex, $`\min B = 1.000000`$) and **SLACS IX** ($`R^2(\log M_{\mathrm{Ein}}) = 0.7525`$, max $`\vert{}\Delta\theta_E\vert{} = 2.03`$%), tightens **CMB $`C_\ell^{TT}`$** by 12× to **$`\le 0.0067`$%** ($`100\theta_s = 1.041956`$), keeps **Lyman-α** ($`z=3, k=6`$) at **0.99892**, and cuts linear cosmic-shear suppression at $`\ell = 1000`$ from −47.2% (0.42 meV) to **−10.2%** (0.30 meV; **−3.2%** at 0.25 meV, *Linear check*). |
+
+### Part IV Publication Figures (`./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/`)
+
+| Fig. 1: Analytic $`H(z)`$ Tracker, Exact PPN ($`\alpha_1, \alpha_2`$) & Cherenkov Island, Horndeski GB Bounds | Fig. 2: Exact Horndeski GB Scalar ODE & 3D Coupled-PDE Solar System $`Q_2`$ (8.1× Below Cassini) |
+| :---: | :---: |
+| ![Stability Tracker PPN](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig1_Stability_Tracker_PPN.png) | ![Solar System Q2 Decoupling](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig2_Solar_System_Q2_Decoupling.png) |
+
+| Fig. 3: 3D Symmetron Barrier (11/11) & 1D Hydrodynamic Galactic Expulsion (< 0.15 Gyr) | Fig. 4: Forward Nonlinear PDE Solutions on X-COP $`M_{\mathrm{FORW}}`$ (12) & CLASH (20) |
+| :---: | :---: |
+| ![Galactic Expulsion Symmetron](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig3_Galactic_Expulsion_Symmetron.png) | ![Cluster Forward PDE](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig4_Cluster_Forward_PDE.png) |
+
+| Fig. 5: Multi-Archive Regression Across SPARC (149), SLACS IX (70) & Lensed CMB ($`\le 0.0067`$%) | Fig. 6: Linear Cosmic Shear Bound on $`M_{\mathrm{DBI}}`$ & DESI DR2/DR3 Arbitration ($`\mathcal{R}_{4/3}^{\circ}`$ vs. 16/3) |
+| :---: | :---: |
+| ![Regression SPARC SLACS CMB](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig5_Regression_SPARC_SLACS_CMB.png) | ![Cosmology Shear DESI](./Part_IV_Unified_Completion_V1.0_Package/03_figures_300dpi/Fig6_Cosmology_Shear_DESI.png) |
 
 ---
 
-## 6. Reproducibility & Step-by-Step Execution Guide
+## 6. Open Limitations, Falsifiability Criteria & Roadmap Beyond Part IV
 
-All observational catalogs, unified `CLASS v3.4.0` C/H source patches, `Cobaya` YAML/MAP outputs, standalone Python verification scripts, and the interactive Excel workbench (`Phantom_Clean_Master_SLACS_SPARC-v4.xlsx`) are bundled directly inside the three package directories.
+All four manuscripts (**Part I V11**, **Part II V11**, **Part III V1.1**, and **Part IV V1.0**) explicitly delineate the remaining theoretical, computational, and observational boundaries:
+
+* **Hubble Tension Unresolved:** Locking $`\omega_{\mathrm{DBI,asym}}/\omega_b = \mathcal{R}_{4/3}^{\circ}`$ pins $`H_0 = 67.42 \pm 0.12`$ km s⁻¹ Mpc⁻¹, maintaining a **5.37σ** tension with SH0ES ($`73.04 \pm 1.04`$).
+* **DESI DR2/DR3 Arbitration & Nonlinear Cosmic Shear:** Free ΛCDM on Planck+DESI DR1+Pantheon+ yields $`\omega_{\mathrm{cdm}}/\omega_b = 5.2745 \pm 0.0562`$ (+1.65σ from 5.3671 vs. +1.05σ from bare 16/3). If DESI DR2/DR3 uncertainties tighten by 55% around the DR1 central value ($`\sigma \approx 0.025`$), $`\mathcal{R}_{4/3}^{\circ} = 5.3671`$ will be rejected at 3.66σ while bare 16/3 stays at 2.33σ ($`\Delta\chi^2 \approx 8.0`$ relative preference; direct hypothesis separation is 1.34σ, requiring $`\sigma \le 0.011`$ for a $`> 3\sigma`$ head-to-head split). Full nonlinear halofit/N-body calibration of the DBI+ponderomotive fluid against DES Y3 / KiDS-1000 / Euclid weak lensing remains open (non-detection of shear suppression above 2% at $`\ell \sim 10^3`$ would tighten $`M_{\mathrm{DBI}} \lesssim 0.22`$ meV without altering Part IV galactic or cluster results).
+* **EFT Parameter Count, Nonlinear Hamiltonian Audit & Primordial Inflation:** Beyond $`(M_{\mathrm{DBI}}, \mathcal{R})`$, the five-sector EFT of Part IV carries 14 effective constants (8 primary couplings/scales and 6 dimensionless shape/threshold constants) and a Horndeski scale hierarchy ($`\sigma_{\max}/M_P = 2.42 \times 10^{-13}`$), serving as an infrared EFT existence proof awaiting UV simplification. A full nonlinear Hamiltonian constraint audit including inhomogeneous $`(\delta A_\mu, \delta\psi, \delta\sigma)`$ kinetic mixing, 3D metric backreaction across the Oort transition shell ($`\eta_{\mathrm{GB}} = 0.25`$), and post-inflationary relaxation of $`\sigma \to 0`$ remain open.
+* **3D Disk Hydrodynamics, Extended Galaxy Lensing & Bullet Cluster Caustics:** 3D rotating-disk simulations are needed to test whether rapid (< 0.15 Gyr) halo expulsion heats fragile disks or dwarfs and to confront the expelled condensate shell at 20–300 kpc with extended galaxy–galaxy weak lensing. Likewise, classical single-stream DBI fluids can form shell-crossing caustics during ~3,000 km s⁻¹ Bullet Cluster mergers, motivating wave/complex-scalar UV regularization in 3D merger simulations.
+* **Microphysical Origin of $`\mathcal{R}`$:** Across Parts I–IV, $`\mathcal{R}`$ remains a phenomenologically locked input rather than a first-principles derivation from (1+3)-dimensional spacetime geometry; deriving $`\mathcal{R}`$ microscopically—guided by DESI DR2/DR3 arbitration between 16/3 and $`\mathcal{R}_{4/3}^{\circ}`$—remains the central theoretical target.
+
+---
+
+## 7. Reproducibility & Step-by-Step Execution Guide
+
+All observational catalogs, unified `CLASS v3.4.0` C/H source patches, `Cobaya` YAML/MAP outputs, standalone Python verification scripts, synchronized CSV/JSON artifacts, and the interactive Excel workbench (`Phantom_Clean_Master_SLACS_SPARC-v4.xlsx`) are bundled directly inside the four package directories.
 
 ### Prerequisites
 
@@ -262,10 +300,33 @@ python3 02_symbolic_and_class/02_class_scale_separation_audit.py
 python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
 ```
 
+### D. Reproduce Part IV Five-Sector Covariant Completion & Forward PDEs (`Part_IV_Unified_Completion_V1.0_Package`)
+
+```bash
+# 0. Verify SHA-256 cryptographic integrity of all 36 packaged files
+cd Part_IV_Unified_Completion_V1.0_Package
+sha256sum -c SHA256SUMS.txt
+
+# 1. Run all six verification & figure-generation scripts (shared module: 00_common_physics.py)
+cd 01_scripts
+python3 01_symbolic_stability_and_tracker.py
+python3 02_solar_3D_quadrupole_weyl_gb.py
+python3 03_galactic_expulsion_and_symmetron.py
+python3 04_cluster_forward_PDE_XCOP_CLASH.py
+python3 05_regression_and_cosmology_DESI.py
+python3 06_generate_latex_macros_and_verify.py
+
+# 2. Compile the 10-page LaTeX manuscript (auto-inputs 62 macros from part4_numbers.tex)
+cd ../05_manuscript_latex
+pdflatex Part_IV_Unified_Completion_of_LTSM_V1.0.tex
+pdflatex Part_IV_Unified_Completion_of_LTSM_V1.0.tex
+```
+
 ---
 
 ## Citation
 
+```bibtex
 @misc{haimovich2026a,
   author    = {Haimovich, Tomer},
   title     = {Testing a Cosmologically Anchored, Redshift-Dependent
@@ -275,7 +336,7 @@ python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
   month     = dec,
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23293328},
-  url       = {[https://doi.org/10.5281/zenodo.23293328](https://doi.org/10.5281/zenodo.23293328)}
+  url       = {https://doi.org/10.5281/zenodo.23293328}
 }
 
 @misc{haimovich2026tsm,
@@ -287,7 +348,7 @@ python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
   month     = dec,
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.23077417},
-  url       = {[https://doi.org/10.5281/zenodo.23077417](https://doi.org/10.5281/zenodo.23077417)}
+  url       = {https://doi.org/10.5281/zenodo.23077417}
 }
 
 @misc{haimovich2026part3,
@@ -299,6 +360,18 @@ python3 03_cluster_and_lensing_audits/03_master_tables_and_figures.py
   month     = dec,
   publisher = {Zenodo},
   doi       = {10.5281/zenodo.24779642},
-  url       = {[https://doi.org/10.5281/zenodo.24779642](https://doi.org/10.5281/zenodo.24779642)}
+  url       = {https://doi.org/10.5281/zenodo.24779642}
+}
+
+@misc{haimovich2026part4,
+  author    = {Haimovich, Tomer},
+  title     = {Covariant Completion of the Topological Saturation Model
+               ($\Lambda$TSM): Horndeski Tidal Decoupling, Galactic
+               Ponderomotive Expulsion, and Forward-PDE Cluster Solutions},
+  year      = {2026},
+  month     = dec,
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24889726},
+  url       = {https://doi.org/10.5281/zenodo.24889726}
 }
 ```
