@@ -1,0 +1,6 @@
+Archive,Baseline,Unified,Status
+SPARC 149 Disks (2700 pts),RMS=0.13290 dex,RMS=0.13313 dex (min B=1.000000),PASS
+SLACS IX 70 Strong Lenses,R^2(logM)=0.7616,R^2(logM)=0.7525 (max dth=2.03%),PASS
+Planck CMB C_l^TT (l<=2500),max dCl=0.0813% (0.42 meV),max dCl=0.0067% (0.30 meV),PASS
+"Lyman-alpha (z=3, k=6 h/Mpc)",0.98399 (0.42 meV),0.99892 (0.30 meV),PASS
+Cosmic Shear C_l^kk (l=1000),-47.2% (0.42 meV),-10.2% (0.30 meV) / -3.2% (0.25 meV),Linear check

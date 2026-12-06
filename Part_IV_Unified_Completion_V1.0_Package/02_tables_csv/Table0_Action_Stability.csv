@@ -1,0 +1,11 @@
+Property,Value,Bound,Status
+Scalar Kinetic Hessian (4x4),"diag(gamma^3 Omega^2, 1, 1, 1) > 0",> 0 (no ghost),PASS
+Gravitational Slip Psi/Phi,1 (exact),1 +/- 2.3e-5,PASS
+"Tensor / Vector Speeds (c_T, c_V)","(1, 1)",|c_T-1| < 1e-15,PASS
+Spin-0 Speed Squared c_S^2,5.00,>= 1 (UHECR),PASS
+"PPN alpha_1 (c1=K_B, c3=-K_B)",-4.00e-09,< 4e-5,PASS
+"PPN alpha_2 (c1=K_B, c3=-K_B)",-4.00e-10,< 2e-9 (pulsars),PASS
+Cosmological Gravity |G_c/G_N - 1|,8.00e-09,< 0.02 (BBN),PASS
+"Tracker max |da_0/a_0| (z in [0,3])",1.355%,< 2%,PASS
+Tracker max rho_psi / rho_crit,4.31e-13,<< 1e-4,PASS
+Horndeski GB |dG/G| at Saturn / BH10,1.55e-12 / 3.03e-45,< 2.3e-5,PASS
