@@ -342,8 +342,8 @@ pdflatex Part_IV_Unified_Completion_of_LTSM_V1.0.tex
 @misc{haimovich2026tsm,
   author    = {Haimovich, Tomer},
   title     = {The Topological Saturation Model ($\Lambda$TSM): Exact
-               Covariant DBI Cosmology, Finite-Tension Constraints,
-               and Full Cobaya MCMC Analysis},
+              Covariant DBI Cosmology, Finite-Tension Constraints,
+              and Full Cobaya MCMC Analysis},
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
@@ -354,8 +354,8 @@ pdflatex Part_IV_Unified_Completion_of_LTSM_V1.0.tex
 @misc{haimovich2026part3,
   author    = {Haimovich, Tomer},
   title     = {Screened Vector--DBI Completion of the Topological
-               Saturation Model ($\Lambda$TSM): Acoustic Scale
-               Separation and Multi-Archive Galaxy Cluster Audit},
+              Saturation Model ($\Lambda$TSM): Acoustic Scale
+              Separation and Multi-Archive Galaxy Cluster Audit},
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
@@ -366,8 +366,8 @@ pdflatex Part_IV_Unified_Completion_of_LTSM_V1.0.tex
 @misc{haimovich2026part4,
   author    = {Haimovich, Tomer},
   title     = {Covariant Completion of the Topological Saturation Model
-               ($\Lambda$TSM): Horndeski Tidal Decoupling, Galactic
-               Ponderomotive Expulsion, and Forward-PDE Cluster Solutions},
+              ($\Lambda$TSM): Horndeski Tidal Decoupling, Galactic
+              Ponderomotive Expulsion, and Forward-PDE Cluster Solutions},
   year      = {2026},
   month     = dec,
   publisher = {Zenodo},
