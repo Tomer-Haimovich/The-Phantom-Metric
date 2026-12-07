@@ -1,0 +1,15 @@
+{
+  "alpha_B": 5.0,
+  "xcop_neg_halos": 0,
+  "xcop_med_R500": 5.336506779586976,
+  "xcop_med_leak_R500_pct": 0.02576512956043058,
+  "xcop_med_leak_1p5R500_pct": 0.25059311511567184,
+  "xcop_med_ein_chi2_GR": 1.143721238030905,
+  "xcop_med_ein_chi2_LTSM": 1.134361658215369,
+  "xcop_med_ein_chi2_CC": 1.0717163140082686,
+  "xcop_med_forw_rms_dex": 0.02996200252011703,
+  "clash_condensed": 20,
+  "clash_med_dev_R500_pct": 0.02661967250886521,
+  "clash_med_dev_R200_pct": 0.3133675267508296,
+  "clash_max_g_over_2Phi": 2.1056009245466736e-06
+}
