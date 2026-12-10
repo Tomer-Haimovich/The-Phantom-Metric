@@ -1,0 +1,21 @@
+{
+  "disk_ctrl_max_drift_pct": 4.73,
+  "dwf_ctrl_max_drift_pct": 4.69,
+  "disk_ctrl_hz_init": 0.30090156042688004,
+  "disk_ctrl_hz_final": 0.2983969303943173,
+  "disk_ctrl_sHR": 0.1530488947939303,
+  "disk_exp_hz_init": 0.30090156042688004,
+  "disk_exp_hz_final": 0.31052021170566957,
+  "disk_exp_sHR": 0.16682228635441396,
+  "disk_net_thickening": 1.0406280362714586,
+  "disk_exp_R50_init": 5.681504128875999,
+  "disk_exp_R50_final": 6.116209242855659,
+  "dwarf_Mbar_Msun": 5000000.0,
+  "dwarf_ctrl_fbound_pct": 99.93333333333332,
+  "dwarf_ctrl_r50_ratio": 0.988448835207966,
+  "dwarf_exp_fbound_pct": 98.33333333333333,
+  "dwarf_exp_r50_ratio": 1.4118063210422223,
+  "dwarf_net_r50_ratio": 1.4283049063891946,
+  "dwarf_exp_siglos_init": 14.573425517341313,
+  "dwarf_exp_siglos_final": 11.453301188184517
+}

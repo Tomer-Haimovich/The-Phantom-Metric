@@ -1,0 +1,19 @@
+{
+  "N_giant_spirals": 7,
+  "chi2_dyn_iso": 150.4,
+  "chi2_stat_iso": 112.6,
+  "chi2_dyn_e15": 93.5,
+  "ADF22_Vobs_kms": 530.0,
+  "ADF22_Verr_kms": 10.0,
+  "ADF22_Vdyn_kms": 535.3,
+  "ADF22_Vstat_kms": 437.3,
+  "ADF22_Ve15_kms": 450.5,
+  "BigWheel_lowM_e15_kms": 299.1,
+  "BX610_lowM_e15_kms": 349.1,
+  "KMOS3D_N_valid": 572,
+  "KMOS3D_N_clean_flag0": 360,
+  "KMOS3D_N_below_all": 558,
+  "KMOS3D_N_below_clean": 358,
+  "KMOS3D_pct_below_Phic_all": 97.55244755244755,
+  "KMOS3D_pct_below_Phic_clean": 99.44444444444444
+}

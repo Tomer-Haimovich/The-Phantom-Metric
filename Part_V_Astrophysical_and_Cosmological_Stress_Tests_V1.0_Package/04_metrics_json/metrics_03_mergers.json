@@ -1,0 +1,13 @@
+{
+  "r_soft_kpc": 50.0,
+  "N_particles": 8000,
+  "max_P_over_ram_025": 7.36055805176063e-05,
+  "max_sigma_over_m_025_cm2g": 3.4479368149112643e-12,
+  "max_B_core": 0.0,
+  "bullet_lag_000_kpc": 0.0,
+  "bullet_lag_025_kpc": 1.987895432605228,
+  "bullet_lag_025_rsoft25_kpc": 0.9306326389908008,
+  "bullet_sep_gas_025_kpc": 340.24082802320714,
+  "bullet_lag_030_kpc": 1.3866830431722974,
+  "bullet_lag_042_kpc": 3.221660630883207
+}

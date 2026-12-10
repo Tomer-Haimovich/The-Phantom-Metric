@@ -1,0 +1,17 @@
+{
+  "sis_unit_err_pct": 0.0051,
+  "chi2_full48_PureRAR": 124.29,
+  "chi2_full48_0p5Gyr": 128.45,
+  "dchi2_full48_0p5": 4.16,
+  "chi2_full48_2p0Gyr": 94.31,
+  "dchi2_full48_2p0": -29.98,
+  "chi2_full48_5p0Gyr": 95.19,
+  "dchi2_full48_5p0": -29.1,
+  "bin4_dchi2_0p5": 29.03,
+  "chi2_cosm48_0p5Gyr": 102.42,
+  "dchi2_cosm48_0p5": -21.87,
+  "chi2_cosm48_2p0Gyr": 112.16,
+  "dchi2_cosm48_2p0": -12.13,
+  "chi2_cosm48_5p0Gyr": 109.48,
+  "dchi2_cosm48_5p0": -14.81
+}

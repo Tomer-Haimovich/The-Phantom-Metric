@@ -1,0 +1,391 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \usepackage[english, bidi=basic, provide=*]{babel}
+  \babelprovide[import, onchar=ids fonts]{english}
+  \babelfont{rm}{Noto Serif}
+  \babelfont{sf}{Noto Sans}
+  \babelfont{tt}{Noto Sans Mono}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\fi
+\usepackage[margin=1.55cm, top=1.85cm, bottom=1.80cm, headheight=13pt, headsep=0.40cm, columnsep=0.60cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../03_figures_300dpi/}{./}}
+\input{part5_numbers}
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape T. Haimovich: Nonlinear astrophysical and cosmological stress tests of $\Lambda$TSM}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\newcommand{\smartfigure}[3]{%
+  \IfFileExists{../03_figures_300dpi/#2.png}{%
+    \includegraphics[width=#1]{../03_figures_300dpi/#2.png}%
+  }{%
+    \IfFileExists{#2.png}{%
+      \includegraphics[width=#1]{#2.png}%
+    }{%
+      \framebox{\parbox{#1}{\centering\vspace{0.8cm}\textbf{Figure:} \texttt{\detokenize{#3}}\vspace{0.8cm}}}%
+    }%
+  }%
+}
+
+\setlength{\emergencystretch}{2.0em}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 1pt}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.82}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.85}
+\raggedbottom
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-2.0ex \@plus -0.4ex \@minus -.2ex}%
+                                   {0.8ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-1.4ex\@plus -0.3ex \@minus -.2ex}%
+                                     {0.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\itshape\raggedright}}
+\makeatother
+
+\renewcommand{\figurename}{Fig.}
+
+\begin{document}
+\thispagestyle{plain}
+
+\twocolumn[{
+  \begin{center}
+    {\Large\bfseries Nonlinear Astrophysical and Cosmological Stress Tests of the Topological Saturation Model ($\Lambda$TSM): Expelled-Shell Weak Lensing, 3D Disk Survival, Cluster Mergers, High-$z$ Spirals, Elliptical Strong Lensing, and Cosmic Shear\par}
+    \vspace{0.15cm}
+    {\large\bfseries Tomer Haimovich\,\IfFileExists{orcid.png}{\href{https://orcid.org/0009-0002-1536-1397}{\raisebox{-0.15ex}{\includegraphics[height=0.85em]{orcid.png}}}}{\href{https://orcid.org/0009-0002-1536-1397}{\footnotesize[ORCID]}}\par}
+    \vspace{0.04cm}
+    {\small\itshape Independent Researcher, Modi'in, Israel\par}
+    \vspace{0.03cm}
+    {\small Corresponding author e-mail: \href{mailto:tomerhaimovich@gmail.com}{tomerhaimovich@gmail.com}\par}
+    \vspace{0.18cm}
+    {\small\textsc{ABSTRACT}\par}
+    \vspace{0.06cm}
+  \end{center}
+  \begin{quotation}\small
+    \noindent We evaluate six nonlinear astrophysical and cosmological stress tests of the covariant Topological Saturation Model ($\Lambda$TSM) at a single fixed fiducial parameter point: unified potential-depth threshold $\Phi_c = 4.5\times 10^{-6}$ ($M_\chi/M_P = 2.121\times 10^{-3}$, $g_{\max} = 9.0\times 10^{-6}$, $v_{\rm exp} = 899.4\,\mathrm{km\,s^{-1}}$) and Dirac--Born--Infeld (DBI) scale $M_{\rm DBI} = 0.250\,\mathrm{meV}$. First, Abel-projected $\Delta\Sigma(R)$ profiles of the expelled DBI shell reduce the full $48\times 48$ correlated KiDS-1000 weak-lensing $\chi^2$ from $\pFiveChiRAR$ (pure RAR) to $\pFiveChiTwoGyr$ at $t=2\,\mathrm{Gyr}$ ($\Delta\chi^2 = \pFiveDchiTwoGyr$; $\chi^2/N = 1.96$ absolute) for abundance-matched initial halos, and to $\pFiveChiCosmHalf$--$\pFiveChiCosmTwo$ ($\Delta\chi^2 = \pFiveDchiCosmHalf$ to $\pFiveDchiCosmTwo$) under a strict cosmic baryon budget ($M_{\rm DBI}=5.37M_{\rm bar}$). Second, 3D Jeans-initialized test-particle ensembles at $z=1.0$ (control drift $\le\pFiveDiskCtrlDrift$) exhibit mild thin-disk thickening ($\pFiveDiskThick$) and classical dwarf survival ($f_{\rm bound}=\pFiveDwfBound$, $r_{50}=\pFiveDwfRadRatio$). Third, cluster-merger cores satisfy $c_s \le 1.5\times 10^{-3}\,\mathrm{km\,s^{-1}}$, $P_{\rm DBI}/(\rho v_{\rm col}^2)\le\pFivePramZeroTwoFive$, and $B_{\rm core}=0$; assuming UV wave regularization permits multi-stream interpenetration, 2D Particle--Mesh tests bound collective pressure lag to $<4\,\mathrm{kpc}$. Fourth, across seven $z=2.18$--$3.25$ giant spirals (all below $\Phi_c$), isolated dynamic $a_0(z)$ gives $\chi^2=\pFiveChiDynIso$ versus $\pFiveChiStatIso$ for static $a_0$, while uniform External Field Effects ($e=1.5$) lower $\chi^2$ to $\pFiveChiDynEFE$ yet leave ADF22.A1 in $-7.95\sigma$ tension; $\pFiveKMOSpctAll$ of 572 KMOS3D field disks sit below $\Phi_c$. Fifth, $128^3$ 3D FFT QUMOND lensing yields $q_{\rm mass}-q_{\rm light}\in[\pFiveFFTdqMin,\pFiveFFTdqMax]$ and $a_4/a_2(\psi)=2.1\%$--$8.2\%$, consistent with $\pFiveSLACSN$ SLACS lenses (all $63/63$ SLACS and $21/21$ SL2S lenses lie below $\Phi_c$ at $R_E$). Sixth, patched \texttt{CLASS v3.4.0} yields $S_8=\pFiveSHeightAnchor$ (retaining the $\Lambda$CDM weak-lensing tension), CMB $<0.04\%$, BAO $<0.01\%$, Lyman-$\alpha$ $\pFiveLyaAnchor$, and linear shear $\pFiveShearLinLow$ ($\pFiveShearHFLow$ Halofit) at $0.250\,\mathrm{meV}$, while excluding $M_{\rm DBI}\ge 0.42\,\mathrm{meV}$.
+    \vspace{0.10cm}
+
+    \noindent\textbf{Key words.} modified gravity -- weak gravitational lensing -- strong gravitational lensing -- galaxy dynamics -- galaxy clusters -- cosmological perturbations -- Dirac--Born--Infeld field theory.
+  \end{quotation}
+  \vspace{0.08cm}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+Covariant alternatives to particulate Cold Dark Matter (CDM) must be tested in nonlinear astrophysical regimes beyond spherical rotation curves and linear cosmic microwave background (CMB) anisotropies. In four companion studies~\cite{Part1,Part2,Part3,Part4}, we formulated and tested the Topological Saturation Model ($\Lambda$TSM): a cosmologically anchored Radial Acceleration Relation (RAR) scale $a_0(z)=cH(z)/\mathcal{R}_{4/3}^\circ$~\cite{Part1}, a shift-symmetric Dirac--Born--Infeld (DBI) condensate constrained against Planck~2018~\cite{Planck2018}, DESI~2024 BAO~\cite{DESI2024}, and Pantheon+~\cite{Brout2022} via \texttt{Cobaya} MCMC~\cite{Part2}, screened cluster phenomenology~\cite{Part3}, and a five-sector covariant effective field theory (EFT) resolving Solar System quadrupole ($Q_2$) bounds, the $z\approx 1$ halo-retention problem via ponderomotive expulsion, pulsar preferred-frame limits, and forward-PDE cluster profiles on X-COP and CLASH~\cite{Part4}.
+
+Section~6.2 of Ref.~\cite{Part4} identified six nonlinear regimes where the infrared EFT could be falsified: (1)~galaxy--galaxy weak lensing of the expelled DBI shell (KiDS-1000~\cite{Brouwer2021}); (2)~3D dynamical heating of thin disks and classical dwarfs; (3)~cluster mergers (Bullet Cluster~\cite{Clowe2006,Cha2025}, El Gordo~\cite{Menanteau2012}, Abell~2744~\cite{Merten2011}); (4)~high-$z$ giant spirals~\cite{Cheng2026} and KMOS3D field disks~\cite{Wisnioski2019}; (5)~3D non-spherical QUMOND strong lensing~\cite{Milgrom2010,Alard2026} across SLACS~\cite{Bolton2008,Auger2009} and SL2S~\cite{Sonnenfeld2013}; and (6)~nonlinear cosmic shear, $S_8$, BAO, and Lyman-$\alpha$ in \texttt{CLASS}~\cite{CLASS2011,Takahashi2012}.
+
+In tandem with our companion theoretical closure study~\cite{Part6}, we fix all six tests to a single fiducial parameter point without per-archive retuning (where $\Phi_c$ denotes the dimensionless potential-depth threshold $|\Phi|/c^2$ separating evacuated galaxies from Symmetron-screened clusters):
+\begin{equation}
+  \Phi_c = 4.5\times 10^{-6} \;\Rightarrow\; \frac{M_\chi}{M_P}=2.121\times 10^{-3},\; g_{\max}=9.0\times 10^{-6},
+  \label{eq:phic}
+\end{equation}
+($v_{\rm exp}=\sqrt{g_{\max}}\,c=899.4\,\mathrm{km\,s^{-1}}$) and
+\begin{equation}
+  M_{\rm DBI} = 0.250\,\mathrm{meV} \quad (\text{viable window } [0.20,0.30]\,\mathrm{meV}),
+  \label{eq:mdbi}
+\end{equation}
+excluding $M_{\rm DBI}\ge 0.420\,\mathrm{meV}$.
+
+\section{Expelled DBI Shell Weak Lensing vs.\ KiDS-1000 ($48\times 48$ Full Covariance)}
+\label{sec:kids1000}
+
+Ponderomotive expulsion evacuates pre-collapsed cold DBI halos from isolated galaxies within $<0.15\,\mathrm{Gyr}$~\cite{Part4}, sending a spherical overdensity wave into the $0.1\text{--}2\,\mathrm{Mpc}$ circumgalactic medium measured by galaxy--galaxy weak lensing $\Delta\Sigma(R)=\bar{\Sigma}(<R)-\Sigma(R)$.
+
+\begin{table*}[t]
+\centering
+\caption{KiDS-1000 isolated galaxy--galaxy weak-lensing audit (Brouwer et al.~\cite{Brouwer2021}, $R\in[0.03,1.2]\,\mathrm{Mpc}$) at $\Phi_c=4.5\times 10^{-6}$ ($R_{\max}=6.0\,\mathrm{Mpc}$, zero fitted per-bin parameters). Per-bin rows use $12\times 12$ covariance blocks; bottom rows evaluate the full $48\times 48$ correlated covariance matrix for both abundance-matched ($M_{200}$ AM) and strict cosmic-ratio ($M_{\rm DBI}=5.37\,M_{\rm bar}$) initial halos.}
+\label{tab:kids1000}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{lcccccccc}
+\toprule
+KiDS-1000 Subset & $N_{\rm pts}$ & $\chi^2_{\rm RAR}$ & $\chi^2_{0.5\,\mathrm{Gyr}}$ & $\Delta\chi^2_{0.5}$ & $\chi^2_{2.0\,\mathrm{Gyr}}$ & $\Delta\chi^2_{2.0}$ & $\chi^2_{5.0\,\mathrm{Gyr}}$ & $\Delta\chi^2_{5.0}$ \\
+\midrule
+Mass Bin 1 & 12 & 22.85 & 28.77 & $+5.92$ & 18.87 & $-3.99$ & 22.08 & $-0.78$ \\
+Mass Bin 2 & 12 & 39.36 & 19.59 & $-19.78$ & 28.04 & $-11.32$ & 27.43 & $-11.94$ \\
+Mass Bin 3 & 12 & 29.73 & 13.98 & $-15.75$ & 19.65 & $-10.07$ & 20.02 & $-9.71$ \\
+Mass Bin 4 & 12 & 37.18 & 66.22 & $+29.03$ & 28.84 & $-8.34$ & 27.58 & $-9.60$ \\
+\midrule
+\textbf{Full $48\times 48$ ($M_{200}$ AM)} & \textbf{48} & \textbf{124.29} & \textbf{128.45} & $\mathbf{+4.16}$ & \textbf{94.31} & $\mathbf{-29.98}$ & \textbf{95.19} & $\mathbf{-29.10}$ \\
+\textit{Strict Cosmic ($5.37 M_{\rm bar}$)} & 48 & 124.29 & 102.42 & $-21.87$ & 112.16 & $-12.13$ & 109.48 & $-14.81$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.84\textwidth}{Fig1_KiDS1000_Expelled_Shell}{Fig1_KiDS1000_Expelled_Shell}
+  \caption{KiDS-1000 isolated galaxy--galaxy weak lensing $\Delta\Sigma(R)$ across all four Brouwer et al.~\cite{Brouwer2021} mass bins compared against pure RAR (black dashed) and RAR plus the abundance-matched expelled DBI shell at $t=0.5\,\mathrm{Gyr}$ (red dotted), $2.0\,\mathrm{Gyr}$ (teal solid), and $5.0\,\mathrm{Gyr}$ (blue dash-dot) for $\Phi_c=4.5\times 10^{-6}$.}
+  \label{fig:kids1000}
+\end{figure*}
+
+We evolve the 1D conservative Euler equations at $g_{\max}=9.0\times 10^{-6}$ across the four isolated KiDS-1000 stellar-mass bins of Brouwer et al.~\cite{Brouwer2021} ($N=48$ radial points over $R\in[0.03,1.2]\,\mathrm{Mpc}$, $z=0.05$, $h_{70}=h/0.70$). The fixed fiducial bin inputs are $\log_{10}(M_*/M_\odot)=(9.90,\,10.45,\,10.70,\,10.90)$ (rescaled by $h_{70}^{-2}$), baryonic factors $f_{\rm bar}=(1.4,\,1.3,\,1.3,\,1.3)$ modeled as Hernquist spheres~\cite{Hernquist1990} of scale radii $r_d=(2.5,\,3.5,\,4.0,\,5.0)\,\mathrm{kpc}$, and initial NFW halos~\cite{NFW1997} with $c_{200}=(11.0,\,10.0,\,9.5,\,9.0)$. Because abundance-matched NFW masses $M_{200}=(0.30,\,0.75,\,1.30,\,2.40)\times 10^{12}\,M_\odot$ correspond to $M_{\rm bar}/M_{200}\approx 0.04\text{--}0.05$ (implicitly assuming a warm/hot CGM baryon reservoir not included in $g_{\rm bar}$), we also run a strict cosmic-budget sensitivity test with $M_{200}=(1+\mathcal{R}_{4/3}^\circ)M_{\rm bar}=6.367\,M_{\rm bar}$ (zero hidden CGM, $M_{\rm DBI}=5.37\,M_{\rm bar}$). The grid extends to $R_{\max}=6.0\,\mathrm{Mpc}$ ($N=960$ cells) to eliminate outer reflections, and an analytical SIS unit test verifies our singularity-free Abel projection to $\pFiveSISerr$.
+
+Table~\ref{tab:kids1000} and Fig.~\ref{fig:kids1000} show:
+\begin{enumerate}
+  \item \textit{Improvement under both baryon budgets (and timing reversal):} In the full $48\times 48$ covariance, abundance-matched aged shells reduce $\chi^2$ from $\pFiveChiRAR$ (pure RAR) to $\pFiveChiTwoGyr$ at $2.0\,\mathrm{Gyr}$ ($\Delta\chi^2=\pFiveDchiTwoGyr$) and $\pFiveChiFiveGyr$ at $5.0\,\mathrm{Gyr}$ ($\Delta\chi^2=\pFiveDchiFiveGyr$), while disfavoring young $0.5\,\mathrm{Gyr}$ shells in Bin~4 ($\Delta\chi^2=\pFiveBinFourYoung$). Under the strict cosmic budget ($M_{\rm DBI}=5.37\,M_{\rm bar}$), the lighter shell still improves the full fit at every epoch---$\chi^2=\pFiveChiCosmHalf$ ($\Delta\chi^2=\pFiveDchiCosmHalf$) at $0.5\,\mathrm{Gyr}$, $\pFiveChiCosmTwo$ ($\pFiveDchiCosmTwo$) at $2.0\,\mathrm{Gyr}$, and $\pFiveChiCosmFive$ ($\pFiveDchiCosmFive$) at $5.0\,\mathrm{Gyr}$---but reverses the age preference, favoring younger $0.5\,\mathrm{Gyr}$ shells over aged $2\text{--}5\,\mathrm{Gyr}$ shells because the lower-mass shell no longer overshoots Bin~4.
+  \item \textit{Caveats:} Even at $2.0\,\mathrm{Gyr}$, the absolute zero-parameter fit has $\chi^2/N=1.96$ ($p=7.5\times 10^{-5}$), reflecting fixed bin-averaged $M_*/L$ without satellite-contamination marginalization. Evolving the shell at fixed $z=0.05$ also omits cosmological Hubble stretching from $z\ge 1$.
+\end{enumerate}
+
+\section{3D Test-Particle Heating of Thin Disks and Classical Dwarf Spheroidals}
+\label{sec:heating3d}
+
+To test whether $<0.15\,\mathrm{Gyr}$ halo expulsion disrupts thin disks or dwarf spheroidals (dSphs), we record $M_{\rm DBI}(r,t)$ from our 1D solver ($g_{\max}=9.0\times 10^{-6}$, $z=1.0$) and integrate 3D test-particle ensembles via symplectic Velocity--Verlet over $1.5\,\mathrm{Gyr}$ ($1{,}500$ steps) in $\Phi_{\rm bar}+\Phi_{\rm RAR}+\Phi_{\rm DBI}(r,t)$:
+\begin{itemize}
+  \item \textit{Thin spiral disk ($N=2{,}000$, $z=1.0$):} Miyamoto--Nagai baryons~\cite{Miyamoto1975} ($M_{\rm bar}=4\times 10^{10}\,M_\odot$, $R_d=3.5\,\mathrm{kpc}$, $h_{z0}=0.30\,\mathrm{kpc}$) inside a $3\times 10^{11}\,M_\odot$ NFW halo ($M_{\rm bar}/M_{200}=0.13$), initialized via the exact vertical Jeans integral $\sigma_z^2(R,z)=\rho_z(z)^{-1}\int_{|z|}^\infty\rho_z(z')|g_z(R,z')|\,dz'$ ($\rho_z\propto e^{-z^2/2h_{z0}^2}$) and local circular velocities $v_c(R,z)$.
+  \item \textit{Classical dSph ($N=1{,}500$, $z=1.0$):} Isotropic Plummer sphere~\cite{Plummer1911} ($M_{\rm bar}=5\times 10^6\,M_\odot$, $a_P=0.50\,\mathrm{kpc}$, initial $\sigma_{\rm los}=\pFiveDwfSigInit\,\mathrm{km\,s^{-1}}$) initialized via exact spherical Jeans integration inside a heavy abundance-matched $2\times 10^9\,M_\odot$ NFW halo ($c_{200}=14$; inner mass $M_{\rm NFW}(<0.5\,\mathrm{kpc})=9.1\,M_{\rm bar}$, providing a conservative upper bound on potential-shallowing shock relative to a cosmic-ratio $5.37\,M_{\rm bar}$ halo).
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.90\textwidth}{Fig2_3D_Disk_Dwarf_Heating}{Fig2_3D_Disk_Dwarf_Heating}
+  \caption{3D Velocity--Verlet test-particle survival under $<0.15\,\mathrm{Gyr}$ halo expulsion at $\Phi_c=4.5\times 10^{-6}$ ($z=1.0$). \textbf{(a)} Thin disk ($N=2{,}000$): static Jeans control stays within $\le\pFiveDiskCtrlDrift$; expelled disk exhibits $\pFiveDiskThick$ net thickening and $\sigma_z/V_{\rm rot}=\pFiveDiskSHR$ (control $\pFiveDiskSHRCtrl$). \textbf{(b)} Classical dSph ($N=1{,}500$, $M_{\rm bar}=5\times 10^6\,M_\odot$, $z=1.0$): control drift $\le\pFiveDwfCtrlDrift$; expelled dSph retains $\pFiveDwfBound$ of stars with $r_{50}=\pFiveDwfRadRatio$ and $\sigma_{\rm los}=\pFiveDwfSigInit\to\pFiveDwfSigFin\,\mathrm{km\,s^{-1}}$.}
+  \label{fig:heating3d}
+\end{figure*}
+
+Fig.~\ref{fig:heating3d} confirms equilibrium static controls ($\le\pFiveDiskCtrlDrift$ disk drift, $\le\pFiveDwfCtrlDrift$ dSph drift). Under $99.999\%$ inner halo evacuation, the thin disk thickens by only $\pFiveDiskThick$ relative to control ($\sigma_z/V_{\rm rot}=\pFiveDiskSHR$ vs.\ $\pFiveDiskSHRCtrl$; $R_{50}=\pFiveDiskRinit\to\pFiveDiskRfin\,\mathrm{kpc}$), and the classical dSph retains $\pFiveDwfBound$ of stars ($r_{50}=\pFiveDwfRadRatio$, $\sigma_{\rm los}=\pFiveDwfSigInit\to\pFiveDwfSigFin\,\mathrm{km\,s^{-1}}$). Methodologically, these test-particle runs omit stellar self-gravity, bar instabilities, gas cooling, and the small solenoidal QUMOND curl correction of flattened disks.
+
+\section{Cluster Mergers: Core Thermodynamics and 2D Multi-Stream Pressure-Drag Bound}
+\label{sec:mergers}
+
+Across the Bullet Cluster (1E~0657$-$56~\cite{Clowe2006,Cha2025}), El Gordo~\cite{Menanteau2012}, and Abell~2744~\cite{Merten2011} (adopting core mass $M_{\rm core}=0.08\,M_1$ inside core radius $R_c$ and collision velocity $v_{\rm col}$ listed in Table~\ref{tab:mergers}), the DBI equation of state $P_{\rm DBI}=M_{\rm DBI}^4(1-\gamma^{-1})$ gives $\gamma_{\rm core}=(2.0\text{--}4.3)\times 10^8$, $c_s=c/\gamma\le 1.5\times 10^{-3}\,\mathrm{km\,s^{-1}}$, and pressure-to-ram-pressure ratio
+\begin{equation}
+  \frac{P_{\rm DBI}}{\rho_{\rm core} v_{\rm col}^2} = \frac{(c/v_{\rm col})^2}{\gamma_{\rm core}} \le \pFivePramZeroTwoFive,
+  \label{eq:pram}
+\end{equation}
+at $M_{\rm DBI}=0.250\,\mathrm{meV}$, with Symmetron screening $B_{\rm core}=0.00$ in all three cores (Table~\ref{tab:mergers}).
+
+\begin{table}[t]
+\centering
+\caption{Cluster-merger core inputs (total $M_{\rm core}=0.08M_1$ within $R_c$, DBI fraction $1-f_b=\mathcal{R}_{4/3}^\circ/(1+\mathcal{R}_{4/3}^\circ)\approx 0.843$) and thermodynamics at $M_{\rm DBI}=0.250\,\mathrm{meV}$, $\Phi_c=4.5\times 10^{-6}$.}
+\label{tab:mergers}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Cluster Merger & $z$ & $M_1$ [$10^{15}M_\odot$] & $R_c$ [kpc] & $v_{\rm col}$ [$\mathrm{km\,s^{-1}}$] & $\gamma_{\rm core}$ & $P_{\rm DBI}/(\rho v_{\rm col}^2)$ \\
+\midrule
+Bullet~\cite{Clowe2006,Cha2025} & $0.296$ & $1.2$ & $150$ & $3000$ & $4.27\times 10^8$ & $2.34\times 10^{-5}$ \\
+El Gordo~\cite{Menanteau2012}   & $0.870$ & $1.3$ & $200$ & $2500$ & $1.95\times 10^8$ & $7.36\times 10^{-5}$ \\
+Abell 2744~\cite{Merten2011}    & $0.308$ & $1.0$ & $180$ & $2500$ & $2.06\times 10^8$ & $6.98\times 10^{-5}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.90\textwidth}{Fig3_Cluster_Mergers_Bullet_PM}{Fig3_Cluster_Mergers_Bullet_PM}
+  \caption{2D multi-stream Particle--Mesh Bullet Cluster pressure-drag bound ($N=8{,}000$, $r_{\rm soft}=50\,\mathrm{kpc}$). \textbf{(a)} Projected DBI surface density at $t=0.45\,\mathrm{Gyr}$ for $M_{\rm DBI}=0.250\,\mathrm{meV}$: DBI centroid tracks collisionless galaxies within the shot-noise floor while separating by $\pFiveBulletGasSep\,\mathrm{kpc}$ from the ram-pressure-decelerated ICM gas tracer. \textbf{(b)} Collective $-\nabla P_{\rm DBI}/\rho$ lag vs.\ $M_{\rm DBI}$ overlaid on the $\sim 2.5\,\mathrm{kpc}$ Monte Carlo centroid shot-noise band ($N_2=2{,}000$): all tested scales remain bounded below $<4\,\mathrm{kpc}$.}
+  \label{fig:mergers}
+\end{figure*}
+
+Because a classical single-stream Euler fluid cannot interpenetrate without forming shell-crossing caustics~\cite{Part4}, supersonic passage requires UV wave/complex-scalar regularization above $M_{\rm DBI}$. Assuming multi-stream superposition is permitted by that UV completion, we bound the residual collective $-\nabla P_{\rm DBI}/\rho$ drag via a 2D Particle--Mesh (PM) Bullet Cluster collision ($M_1=1.2\times 10^{15}\,M_\odot$, $M_2=2.0\times 10^{14}\,M_\odot$, $v_{\rm col}=3{,}000\,\mathrm{km\,s^{-1}}$, $N=8{,}000$, $N_2=2{,}000$, $r_{\rm soft}=50\,\mathrm{kpc}<R_{c2}=110\,\mathrm{kpc}$, $256\times 128$ FFT grid, single-tracer ICM proxy). The $M_{\rm DBI}=0$ control yields zero lag ($0.0\,\mathrm{kpc}$); across $M_{\rm DBI}\in[0.25,0.42]\,\mathrm{meV}$, all measured lags ($+1.4\text{ to }+3.2\,\mathrm{kpc}$, DM--gas separation $\pFiveBulletGasSep\,\mathrm{kpc}$ at $0.250\,\mathrm{meV}$, Fig.~\ref{fig:mergers}a) sit within or near the $\sim R_{c2}/\sqrt{N_2}\approx 2.5\,\mathrm{kpc}$ Monte Carlo centroid shot-noise floor (Fig.~\ref{fig:mergers}b), placing an upper bound of $<4\,\mathrm{kpc}$ on collective pressure drag (well inside the observed $17.7\pm 15\,\mathrm{kpc}$ offset). Halving the softening length to $r_{\rm soft}=25\,\mathrm{kpc}$ at $0.250\,\mathrm{meV}$ yields $\pFiveBulletLagRsoftHalf\,\mathrm{kpc}$, confirming stability against softening because median-centroid precision scales with $R_{c2}/\sqrt{N_2}$ rather than $r_{\rm soft}$. Excluding $M_{\rm DBI}\ge 0.42\,\mathrm{meV}$ therefore relies on cosmological observables (Section~\ref{sec:cosmology}), while full 3D wave-regularized caustic hydrodynamics remains open future work.
+
+\section{High-$z$ Giant Spirals and KMOS3D Field Disks ($0.6 \le z \le 3.25$)}
+\label{sec:highz}
+
+We test $a_0(z)=a_0(0)E(z)$ on the seven $z=2.18\text{--}3.25$ giant spirals compiled in Table~10 of Cheng et al.~\cite{Cheng2026} (using exact Freeman~\cite{Freeman1970} exponential-disk accelerations and disk potential $|\Phi_{\rm disk}(R_{\rm eval})|/c^2=(GM_{\rm bar}/(R_d c^2))\,y\,[I_0(y)K_1(y)-I_1(y)K_0(y)]$ with $y=R_{\rm eval}/(2R_d)$, plus the Chae et al.~\cite{Chae2020} External Field Effect approximation) alongside the KMOS3D field-disk catalog~\cite{Wisnioski2019}.
+
+\begin{table*}[t]
+\centering
+\caption{High-$z$ giant spiral audit ($z=2.18\text{--}3.25$, Cheng et al.~\cite{Cheng2026} Table~10) listing baryonic masses $M_{\rm bar}$, evaluation radii $R_{\rm eval}\approx 1.8\text{--}2.0\,r_{\rm eff}$, exact Freeman~\cite{Freeman1970} disk potential $|\Phi_{\rm disk}(R_{\rm eval})|/c^2$ (7/7 below $\Phi_c=4.5\times 10^{-6}$), and circular velocities/pulls for isolated dynamic $a_0(z)$, dynamic $a_0(z)$ with uniform EFE ($e=1.5$~\cite{Chae2020}), and isolated static $a_0(0)$.}
+\label{tab:highz}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccccccc}
+\toprule
+Galaxy & $z$ & $M_{\rm bar}$ [$10^{11}M_\odot$] & $R_{\rm eval}$ [kpc] & $|\Phi_{\rm disk}(R_{\rm eval})|/c^2$ & $V_{\rm obs}$ [$\mathrm{km\,s^{-1}}$] & $V_{\rm dyn,iso}$ (Pull) & $V_{\rm dyn,e=1.5}$ (Pull) & $V_{\rm stat,iso}$ (Pull) \\
+\midrule
+Q2343-BX442 & 2.18 & 0.80 & 9 & $4.74\times 10^{-7}$ & $234\pm 39$ & 301.2 ($+1.72\sigma$) & 231.6 ($-0.06\sigma$) & 248.9 ($+0.38\sigma$) \\
+Q2343-BX610 & 2.21 & 2.20 & 9 & $1.30\times 10^{-6}$ & $295\pm 30$ & 431.7 ($+4.56\sigma$) & 391.2 ($+3.21\sigma$) & 376.1 ($+2.70\sigma$) \\
+J0107a & 2.47 & 6.47 & 9 & $3.82\times 10^{-6}$ & $640\pm 100$ & 657.3 ($+0.17\sigma$) & 645.1 ($+0.05\sigma$) & 604.4 ($-0.36\sigma$) \\
+GWS-CC50 & 2.91 & 2.07 & 10 & $1.10\times 10^{-6}$ & $340\pm 12$ & 429.6 ($+7.47\sigma$) & 358.3 ($+1.52\sigma$) & 351.9 ($+0.99\sigma$) \\
+A2744-DSG-z3 & 3.06 & 0.53 & 9 & $3.14\times 10^{-7}$ & $200\pm 30$ & 283.9 ($+2.80\sigma$) & 188.7 ($-0.38\sigma$) & 215.2 ($+0.51\sigma$) \\
+ADF22.A1 & 3.09 & 4.51 & 14 & $1.71\times 10^{-6}$ & $530\pm 10$ & 535.3 ($+0.53\sigma$) & 450.5 ($-7.95\sigma$) & 437.3 ($-9.27\sigma$) \\
+Big Wheel & 3.25 & 5.52 & 18 & $1.63\times 10^{-6}$ & $304\pm 31$ & 549.6 ($+7.92\sigma$) & 433.7 ($+4.18\sigma$) & 434.9 ($+4.22\sigma$) \\
+\midrule
+\textbf{Global $\chi^2$ (7 galaxies)} & --- & --- & --- & --- & --- & \textbf{\pFiveChiDynIso} & \textbf{\pFiveChiDynEFE} & \textbf{\pFiveChiStatIso} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.90\textwidth}{Fig4_HighZ_Spirals_KMOS3D}{Fig4_HighZ_Spirals_KMOS3D}
+  \caption{High-redshift disk dynamics and consistent potential-depth comparison. \textbf{(a)} Observed rotation velocities $V_{\rm rot}\pm 1\sigma$ of the seven $z=2.18\text{--}3.25$ giant spirals~\cite{Cheng2026} vs.\ isolated dynamic $a_0(z)$ ($\chi^2=\pFiveChiDynIso$), dynamic $a_0(z)$ plus uniform EFE ($e=1.5$, $\chi^2=\pFiveChiDynEFE$), and isolated static $a_0(0)$ ($\chi^2=\pFiveChiStatIso$). \textbf{(b)} Potential depth across $\pFiveKMOSNall$ KMOS3D field disks ($3\sigma^2/c^2$, $\pm 0.3\,\mathrm{dex}$ systematic) and the seven giant spirals evaluated via the exact Freeman disk potential $|\Phi_{\rm disk}(R_{\rm eval})|/c^2$: 7/7 giant spirals and $\pFiveKMOSpctAll$ of KMOS3D disks ($\pFiveKMOSpctCln$ clean) sit below $\Phi_c=4.5\times 10^{-6}$.}
+  \label{fig:highz}
+\end{figure*}
+
+Table~\ref{tab:highz} and Fig.~\ref{fig:highz} show:
+\begin{enumerate}
+  \item \textit{Inconclusive comparison and unresolved ADF22.A1 tension:} Evaluated consistently at $R_{\rm eval}$ using the exact Freeman disk potential (matching our SLACS criterion in Section~\ref{sec:elliptical}), all 7/7 giant spirals sit below $\Phi_c=4.5\times 10^{-6}$ (maximum $3.82\times 10^{-6}$ for J0107a) in the expelled regime. Under isolated nominal masses, dynamic $a_0(z)$ overpredicts 5/7 overdense disks ($\chi^2=\pFiveChiDynIso$ vs.\ $\pFiveChiStatIso$ for static $a_0$). Applying a uniform protocluster EFE ($e=1.5$~\cite{Chae2020}, motivated by the overdense companion environments noted in Ref.~\cite{Cheng2026}) reduces global $\chi^2$ to $\pFiveChiDynEFE$ (and combining $e=1.5$ with the $-1\sigma$ baryonic mass uncertainties of Ref.~\cite{Cheng2026} brings Big Wheel to $299.1\,\mathrm{km\,s^{-1}}$ and BX610 to $349.1\,\mathrm{km\,s^{-1}}$), but leaves ADF22.A1 in a genuine $-7.95\sigma$ tension ($\pFiveADFeOneFive$ vs.\ $\pFiveADFobs\,\mathrm{km\,s^{-1}}$; whereas isolated $a_0(z)$ gives $\pFiveADFdyn\,\mathrm{km\,s^{-1}}$). Without environment-specific EFE modeling and tighter CO/gas-mass constraints, these seven overdense outliers do not cleanly separate dynamic from static $a_0$.
+  \item \textit{KMOS3D field disks ($N=\pFiveKMOSNall$~\cite{Wisnioski2019}):} Using the aperture kinematic proxy $3\sigma^2/c^2$ ($\pm 0.3\,\mathrm{dex}$ systematic uncertainty from beam smearing and dispersion mixing), $\pFiveKMOSpctAll$ of all valid disks and $\pFiveKMOSpctCln$ of $\pFiveKMOSNcln$ clean Flag=0 disks sit below $\Phi_c$ ($>90\%$ even under a $2\times$ upward shift).
+\end{enumerate}
+
+\section{3D Elliptical Strong Lensing: Multipoles, SLACS, and SL2S}
+\label{sec:elliptical}
+
+Alard~\cite{Alard2026} formulated a strong-lensing test of angular RAR structure via projected potential multipoles ($a_4/a_2$) and quadrupole alignment. Adopting the quasi-static QUMOND limit of the evacuated Aether--DBI sector~\cite{Part4,Milgrom2010} (while noting that its derivation from a complete ghost-free covariant $\mathcal{F}(Y,Q)$ action remains open; Ref.~\cite{Part6}, Section~6), solving the 3D nonlinear Poisson equation directly on a $128^3$ FFT grid ($L=80\,\mathrm{kpc}$, $8$ cells at $R_E=5\,\mathrm{kpc}$) for oblate Hernquist ellipticals~\cite{Hernquist1990} across $q_b\in[0.5,1.0]$---and repeating at $45^\circ$ coordinate-axis rotation to bound Cartesian $C_4$ grid anisotropy---yields two verified predictions (Fig.~\ref{fig:elliptical}a):
+\begin{enumerate}
+  \item \textit{Mass-to-light ellipticity tracking:} $q_{\rm mass}-q_{\rm light}\in[\pFiveFFTdqMin,\pFiveFFTdqMax]$, with a box-projected enclosed phantom fraction of $\pFiveFFTfphMin\text{--}\pFiveFFTfphMax$ inside $R_E=5\,\mathrm{kpc}$ (consistent with the exact analytical spherical Abel-projected value $26.0\%$).
+  \item \textit{Physical octupole multipole:} On the $128^3$ grid, $a_4/a_2(\psi)$ spans $2.1\%\text{--}3.0\%$ at $q_b=0.8$ ($45^\circ$ vs.\ $0^\circ$) and $7.9\%\text{--}8.2\%$ at $q_b=0.5$, confirming a physical non-grid-artifact signal ($<0.9\%$ Cartesian anisotropy). Under $45^\circ$ grid rotation, $|\Delta\varphi_2|<0.001^\circ$ verifies numerical isotropy (while zero physical twist for an isolated axisymmetric ellipsoid holds by reflection symmetry; genuine twist tests require misaligned external shear or triaxiality).
+\end{enumerate}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.90\textwidth}{Fig5_Elliptical_3D_SLACS_SL2S}{Fig5_Elliptical_3D_SLACS_SL2S}
+  \caption{3D elliptical strong lensing vs.\ SLACS and SL2S. \textbf{(a)} Lensing mass axis ratio $q_{\rm SIE}$ vs.\ light $q_{\rm light}=b/a$ for $N=\pFiveSLACSN$ SLACS Grade-A lenses~\cite{Bolton2008,Auger2009} (median $\Delta q=\pFiveSLACSmedDq$) overlaid with the $128^3$ 3D FFT $\Lambda$TSM prediction ($\Delta q\in[\pFiveFFTdqMin,\pFiveFFTdqMax]$, verified under $45^\circ$ rotation). \textbf{(b)} $M_{E,{\rm obs}}/M_{E,{\rm RAR}}$ (Salpeter Hernquist baseline) vs.\ $|\Phi_{\rm bar}(R_E)|/c^2$: all $\pFiveSLACSExpRE/\pFiveSLACSN$ SLACS ($\max=\pFiveSLACSmaxPhiRE$) and $\pFiveSLTwoSExpRE/\pFiveSLTwoSN$ SL2S lenses lie below $\Phi_c=4.5\times 10^{-6}$ (Spearman $\rho=\pFiveSLACSrho$, $p=\pFiveSLACSpval$).}
+  \label{fig:elliptical}
+\end{figure*}
+
+Lens-by-lens catalog audits confirm cross-paper consistency (Fig.~\ref{fig:elliptical}a--b):
+\begin{enumerate}
+  \item \textit{SLACS ellipticity ($N=\pFiveSLACSN$~\cite{Bolton2008,Auger2009}):} Observed median $q_{\rm SIE}-b/a=\pFiveSLACSmedDq$ (IQR $[-0.055,+0.085]$) agrees with the $128^3$ 3D FFT prediction ($\pFiveFFTdqMin$ to $\pFiveFFTdqMax$).
+  \item \textit{Consistent expelled regime at $R_E$:} Evaluated at $R_E$, $|\Phi_{\rm bar}(R_E)|/c^2=GM_*/[(R_E+a)c^2]$ places $\pFiveSLACSExpRE/\pFiveSLACSN$ SLACS lenses ($\max=\pFiveSLACSmaxPhiRE$) and $\pFiveSLTwoSExpRE/\pFiveSLTwoSN$ SL2S lenses~\cite{Sonnenfeld2013} strictly below $\Phi_c$, corroborated by embedded 1D hydrodynamic expulsion tests on massive SLACS ETGs ($M_*=(2\text{--}6)\times 10^{11}\,M_\odot$: $\ge\pFiveETGevacMin$ halo evacuation, $M_{\rm DBI}(<R_E)/M_*\le\pFiveETGmdbiMax$), reconciling Refs.~\cite{Part1,Part4,Part6}. Only Brightest Cluster Galaxies ($M_*>5\times 10^{11}\,M_\odot$ inside cluster halos~\cite{Ma2026}) enter the Symmetron-screened cluster regime ($B\to 0$).
+  \item \textit{IMF and null trend:} Chabrier~\cite{Chabrier2003} masses are disfavored ($\pFiveSLACSChab$), requiring a Salpeter~\cite{Salpeter1955} IMF ($\pFiveSLACSSalp$; the $+28\%$ offset reflects the shallower $\gamma=1$ Hernquist cusp vs.\ $\gamma=2$ Jaffe profiles~\cite{Jaffe1983}, which achieve $99.1\%$ parity in Ref.~\cite{Part1}, plus $\kappa_{\rm ext}$). A Spearman rank test finds no trend with $|\Phi_{\rm bar}(R_E)|/c^2$ ($\rho=\pFiveSLACSrho$, $p=\pFiveSLACSpval$).
+\end{enumerate}
+
+\section{Patched \texttt{CLASS v3.4.0} Cosmology: Cosmic Shear, $S_8$, BAO, and Lyman-$\alpha$}
+\label{sec:cosmology}
+
+Evaluating our patched \texttt{CLASS v3.4.0}~\cite{CLASS2011} barotropic DBI module across $M_{\rm DBI}\in[0.15,0.42]\,\mathrm{meV}$ ($H_0=67.36\,\mathrm{km\,s^{-1}\,Mpc^{-1}}$, $\omega_b=0.02237$, $\mathcal{R}_{4/3}^\circ=5.367107$, $\Sigma m_\nu=0.06\,\mathrm{eV}$) with a dust-limit unit test at $0.001\,\mathrm{meV}$ matches $\Lambda$CDM linear shear to $0.00025\%$ and sets solver tolerance floors of $0.035\%$ on lensed CMB $C_\ell^{TT}$ and $0.005\%$ on BAO; values below these floors are reported strictly as upper bounds (Table~\ref{tab:cosmology}, Fig.~\ref{fig:cosmology}).
+
+\begin{table*}[t]
+\centering
+\caption{Patched \texttt{CLASS v3.4.0} cosmological constraints across $M_{\rm DBI}\in[0.15,0.42]\,\mathrm{meV}$: $\sigma_8$, $S_8$, lensed CMB ($\ell\le 2500$, noise floor $0.035\%$), linear and dust-anchored CLASS Halofit cosmic shear at $\ell=1000$ ($z_0=0.50$), BAO ($k=0.2\,h\,\mathrm{Mpc}^{-1},z=0.5$, floor $0.005\%$), and Lyman-$\alpha$ ($k=6\,h\,\mathrm{Mpc}^{-1},z=3.0$).}
+\label{tab:cosmology}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+$M_{\rm DBI}$ [meV] & $\sigma_8$ & $S_8$ & $\max|\Delta C_\ell^{TT}|$ & $\Delta C_{1000}^{\kappa\kappa}$ (Lin.) & $\Delta C_{1000}^{\kappa\kappa}$ (HF$^\dagger$) & $\Delta P_{\rm BAO}$ & $\Delta P_{{\rm Ly}\alpha}$ \\
+\midrule
+0.150 & 0.8138 & 0.8323 & $<0.04\%$ & $-0.07\%$ & $-0.01\%$ & $<0.01\%$ & $-0.0003\%$ \\
+0.200 & 0.8137 & 0.8322 & $<0.04\%$ & $-0.64\%$ & $-0.12\%$ & $<0.01\%$ & $-0.0039\%$ \\
+\textbf{0.250 (Anchor)} & 0.8129 & 0.8313 & $<0.04\%$ & $-3.21\%$ & $-0.68\%$ & $<0.01\%$ & $-0.0245\%$ \\
+0.300 (Edge) & 0.8095 & 0.8276 & $<0.04\%$ & $-10.16\%$ & $-2.93\%$ & $-0.047\%$ & $-0.1076\%$ \\
+0.350 & 0.7988 & 0.8165 & $<0.04\%$ & $-22.85\%$ & $-10.22\%$ & $-0.227\%$ & $-0.3722\%$ \\
+0.420 (Excluded) & 0.7549 & 0.7711 & 0.051\% & $-47.27\%$ & $-35.99\%$ & $-1.144\%$ & $-1.6012\%$ \\
+\bottomrule
+\end{tabular}\\
+\vspace{2pt}
+{\scriptsize $^\dagger$Dust-anchored CLASS Halofit ratio relative to $M_{\rm DBI}=0.001\,\mathrm{meV}$ to remove internal $\Omega_{\rm cdm}$ normalization offsets; dedicated DBI N-body calibration is required for $\ell>10^3$; $S_8\equiv\sigma_8\sqrt{(\Omega_b+\Omega_{\rm DBI})/0.3}$.}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.90\textwidth}{Fig6_Cosmology_Shear_BAO_Lya}{Fig6_Cosmology_Shear_BAO_Lya}
+  \caption{Patched \texttt{CLASS v3.4.0} cosmological constraints vs.\ $M_{\rm DBI}$. \textbf{(a)} Limber weak-lensing convergence deviation ($z_0=0.50$): $M_{\rm DBI}=0.250\,\mathrm{meV}$ yields $\pFiveShearLinLow$ linear ($\pFiveShearHFLow$ dust-anchored Halofit) at $\ell=10^3$, $0.300\,\mathrm{meV}$ reaches $\pFiveShearLinUpper$ ($\pFiveShearHFUpper$ Halofit), and $0.420\,\mathrm{meV}$ ($\pFiveShearLinKill$) is excluded. \textbf{(b)} Joint CMB, BAO, Lyman-$\alpha$, and $S_8$ (right axis) constraints locking $M_{\rm DBI}\in[0.20,0.30]\,\mathrm{meV}$ with the $0.035\%$ CMB solver tolerance floor shaded.}
+  \label{fig:cosmology}
+\end{figure*}
+
+Three boundaries follow:
+\begin{enumerate}
+  \item \textit{Anchor $M_{\rm DBI}=0.250\,\mathrm{meV}$ and $S_8$ tension:} Lensed CMB ($<0.04\%$), BAO ($<0.01\%$), Lyman-$\alpha$ ($\pFiveLyaAnchor$), and cosmic shear ($\pFiveShearLinLow$ linear, $\pFiveShearHFLow$ Halofit) remain close to $\Lambda$CDM (Fig.~\ref{fig:cosmology}a--b). Consequently, $S_8=\pFiveSHeightAnchor$ retains the standard Planck $\Lambda$CDM $2.3\text{--}3.0\sigma$ tension with DES~Y3 ($0.776\pm 0.017$~\cite{DESY3}) and KiDS-1000 ($0.759^{+0.024}_{-0.021}$~\cite{KiDS1000}), precluding DBI-driven $S_8$ alleviation.
+  \item \textit{Exclusion of $M_{\rm DBI}\ge 0.420\,\mathrm{meV}$:} Linear shear drops by $\pFiveShearLinKill$ ($-36.0\%$ Halofit), BAO shifts by $-1.14\%$, and Lyman-$\alpha$ drops by $-1.60\%$.
+  \item \textit{Halofit caveat:} Because \texttt{CLASS} Halofit~\cite{Takahashi2012} is calibrated solely on $\Lambda$CDM N-body runs (showing mild positive low-$\ell$ artifacts in Fig.~\ref{fig:cosmology}a for $0.30\text{--}0.35\,\mathrm{meV}$), precision nonlinear shear at $\ell>10^3$ requires dedicated DBI N-body calibration.
+\end{enumerate}
+
+\section{Summary, Methodological Caveats, and Conclusions}
+\label{sec:conclusions}
+
+Evaluating six nonlinear stress tests at $(\Phi_c=4.5\times 10^{-6},\,M_{\rm DBI}=0.250\,\mathrm{meV})$ establishes both the viable parameter domain and open limitations of $\Lambda$TSM:
+\begin{itemize}
+  \item \textit{KiDS-1000:} Expelled shells reduce the $48\times 48$ correlated $\chi^2$ from $\pFiveChiRAR$ to $\pFiveChiTwoGyr$ ($\Delta\chi^2=\pFiveDchiTwoGyr$, abundance-matched) and $\pFiveChiCosmHalf\text{--}\pFiveChiCosmTwo$ ($\Delta\chi^2=\pFiveDchiCosmHalf$ to $\pFiveDchiCosmTwo$, strict $5.37\,M_{\rm bar}$ budget, reversing age preference to younger shells), with $\chi^2/N=1.96$ absolute.
+  \item \textit{3D disk and classical dSph ($z=1.0$):} Exact Jeans controls ($\le\pFiveDiskCtrlDrift$ drift) yield $\pFiveDiskThick$ disk thickening ($\sigma_z/V_{\rm rot}=\pFiveDiskSHR$) and $\pFiveDwfBound$ bound stars in a $5\times 10^6\,M_\odot$ dSph ($r_{50}=\pFiveDwfRadRatio$).
+  \item \textit{Cluster mergers:} $P_{\rm DBI}/(\rho v_{\rm col}^2)\le\pFivePramZeroTwoFive$ and $B_{\rm core}=0$; under UV-regularized multi-stream interpenetration, 2D PM bounds collective pressure drag to $<4\,\mathrm{kpc}$ (at a $\sim 2.5\,\mathrm{kpc}$ shot-noise floor).
+  \item \textit{High-$z$ spirals and KMOS3D:} Evaluated via the exact Freeman disk potential at $R_{\rm eval}$, 7/7 giant spirals and $\pFiveKMOSpctAll$ of $\pFiveKMOSNall$ KMOS3D disks lie below $\Phi_c$; isolated $a_0(z)$ overpredicts 5/7 overdense giants ($\chi^2=\pFiveChiDynIso$), while uniform $e=1.5$ lowers $\chi^2$ to $\pFiveChiDynEFE$ but leaves ADF22.A1 in $-7.95\sigma$ tension.
+  \item \textit{3D elliptical lensing:} Standalone $128^3$ / $45^\circ$-rotated 3D FFT QUMOND reproduces SLACS ellipticity tracking ($\Delta q\in[\pFiveFFTdqMin,\pFiveFFTdqMax]$ vs.\ $\pFiveSLACSmedDq$) with physical $a_4/a_2(\psi)=2.1\%\text{--}8.2\%$; $\pFiveSLACSExpRE/\pFiveSLACSN$ SLACS and $\pFiveSLTwoSExpRE/\pFiveSLTwoSN$ SL2S lenses lie below $\Phi_c$ at $R_E$ ($\rho=\pFiveSLACSrho$, $p=\pFiveSLACSpval$).
+  \item \textit{Cosmology:} Patched \texttt{CLASS v3.4.0} locks $M_{\rm DBI}\in[0.20,0.30]\,\mathrm{meV}$ (anchor $0.250\,\mathrm{meV}$: CMB $<0.04\%$, BAO $<0.01\%$, Lyman-$\alpha$ $\pFiveLyaAnchor$, linear shear $\pFiveShearLinLow$) while excluding $0.420\,\mathrm{meV}$ and retaining the $\Lambda$CDM $S_8=\pFiveSHeightAnchor$ tension.
+\end{itemize}
+
+\section*{Acknowledgements}
+The author thanks the KiDS, SLACS, SL2S, KMOS3D, Planck, DESI, DES, and JWST collaborations for public data releases, and the developers of \texttt{CLASS}, \texttt{NumPy}, \texttt{SciPy}, and \texttt{Matplotlib}. Generative AI tools (Google Gemini) were used for language editing, \LaTeX\ formatting, and auxiliary scripting; the author conceived the study, directed all stress tests, independently validated every numerical output, and takes full responsibility for this manuscript.
+
+\section*{Declarations}
+\noindent\textbf{Data Availability:} The standalone reproducibility package---including embedded public catalogs (\texttt{00\_raw\_data/}), \texttt{00\_common\_physics.py}, \texttt{00\_common\_v56.py}, scripts (\texttt{01}--\texttt{07}), CSV tables (\texttt{Table1}--\texttt{Table6}), JSON metrics, \texttt{part5\_numbers.tex}, and 300~DPI figures (\texttt{Fig1}--\texttt{Fig6})---is archived on Zenodo (DOI: \href{https://doi.org/10.5281/zenodo.25033950}{10.5281/zenodo.25033950}) alongside companion studies~\cite{Part1,Part2,Part3,Part4,Part6} and GitHub (\url{https://github.com/Tomer-Haimovich/The-Phantom-Metric}).\\
+\textbf{Funding:} No specific grant was received from any funding agency.\\
+\textbf{Conflict of Interest:} The author declares no competing interests.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0.5pt}
+\setlength{\parskip}{0pt}
+\bibitem{Part1} T. Haimovich, ``Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23293328}{10.5281/zenodo.23293328}.
+\bibitem{Part2} T. Haimovich, ``The Topological Saturation Model ($\Lambda$TSM): Exact Covariant DBI Cosmology, Finite-Tension Constraints, and Full Cobaya MCMC Analysis,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23077417}{10.5281/zenodo.23077417}.
+\bibitem{Part3} T. Haimovich, ``Screened Vector--DBI Completion of the Topological Saturation Model ($\Lambda$TSM): Acoustic Scale Separation and Multi-Archive Galaxy Cluster Audit,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.24779642}{10.5281/zenodo.24779642}.
+\bibitem{Part4} T. Haimovich, ``Covariant Completion of the Topological Saturation Model ($\Lambda$TSM): Horndeski Tidal Decoupling, Galactic Ponderomotive Expulsion, and Forward-PDE Cluster Solutions,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.24889726}{10.5281/zenodo.24889726}.
+\bibitem{Planck2018} N. Aghanim et al. [Planck Collaboration], ``Planck 2018 results. VI. Cosmological parameters,'' Astron. Astrophys. \textbf{641}, A6 (2020).
+\bibitem{DESI2024} A. G. Adame et al. [DESI Collaboration], ``DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations,'' J. Cosmol. Astropart. Phys. \textbf{02} (2025) 021.
+\bibitem{Brout2022} D. Brout et al., ``The Pantheon+ Analysis: Cosmological Constraints,'' Astrophys. J. \textbf{938}, 110 (2022).
+\bibitem{Brouwer2021} M. M. Brouwer et al., ``The weak lensing radial acceleration relation: Constraining modified gravity and cold dark matter theories with KiDS-1000,'' Astron. Astrophys. \textbf{650}, A113 (2021).
+\bibitem{Clowe2006} D. Clowe et al., ``A Direct Empirical Proof of the Existence of Dark Matter,'' Astrophys. J. Lett. \textbf{648}, L109 (2006).
+\bibitem{Cha2025} S. Cha et al., ``A High-Caliber View of the Bullet Cluster through JWST Strong and Weak Lensing Analyses,'' Astrophys. J. Lett. \textbf{987}, L15 (2025).
+\bibitem{Menanteau2012} F. Menanteau et al., ``The Atacama Cosmology Telescope: ACT-CL J0102$-$4915 `El Gordo,' a Massive Merging Cluster at Redshift 0.87,'' Astrophys. J. \textbf{748}, 7 (2012).
+\bibitem{Merten2011} J. Merten et al., ``Creation of cosmic structure in the complex galaxy cluster merger Abell 2744,'' Mon. Not. R. Astron. Soc. \textbf{417}, 333 (2011).
+\bibitem{Cheng2026} I. Cheng, C. C. Steidel, Y. Ding, R. Marques-Chaves, Z. Zhuang, D. Schaerer, and N. A. Reddy, ``The Grand-Design Barred-Spiral Galaxy GWS-CC50 Hosting a Broad-Line AGN at $z = 2.9088$: Implications for Giant Spiral Formation at Cosmic Noon,'' arXiv:2612.00144 [astro-ph.GA] (2026).
+\bibitem{Wisnioski2019} E. Wisnioski et al., ``The KMOS$^{\rm 3D}$ Survey: Data Release and Final Survey Paper,'' Astrophys. J. \textbf{886}, 124 (2019).
+\bibitem{Milgrom2010} M. Milgrom, ``Quasi-linear formulation of MOND,'' Mon. Not. R. Astron. Soc. \textbf{403}, 886 (2010).
+\bibitem{Alard2026} C. Alard, ``Strong-lensing tests of angular structure in the radial acceleration relation,'' Astron. Astrophys. preprint, arXiv:2611.31281 [physics.gen-ph] (2026).
+\bibitem{Bolton2008} A. S. Bolton et al., ``The Sloan Lens ACS Survey. V. The Full ACS Strong-Lens Sample,'' Astrophys. J. \textbf{682}, 964 (2008).
+\bibitem{Auger2009} M. W. Auger et al., ``The Sloan Lens ACS Survey. IX. Colors, Lensing and Stellar Masses of Early-Type Galaxies,'' Astrophys. J. \textbf{705}, 1099 (2009).
+\bibitem{Sonnenfeld2013} A. Sonnenfeld et al., ``The SL2S Galaxy-Scale Lens Sample. III. Lens Models, Surface Photometry, and Stellar Masses,'' Astrophys. J. \textbf{777}, 97 (2013).
+\bibitem{CLASS2011} D. Blas, J. Lesgourgues, and T. Tram, ``The Cosmic Linear Anisotropy Solving System (CLASS) II: Approximation schemes,'' J. Cosmol. Astropart. Phys. \textbf{07} (2011) 034.
+\bibitem{Takahashi2012} R. Takahashi et al., ``Revising the Halofit Model for the Nonlinear Matter Power Spectrum,'' Astrophys. J. \textbf{761}, 152 (2012).
+\bibitem{Part6} T. Haimovich, ``Inhomogeneous Hamiltonian Stability, Effective-Field-Theory Compression, Post-Inflationary Relaxation, and Cross-Scale Partition Conservation in the Topological Saturation Model ($\Lambda$TSM),'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.25033966}{10.5281/zenodo.25033966}.
+\bibitem{Hernquist1990} L. Hernquist, ``An analytical model for spherical galaxies and bulges,'' Astrophys. J. \textbf{356}, 359 (1990).
+\bibitem{NFW1997} J. F. Navarro, C. S. Frenk, and S. D. M. White, ``A Universal Density Profile from Hierarchical Clustering,'' Astrophys. J. \textbf{490}, 493 (1997).
+\bibitem{Miyamoto1975} M. Miyamoto and R. Nagai, ``Three-dimensional models for the distribution of mass in galaxies,'' Publ. Astron. Soc. Jpn. \textbf{27}, 533 (1975).
+\bibitem{Plummer1911} H. C. Plummer, ``On the problem of distribution in globular star clusters,'' Mon. Not. R. Astron. Soc. \textbf{71}, 460 (1911).
+\bibitem{Freeman1970} K. C. Freeman, ``On the Disks of Spiral and S0 Galaxies,'' Astrophys. J. \textbf{160}, 811 (1970).
+\bibitem{Chae2020} K.-H. Chae, F. Lelli, H. Desmond, S. S. McGaugh, P. Li, and J. M. Schombert, ``Testing the Strong Equivalence Principle: Detection of the External Field Effect in Rotationally Supported Galaxies,'' Astrophys. J. \textbf{904}, 51 (2020).
+\bibitem{Ma2026} Q. Ma, Y. Chen, H. Mo, J. Schaye, A. Ben\'itez-Llambay, E. Chaikin, F. Hu\v{s}ko, M. Schaller, and A. J. Richings, ``Brightest Cluster Galaxies in the COLIBRE Simulation: A Three-Stage Assembly History,'' Mon. Not. R. Astron. Soc. preprint, arXiv:2612.01994 [astro-ph.GA] (2026).
+\bibitem{Chabrier2003} G. Chabrier, ``Galactic Stellar and Substellar Initial Mass Function,'' Publ. Astron. Soc. Pac. \textbf{115}, 763 (2003).
+\bibitem{Salpeter1955} E. E. Salpeter, ``The Luminosity Function and Stellar Evolution,'' Astrophys. J. \textbf{121}, 161 (1955).
+\bibitem{Jaffe1983} W. Jaffe, ``A simple model for the distribution of light in spherical galaxies,'' Mon. Not. R. Astron. Soc. \textbf{202}, 995 (1983).
+\bibitem{DESY3} T. M. C. Abbott et al. [DES Collaboration], ``Dark Energy Survey Year 3 results: Cosmological constraints from galaxy clustering and weak lensing,'' Phys. Rev. D \textbf{105}, 023520 (2022).
+\bibitem{KiDS1000} M. Asgari et al. [KiDS Collaboration], ``KiDS-1000 cosmology: Cosmic shear constraints and comparison between two-point statistics,'' Astron. Astrophys. \textbf{645}, A104 (2021).
+\end{thebibliography}
+
+\end{document}
