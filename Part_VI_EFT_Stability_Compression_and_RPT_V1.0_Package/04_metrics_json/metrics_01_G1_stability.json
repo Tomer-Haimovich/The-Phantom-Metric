@@ -1,0 +1,18 @@
+{
+  "M_DBI_locked_meV": 0.25,
+  "rho_dbi0_meV4": 9.720111475609533,
+  "lam_mix_flrw_pc": 63.4,
+  "all_7_ghost_free": true,
+  "all_7_grad_stable": true,
+  "max_slip_err": 6.623023967033959e-07,
+  "horndeski_lambda0": 8.853997220237269e-06,
+  "horndeski_max_dFT": 1.9696059686860486e-12,
+  "horndeski_max_dGT": 8.662750515333837e-12,
+  "dc2_psi_pct": 0.8888888888888888,
+  "c_minus_solar": 2.2360679685555174,
+  "c_minus_disk": 0.0001093045018338375,
+  "c_minus_flrw": 0.00039168353307032674,
+  "disk_kUV_max_MeV": 617.4078371627627,
+  "min_kUV_max_MeV": 27.80575142146287,
+  "min_UV_margin_decades": 11.046194627255371
+}

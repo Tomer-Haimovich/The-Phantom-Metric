@@ -1,0 +1,458 @@
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\usepackage{iftex}
+\ifLuaTeX
+  \usepackage{fontspec}
+  \usepackage[english, bidi=basic, provide=*]{babel}
+  \babelprovide[import, onchar=ids fonts]{english}
+  \babelfont{rm}{Noto Serif}
+  \babelfont{sf}{Noto Sans}
+  \babelfont{tt}{Noto Sans Mono}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{mathptmx}
+  \DeclareMathAlphabet{\mathcal}{OMS}{cmsy}{m}{n}
+\fi
+\usepackage[margin=1.48cm, top=1.55cm, bottom=1.52cm, headheight=13pt, headsep=0.40cm, columnsep=0.60cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=3pt]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!70!black,citecolor=blue!70!black,urlcolor=blue!70!black]{hyperref}
+
+\graphicspath{{../03_figures_300dpi/}{./}}
+\input{part6_numbers}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape T. Haimovich: Hamiltonian stability, EFT compression, and cross-scale partition in $\Lambda$TSM}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\footnotesize\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\newcommand{\smartfigure}[3]{%
+  \IfFileExists{../03_figures_300dpi/#2.png}{%
+    \includegraphics[width=#1]{../03_figures_300dpi/#2.png}%
+  }{%
+    \IfFileExists{#2.png}{%
+      \includegraphics[width=#1]{#2.png}%
+    }{%
+      \framebox{\parbox{#1}{\centering\vspace{0.8cm}\textbf{Figure:} \texttt{\detokenize{#3}}\vspace{0.8cm}}}%
+    }%
+  }%
+}
+
+\setlength{\emergencystretch}{2.0em}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{5pt plus 2pt minus 1pt}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.88}
+\raggedbottom
+
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\quad}
+\renewcommand\section{\@startsection {section}{1}{\z@}%
+                                   {-2.0ex \@plus -0.4ex \@minus -.2ex}%
+                                   {0.8ex \@plus.2ex}%
+                                   {\normalfont\large\bfseries\raggedright}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+                                     {-1.4ex\@plus -0.3ex \@minus -.2ex}%
+                                     {0.5ex \@plus .2ex}%
+                                     {\normalfont\normalsize\itshape\raggedright}}
+\makeatother
+
+\renewcommand{\figurename}{Fig.}
+
+\begin{document}
+\thispagestyle{plain}
+
+\twocolumn[{
+  \begin{center}
+    {\Large\bfseries Inhomogeneous Hamiltonian Stability, Effective-Field-Theory Compression, Post-Inflationary Relaxation, and Cross-Scale Partition Conservation in the Topological Saturation Model ($\Lambda$TSM)\par}
+    \vspace{0.15cm}
+    {\large\bfseries Tomer Haimovich\,\IfFileExists{orcid.png}{\href{https://orcid.org/0009-0002-1536-1397}{\raisebox{-0.15ex}{\includegraphics[height=0.85em]{orcid.png}}}}{\href{https://orcid.org/0009-0002-1536-1397}{\footnotesize[ORCID]}}\par}
+    \vspace{0.04cm}
+    {\small\itshape Independent Researcher, Modi'in, Israel\par}
+    \vspace{0.03cm}
+    {\small Corresponding author e-mail: \href{mailto:tomerhaimovich@gmail.com}{tomerhaimovich@gmail.com}\par}
+    \vspace{0.18cm}
+    {\small\textsc{ABSTRACT}\par}
+    \vspace{0.06cm}
+  \end{center}
+  \begin{quotation}\small
+    \noindent We examine four open theoretical questions in the five-sector covariant effective field theory (EFT) of the Topological Saturation Model ($\Lambda$TSM): inhomogeneous vector--scalar--metric Hamiltonian stability, parameter count, post-inflationary relaxation of the Horndeski Gauss--Bonnet (GB) scalar $\sigma$, and the physical status of the cross-scale partition constant $\mathcal{R}_{\rm PT}$. First, Dirac--Bergmann reduction in Aether-unitary gauge in the high-momentum eikonal limit ($k\gg k_{\rm mix}$, wavelengths $\ll\pSixLamMixPc\,\mathrm{pc}$ in FLRW) yields closed-form $2\times 2$ kinetic and gradient matrices with $K_{AB}>0$ and zero gauge-invariant slip ($\Phi_N/\Psi_-=1.000000$) across seven physical regimes at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$. We show that the $Y$-free DBI truncation of Part~IV has a $u=0,B=1$ zero mode in FLRW and that naive $+X_Q X_Y$ cross-terms trigger a kinetic ghost ($K_\phi<0$) for $u>0.096$; retaining the adiabatic DBI spatial stiffness $G_{\phi,{\rm DBI}}=\gamma$ removes the zero mode ($c_-=\pSixCminFLRW c\simeq c/\gamma_0$) while leaving a ghost-free $\mathcal{F}(Y,Q)$ interpolation open. The Horndeski Oort shell remains positive-definite ($\lambda_0=+\pSixHorndLam$, $|\delta F_T|,|\delta G_T|\le\pSixHorndDGT$, $\Delta c_{2,\psi}=\pSixDcTwoPsi$), and subluminal modes impose a Cherenkov UV cutoff $k_{\rm UV}\ll\pSixMinKUVMeV\,\mathrm{MeV}$ ($\pSixDiskKUVMeV\,\mathrm{MeV}$ in disks), satisfied by $\ge\pSixUVMarginDec$ orders of magnitude. Second, unifying $M_\chi/M_P=\sqrt{\Phi_c}$ and $g_{\max}=2\Phi_c$ at $\Phi_c=\pSixPhic$ ($v_{\rm exp}=\pSixVexp\,\mathrm{km\,s^{-1}}$) compresses 16 EFT constants to 7 independent scales within this parametrization while preserving all Part~IV baseline constraints. Third, from $y_{\rm inf}=\pSixYinf$ (conservative $3y_{\rm inf}=\pSixYpumped$ bound), impulsive GB forcing ends at $z_{\rm gb,off}=\pSixZgbOff$ and WKB damping drives $y(0)\le\pSixYtoday$ ($1-B(0)\le\pSixOneMinusB$, $\Omega_\sigma(0)\le\pSixOmSigma$). Finally, DBI shift-charge conservation holds $\mathcal{R}(a)$ within $\pSixDriftPct$ from BBN to $z=0$ prior to a future stiff-fluid transition at $a_{\rm tr}=\pSixAtrans$ ($+\pSixTtransGyr\,\mathrm{Gyr}$), framing a testable Stage-IV identity $\mathcal{R}_{\rm cosmo}\equiv\mathcal{R}_{\rm gal}$.
+    \vspace{0.10cm}
+
+    \noindent\textbf{Key words.} modified gravity -- effective field theory -- Hamiltonian stability -- Horndeski theories -- gravitational Cherenkov radiation -- Dirac--Born--Infeld field theory -- cosmological parameters.
+  \end{quotation}
+  \vspace{0.08cm}
+}]
+
+\section{Introduction}
+\label{sec:intro}
+
+Relativistic effective field theories (EFTs) that connect galactic Radial Acceleration Relation (RAR) dynamics~\cite{McGaugh2016} with linear cosmological perturbations~\cite{Planck2018,DESI2024,Brout2022}, null-geodesic gravitational lensing ($\Psi=\Phi$), luminal tensor propagation ($c_T=c$~\cite{GW170817}), and local Solar System and pulsar bounds~\cite{Will2014,Park2026,Shao2013} require dedicated theoretical stability analyses. In four companion studies~\cite{Part1,Part2,Part3,Part4}, we constructed the Topological Saturation Model ($\Lambda$TSM): a cosmologically anchored RAR scale $a_0(z)=cH(z)/\mathcal{R}$~\cite{Part1}, a shift-symmetric Dirac--Born--Infeld (DBI) condensate tested against Planck~2018~\cite{Planck2018}, DESI~2024 BAO~\cite{DESI2024}, and Pantheon+~\cite{Brout2022} via \texttt{Cobaya} MCMC~\cite{Part2}, screened cluster phenomenology~\cite{Part3}, and a five-sector covariant action coupling an Einstein--Aether vector $A_\mu$~\cite{Jacobson2001} and DBI scalar $\phi$ to a saturating Horndeski Gauss--Bonnet (GB) scalar $\sigma$, a 3D Symmetron $\chi$~\cite{Hinterbichler2010}, and a regularized logarithmic $H(z)$ tracker $\psi$~\cite{Part4}.
+
+Section~6.2 of Ref.~\cite{Part4} isolated four open theoretical questions examined here: (1)~inhomogeneous vector--scalar--metric Hamiltonian stability, Horndeski Oort-shell stability, and gauge-invariant UHECR Cherenkov bounds; (2)~parameter compression relative to $\Lambda$CDM and alternative relativistic MOND EFTs~\cite{Skordis2021,Berezhiani2015}; (3)~post-inflationary relaxation of $\sigma(z)$; and (4)~Noether shift-charge conservation and cross-scale falsifiability of $\mathcal{R}_{\rm PT}$.
+
+We adopt the unified parameter anchor shared with our companion nonlinear stress-test study~\cite{Part5}:
+\begin{equation}
+  \Phi_c = \pSixPhic, \qquad M_{\rm DBI} = \pSixMDBI\,\mathrm{meV},
+  \label{eq:locked_anchors}
+\end{equation}
+with $\Sigma m_\nu=0.06\,\mathrm{eV}$ ($\Omega_{m,0}=0.31533$, $\omega_{\rm DBI}=\mathcal{R}_{4/3}^\circ\omega_b=0.12006$, $\rho_{{\rm DBI},0}=9.7201\,\mathrm{meV}^4$), synchronized identically with Refs.~\cite{Part2,Part5}.
+
+\section{Inhomogeneous Hamiltonian Stability, Horndeski Oort Shell, and Cherenkov UV Cutoff}
+
+\label{sec:hamiltonian}
+
+\begin{table*}[t]
+\centering
+\caption{Eikonal Dirac--Bergmann eigenmodes in Aether-unitary gauge (with adiabatic DBI spatial stiffness $G_{\phi,\rm DBI}=\gamma$ in Regimes~5--7) and gauge-invariant Bardeen UHECR Cherenkov UV-cutoff bounds at $K_B=10^{-9}$, $c_2=5.0\times 10^{-9}$, and $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$ ($\gamma_0=\pSixGammaZero$). Every regime satisfies $K_{AB}>0$, $c_\pm^2>0$, and $\Phi_N/\Psi_-=1.000000$.}
+\label{tab:G1_hamiltonian}
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lccccccc}
+\toprule
+Physical Regime & $B$ & $\lambda_{\min}(K)$ & $c_-/c$ & $c_+/c$ & $\varepsilon_{\rm Ch}=|\Phi_N+\Psi_-|^2$ & $k_{\rm UV}^{\max}$ [MeV] & Margin vs.\ $M_{\rm DBI}$ [dex] \\
+\midrule
+1. Solar System (Saturn, 9.5 AU)       & $5.22\times 10^{-16}$ & $1.0$              & $\pSixCminSolar$ & $1.41\times 10^{3}$ & $5.00\times 10^{-9}$  & $\infty$ ($c_->c$) & $\infty$ \\
+2. Oort Transition Shell ($R_{\rm sc}$)& $0.368$               & $1.0$              & $2.09\times 10^{-4}$ & $2.33\times 10^{4}$ & $5.00\times 10^{-9}$ & $617.4$ & $12.4$ \\
+3. Galactic Disk (expelled, $u=0.5$)   & $1.000$               & $1.0$              & $\pSixCminDisk$  & $6.32\times 10^{4}$ & $5.00\times 10^{-9}$ & $617.4$ & $12.4$ \\
+4. Deep MOND Disk ($u=0.1$)            & $1.000$               & $1.0$              & $2.42\times 10^{-5}$ & $6.32\times 10^{4}$ & $5.00\times 10^{-9}$ & $617.4$ & $12.4$ \\
+5. Unexpelled Disk ($\mathcal{D}=100$) & $1.000$               & $8.0\times 10^{8}$ & $4.02\times 10^{-6}$ & $2.24$ & $2.59\times 10^{-16}$ & $2.71\times 10^{6}$ & $16.0$ \\
+6. Cluster Halo (X-COP $R_{500}$, $\mathcal{D}=10^3$)& $0.015$ & $8.0\times 10^{8}$ & $4.02\times 10^{-7}$ & $2.24$ & $5.84\times 10^{-23}$ & $5.71\times 10^{8}$ & $18.4$ \\
+7. Homogeneous FLRW ($z=0, u=0$)       & $1.000$               & $8.0\times 10^{8}$ & $\pSixCminFLRW$  & $2.29$ & $2.47\times 10^{-10}$ & $\pSixMinKUVMeV$ & $\pSixUVMarginDec$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.94\textwidth}{Fig1_G1_Hamiltonian_Cherenkov}{Fig1_G1_Hamiltonian_Cherenkov}
+  \caption{Inhomogeneous eikonal Hamiltonian stability and gauge-invariant UHECR Cherenkov UV condition at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$. \textbf{(a)} Eigenmode speeds $c_\pm/c$ with adiabatic DBI spatial stiffness $G_{\phi,\rm DBI}=\gamma$ in condensed/FLRW regimes: FLRW recovers $c_-=\pSixCminFLRW c\simeq c/\gamma_0$, and all modes satisfy $K_{AB}>0$, $c_\pm^2>0$, and $\Phi_N/\Psi_-=1.000000$. \textbf{(b)} Maximum EFT UV cutoff $k_{\rm UV}^{\max}$ ensuring $\tau_{\rm Ch}<1$ for $10^{11}\,\mathrm{GeV}$ protons, compared against $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$ ($\ge\pSixUVMarginDec$ orders of magnitude margin).}
+  \label{fig:G1_hamiltonian}
+\end{figure*}
+
+\subsection{Eikonal Dirac--Bergmann Schur complement and FLRW gradient stiffness}
+\label{subsec:schur}
+
+To test for ghosts and gradient instabilities in the coupled metric--Aether--DBI sector ($\mathcal{L}_{\rm grav+A}+\mathcal{L}_{\rm DBI}$ of Ref.~\cite{Part4}), we work in \textit{Aether-unitary (khronometric) scalar gauge}:
+\begin{equation}
+\begin{aligned}
+  ds^2 &= -(1+2\Phi_u)\,dt^2 + 2(\partial_i B_s)\,dt\,dx^i + (1-2\Psi)\,\delta_{ij}\,dx^i dx^j, \\
+  A_\mu &= -(1+\Phi_u)\,\delta_\mu^0 \qquad (A_i = 0),
+\end{aligned}
+\label{eq:unitary_gauge}
+\end{equation}
+with vector shear $V=0$. In this gauge, $F_{0i}=\partial_i\Phi_u$ and $J_i=\partial_i\Phi_u$ carry no $\dot{B}_s$ derivatives, while $K_{ij}=-\dot{\Psi}\delta_{ij}-\partial_i\partial_j B_s$ and $\theta=-3\dot{\Psi}-\nabla^2 B_s$.
+
+Defining the Aether-frame temporal and spatial invariants $Q\equiv A^\mu\partial_\mu\phi$ and $Y\equiv(g^{\mu\nu}+A^\mu A^\nu)\partial_\mu\phi\,\partial_\nu\phi$ (with dimensionless gradient $u\equiv\sqrt{Y}/a_0$, Symmetron conformal factor $\Omega(\chi)$, local DBI overdensity $\mathcal{D}\equiv\rho_{\rm DBI}/\rho_{\rm crit}$, and Horndeski--Symmetron decoupling factor $B(\sigma,\chi)\in[0,1]$ vanishing in the Solar System and clusters and approaching unity in evacuated galaxies and late-time FLRW), on condensed or cosmological backgrounds where $Q_0=\dot{\phi}_0\neq 0$, the exact perturbation $\delta Q=\dot{\delta\phi}-Q_0\Phi_u$ introduces lower-derivative mixing $-2K_\phi Q_0\Phi_u\dot{\delta\phi}+K_\phi Q_0^2\Phi_u^2$ into the lapse constraint. Comparing $K_\phi Q_0^2$ against $K_B k^2$ defines the eikonal crossover wavenumber $k_{\rm mix}=Q_0\sqrt{K_\phi/K_B}$ (wavelength $\lambda_{\rm mix}=\pSixLamMixPc\,\mathrm{pc}$ in FLRW at $z=0$). The reduced scalar-sector dispersion analysis below applies strictly in the high-momentum eikonal (UV) limit $k\gg k_{\rm mix}$ (leaving sub-$k_{\rm mix}$ infrared modes and vector/tensor completeness for future work), where $\mathcal{O}(k^2,\omega^2)$ principal symbols dominate:
+\begin{equation}
+\begin{aligned}
+  \mathcal{L}_{\rm EH}^{(2)} &= \frac{M_P^2}{2}\Bigl[-6\dot{\Psi}^2 - 4\dot{\Psi}\nabla^2 B_s + 2(\nabla\Psi)^2 - 4\nabla\Phi_u\cdot\nabla\Psi\Bigr], \\
+  \mathcal{L}_{A+\phi}^{(2)} &= \frac{M_P^2}{2}\Bigl[K_B(\nabla\Phi_u)^2 - c_2(3\dot{\Psi}+\nabla^2 B_s)^2 \\
+  &\quad + 2(2-K_B)B\,\nabla\Phi_u\cdot\nabla\delta\phi + K_\phi\dot{\delta\phi}^2 - G_\phi(\nabla\delta\phi)^2\Bigr],
+\end{aligned}
+\label{eq:L2_unitary}
+\end{equation}
+with $K_\phi=\partial^2\mathcal{L}_{\rm DBI}/\partial(M_P Q)^2=\tilde{\gamma}^3\Omega^2>0$ ($K_\phi=1$ in evacuated galaxies where $Q=0$; $K_\phi=\gamma^3\gg 1$ in condensed halos and FLRW).
+
+Eliminating the non-dynamical constraints $(\Phi_u,B_s)$ via the exact Dirac--Bergmann Schur complement for $\mathbf{D}=(\Psi,\delta\phi)^T$ gives $\mathcal{M}_{\rm phys}(\omega,k)=\omega^2 K_{AB}-k^2 G_{AB}$ with constraint recovery
+\begin{equation}
+  \Phi_u = \frac{2}{K_B}\Psi + \frac{B(K_B-2)}{K_B}\delta\phi, \qquad
+  B_s = -\frac{i\omega(3c_2+2)}{c_2 k^2}\Psi,
+  \label{eq:constraints_unitary}
+\end{equation}
+and closed-form $2\times 2$ matrices
+\begin{equation}
+  K_{AB} = \begin{pmatrix} 6 + \dfrac{4}{c_2} & 0 \\[8pt] 0 & K_\phi \end{pmatrix},
+  \label{eq:Kmat}
+\end{equation}
+\begin{equation}
+  G_{AB} = \begin{pmatrix}
+    \dfrac{4}{K_B} - 2 & \dfrac{2B(K_B-2)}{K_B} \\[8pt]
+    \dfrac{2B(K_B-2)}{K_B} & B^2\!\left(K_B - 4 + \dfrac{4}{K_B}\right) + G_\phi
+  \end{pmatrix},
+  \label{eq:Gmat}
+\end{equation}
+whose determinants factorize as
+\begin{equation}
+\begin{aligned}
+  \det K &= \frac{2K_\phi(3c_2+2)}{c_2}, \\
+  \det G &= \frac{2(2-K_B)\bigl[G_\phi - B^2(2-K_B)\bigr]}{K_B}.
+\end{aligned}
+  \label{eq:dets}
+\end{equation}
+Since $c_2=5.0\times 10^{-9}>0$ and $K_\phi>0$, scalar ghosts are absent ($K_{AB}>0$), and $B=0$ recovers the exact Einstein--Aether spin-0 speed $c_S^2=c_2(2-K_B)/[K_B(2+3c_2)]$~\cite{Part4,Jacobson2001}.
+
+Equation~(\ref{eq:dets}) exposes an important structural subtlety in the $Y$-free DBI truncation of Eq.~(6) in Ref.~\cite{Part4}: with the MOND spatial response $G_\phi=(2-K_B)[1+\mu_M(u)+u\mu_M'(u)]$ alone, $\det G>0$ requires $1-B^2+\mu_M(u)+u\mu_M'(u)>0$, which holds strictly for all $u>0$ in galaxies and whenever $B<1$, but hits a zero mode ($\det G=0$, $c_-=0$ strong coupling) at exact homogeneous FLRW ($B=1,u=0$). Conversely, two naive local fixes fail: restoring the bare Lorentz-invariant $+X_Y\equiv M_P^2 Y/(\Omega^2 M_{\rm DBI}^4)$ inside the radical adds $\Delta\mu\approx 0.5/\sqrt{1+109u^2}$ at $Q=0$ (disrupting deep-MOND RAR), whereas inserting a multiplicative cross-term $+X_Q X_Y$ yields $\partial^2\mathcal{L}_{\rm DBI}/\partial(M_P Q)^2|_{Q=0}=(1-X_Y)/\sqrt{1+g}<0$, triggering a kinetic ghost for all $u>0.096$. In Table~\ref{tab:G1_hamiltonian} and Fig.~\ref{fig:G1_hamiltonian}a, we therefore evaluate Regimes~5--7 using the standard covariant DBI adiabatic spatial stiffness $G_{\phi,\rm DBI}=\gamma$ (matching the linear \texttt{CLASS} perturbation speed $c_-=\pSixCminFLRW c\simeq c/\gamma_0$~\cite{Part2,Part5}), while explicitly flagging a unified ghost-free $\mathcal{F}(Y,Q)$ interpolation between $Y=0$ cosmology and $Q=0$ galaxies as an open theoretical problem (Section~\ref{sec:discussion}).
+
+\begin{table*}[t]
+\centering
+\caption{Accounting of the 16 effective constants in the five-sector $\Lambda$TSM EFT (15 sector constants of Ref.~\cite{Part4} plus $M_{\rm DBI}$), compressed to 7 independent physical scales within this parametrization via unified potential-depth locking ($\Phi_c=\pSixPhic$), empirical RAR fixation, and parameter-insensitivity bounds.}
+\label{tab:G2_compression}
+\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{lllll}
+\toprule
+Parameter & Sector & Locked Value & Classification & Physical Role / Compression Basis \\
+\midrule
+$K_B$          & Aether        & $1.0\times 10^{-9}$      & \textbf{Independent (1)} & Aether Maxwell stiffness (satisfies $|\alpha_1|,|\alpha_2|$) \\
+$c_2$          & Aether        & $5.0\times 10^{-9}$      & \textbf{Independent (2)} & Aether expansion stiffness ($c_S^2=5.0\ge 1$) \\
+$M_{\rm DBI}$  & DBI Fluid     & $\pSixMDBI\,\mathrm{meV}$ & \textbf{Independent (3)} & DBI sound-speed/UV scale (locked by shear/BAO/Ly$\alpha$) \\
+$\Phi_c$       & Unified       & $\pSixPhic$              & \textbf{Independent (4)} & Unified potential barrier fixing both $M_\chi/M_P$ and $g_{\max}$ \\
+$R_{\rm sc}(\odot)$ & Horndeski & $10{,}000\,\mathrm{AU}$ & \textbf{Independent (5)} & Solar GB scalarization radius (Cassini $Q_2$ decoupling) \\
+$m_\sigma$     & Horndeski     & $1.32\times 10^{-21}\,\mathrm{eV}$ & \textbf{Independent (6)} & Horndeski Compton mass (post-inflationary $\sigma\to 0$) \\
+$\alpha_\psi$  & Tracker       & $20.0$                   & \textbf{Independent (7)} & Logarithmic $H(z)$ tracker restoring frequency ($\le 1.36\%$ lock) \\
+\midrule
+$M_\chi/M_P$   & Symmetron     & $\pSixMchiMp$            & Unified ($2\!\to\!1$, net $-1$) & Derived identically as $\sqrt{\Phi_c}$ \\
+$g_{\max}$     & Ponderomotive & $\pSixGmax$              & Unified with $M_\chi$    & Derived identically as $2\Phi_c$ ($v_{\rm exp}=\pSixVexp\,\mathrm{km\,s^{-1}}$) \\
+$\mu_0/M_P$    & Tracker       & $1.0\times 10^{-6}$      & Upper-bounded ($-1$)     & Any $\mu_0/M_P\le 10^{-5}$ keeps $\rho_\psi/\rho_c<10^{-10}$, $\Delta c_{2,\psi}<1\%$ \\
+$\eta_{\rm GB}$ & Horndeski    & $0.25$                   & $\mathcal{O}(1)$ ($-1$)  & Perturbative $\mathcal{O}(1)$ constant; viable across $[0.20,0.50]$ \\
+$c_1,c_4$      & RAR Response  & $1.039,\,5.774$          & Fixed by RAR ($-2$)      & Fixed by empirical RAR monotonicity fit (0 free) \\
+$u_0$          & Ponderomotive & $0.15$                   & Insensitive ($-1$)       & Transition knee; results stable across $[0.08,0.25]$ \\
+$\mathcal{D}_c,\alpha_B$ & Symmetron & $10.0,\,5.0$      & $\mathcal{O}(1\text{--}10)$ ($-2$) & Cluster condensation floor \& decoupling slope ($B_{\rm core}=0$) \\
+$\epsilon_{\rm IR}$ & Tracker  & $1.0\times 10^{-2}$      & Regulator ($-1$)         & Smooths $\ln(\Theta/H_0)$ at $\theta\le 0$; negligible for $\le 0.05$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.94\textwidth}{Fig2_G2_EFT_Compression_Phic}{Fig2_G2_EFT_Compression_Phic}
+  \caption{Unified potential threshold $\Phi_c$ and EFT parameter compression. \textbf{(a)} Viability window $\Phi_c\in[2.5,6.0]\times 10^{-6}$ based solely on the 11-halo 3D Symmetron Schrödinger barrier~\cite{Part4,Hinterbichler2010} (Euclid Group depth $|E_0|R_{200}^2$, blue solid; SLACS elliptical stability margin $E_0R_{200}^2>0$, teal dashed) and $z=1$ MUSE-DARK~III disk evacuation, with centered fiducial value $\Phi_c=\pSixPhic$. \textbf{(b)} Compression from 16 five-sector EFT constants to 7 independent scales within this parametrization.}
+  \label{fig:G2_compression}
+\end{figure*}
+
+\subsection{Horndeski Oort-shell stability and tracker backreaction}
+\label{subsec:horndeski_oort}
+
+Across the Oort-cloud scalarization shell ($r\simeq R_{\rm sc}(\odot)=10{,}000\,\mathrm{AU}$), evaluating the Kobayashi--Yamaguchi--Yokoyama~\cite{Kobayashi2011} second-order tensor--scalar stability coefficients directly on the numerical ODE profile $\sigma(r)$ of Ref.~\cite{Part4} ($\eta_{\rm GB}=0.25$, $m_\sigma R_{\rm sc}=10$) confirms positivity across the shell: minimum scalar--metric eigenvalue $\lambda_0=+\pSixHorndLam>0$, with $\max|\delta F_T|\le\pSixHorndDFT$ and $\max|\delta G_T|\le\pSixHorndDGT$. On the cosmological attractor, the tracker $\psi$ shifts the effective Aether expansion stiffness by $\Delta c_{2,\psi}/c_2=\pSixDcTwoPsi$, preserving the Einstein--Aether PPN window.
+
+\subsection{Gauge-invariant Bardeen potentials and UHECR Cherenkov UV condition}
+
+\label{subsec:cherenkov}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.94\textwidth}{Fig3_G2b_Sigma_Cosmic_History}{Fig3_G2b_Sigma_Cosmic_History}
+  \caption{Post-inflationary relaxation of the Horndeski GB scalar $\sigma(z)$. \textbf{(a)} Mass hierarchy across $10^{-2}\le z\le 10^9$: $m_\sigma=1.32\times 10^{-21}\,\mathrm{eV}$ overtakes $H(z)$ at $z_{\rm bare}=\pSixZbare$ and dominates over $m_{\rm GB}(z)$ below $z_{\rm gb,off}=\pSixZgbOff$. \textbf{(b)} Conservative WKB envelope $y(z)\propto(1+z)^{3/2}$ below $z_{\rm gb,off}$ from the $3\,y_{\rm inf}$ upper bound ($y_{\rm bound}=\pSixYpumped$, red solid) and the exact inflationary minimum ($y_{\rm inf}=\pSixYinf$, teal dashed), reaching $y(0)\le\pSixYtoday$ ($1-B\le\pSixOneMinusB$, $\Omega_\sigma\le\pSixOmSigma$). Inset: rescaled stiff Radau ODE test ($m/H_i=15$) verifying $A(N)=\sqrt{y^2+(y'/\omega)^2}$ against $a^{-3/2}$ to $\pSixOdeErrPct$.}
+  \label{fig:G2b_sigma}
+\end{figure*}
+
+Inside the Solar System (Regime~1), $B\le 5.2\times 10^{-16}$ decouples $\phi$ from $A_\mu$ and both modes are superluminal ($c_-=\pSixCminSolar c$, $c_+=1.41\times 10^3c$). Outside the Solar System (Regimes~2--7), $c_-<c$. Transforming from Aether-unitary gauge to Newtonian gauge via $t\to t'=t-B_s$ gives the gauge-invariant Bardeen potentials~\cite{Bardeen1980}:
+\begin{equation}
+  \Phi_N = \Phi_u + \dot{B}_s = \Phi_u - \frac{3c_2+2}{c_2}\,c_-^2\,\Psi_-, \qquad \Psi_N = \Psi_-.
+  \label{eq:bardeen}
+\end{equation}
+Symbolic evaluation for $B=0$ yields $\Phi_N\equiv\Psi_N$, and numerical evaluation of the normalized slow eigenmode ($\mathbf{D}_-^T K\mathbf{D}_-=1$) confirms $\Phi_N/\Psi_-=1.000000$ across all seven regimes. Using the gauge-invariant coupling $\varepsilon_{\rm Ch}=|\Phi_N+\Psi_-|^2$ and conservative phase-space bound $\tau_{\rm Ch}=\Gamma_{\rm loss}L<1$~\cite{Elliott2005},
+\begin{equation}
+  k_{\rm UV} < k_{\rm UV}^{\max} \equiv \left(\frac{16\pi M_P^2}{E_p\,\varepsilon_{\rm Ch}\,L}\right)^{1/2},
+  \label{eq:kuv_bound}
+\end{equation}
+yields $k_{\rm UV}^{\max}=\pSixMinKUVMeV\,\mathrm{MeV}$ in FLRW ($L=100\,\mathrm{Mpc}$) and $\pSixDiskKUVMeV\,\mathrm{MeV}$ across galactic disks and the Oort shell (adopting a conservative $L=10\,\mathrm{kpc}$ disk-crossing path length) (Table~\ref{tab:G1_hamiltonian}, Fig.~\ref{fig:G1_hamiltonian}b)---satisfied with $\ge\pSixUVMarginDec$ orders of magnitude margin at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$. Conversely, the fast eigenmode reaches $c_+\le 6.32\times 10^4c$ in evacuated disks (Table~\ref{tab:G1_hamiltonian}). Because the unit timelike Aether vector $A_\mu$ defines a global preferred foliation, superluminal propagation $c_+>c$ preserves causal ordering without closed timelike curves~\cite{Jacobson2001}, though it precludes standard Lorentz-invariant UV completions and restricts admissible quantum completions.
+
+\section{EFT Parameter Compression and the Unified Potential Threshold $\Phi_c$}
+\label{sec:compression}
+
+Table~\ref{tab:G2_compression} and Fig.~\ref{fig:G2_compression}b show how the 16 effective constants of Ref.~\cite{Part4} (15 sector constants plus $M_{\rm DBI}$) compress to \textbf{7 independent physical scales within this parametrization} (the remaining 9 couplings are either unified via an ansatz, fixed by the empirical RAR, upper-bounded, or numerically insensitive—not eliminated from the action).
+
+Unifying the Symmetron scale $M_\chi/M_P$ and ponderomotive barrier $g_{\max}$ via
+\begin{equation}
+  \frac{M_\chi}{M_P} \equiv \sqrt{\Phi_c}, \qquad g_{\max} \equiv 2\Phi_c,
+  \label{eq:phic_unification}
+\end{equation}
+eliminates one independent scale ($v_{\rm exp}=\sqrt{2\Phi_c}\,c$). To keep a uniform potential-depth convention across galaxies and clusters (Ref.~\cite{Part5}), we anchor $\Phi_c$ solely on the two halo-level constraints (Fig.~\ref{fig:G2_compression}a): (1)~the 11-halo 3D Symmetron Schrödinger barrier~\cite{Part4} achieves $11/11$ separation across $\Phi_c\in[2.5,6.0]\times 10^{-6}$ (with $\Phi_c=\pSixPhic$ giving galaxy stability margin $E_0R_{200}^2=+\pSixGalMinE>0$ and Euclid Group depth $E_0R_{200}^2=\pSixGrpMaxE<0$), and (2)~1D hydrodynamic expulsion of $z=1$ MUSE-DARK~III disks~\cite{Ciocan2026} at $g_{\max}=\pSixGmax$ reduces retained halo mass to $0.0008\%$ within $0.15\,\mathrm{Gyr}$. Because Parts~V--VI refine the Part~IV fiducial anchor ($M_{\rm DBI}: 0.300\to 0.250\,\mathrm{meV}$, $g_{\max}: 10^{-5}\to 9.0\times 10^{-6}$), our independent regression check verifies all Part~IV baseline constraints directly at Eq.~(\ref{eq:locked_anchors}): Einstein--Aether PPN ($c_S^2=5.0$, $|\alpha_1|=4\times 10^{-9}$, $|\alpha_2|=1.6\times 10^{-9}$), Horndeski Cassini decoupling ($B_{\rm Sat}=5.22\times 10^{-16}$, ODE residual $<10^{-13}$), and SPARC/SLACS RAR profiles are invariant under $M_{\rm DBI}$; 1D Symmetron PDEs at $M_\chi/M_P=\pSixMchiMp$ maintain $\max\chi_{\rm gal}<10^{-6}$ vs.\ $\max\chi_{\rm cl}>2.0$; and lowering $M_{\rm DBI}$ to $0.250\,\mathrm{meV}$ increases cluster $\gamma_{\rm core}$ by $(0.30/0.25)^4=2.07\times$, making X-COP/CLASH halos even colder. Even after compression, 7 independent scales remain heavier than minimal $\Lambda$CDM.
+
+\section{Post-Inflationary Cosmic Relaxation of the Horndeski Scalar $\sigma$}
+
+\label{sec:sigma_history}
+
+\begin{table}[t]
+\centering
+\caption{Chronological post-inflationary evolution of the conservative $3\,y_{\rm inf}$ Horndeski scalar envelope $y_{\rm bound}(z)$ and decoupling residual $1-B(\sigma)=1-e^{-y^2}$ from $z_{\rm bare}$ to $z=0$.}
+\label{tab:G2b_sigma}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{lccc}
+\toprule
+Cosmic Epoch & Redshift $z$ & $y_{\rm bound}(z)$ & $1-B(\sigma)$ \\
+\midrule
+Bare mass onset      & $\pSixZbare$    & $\pSixYpumped$ & $1.00$ \\
+Radiation era        & $10^{6}$        & $\pSixYpumped$ & $1.00$ \\
+GB pumping cutoff    & $\pSixZgbOff$   & $\pSixYpumped$ & $1.00$ \\
+Recombination (CMB)  & $1100$          & $\pSixYcmb$    & $1.00$ \\
+High-$z$ spirals     & $3.0$           & $\pSixYzThree$ & $\pSixOmbThree$ \\
+MUSE-DARK~III~\cite{Ciocan2026} & $1.0$ & $\pSixYzOne$  & $\pSixOmbOne$ \\
+Today ($z=0$)        & $0.0$           & $\pSixYtoday$  & $\pSixOneMinusB$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+During inflation, $\mathcal{G}_{\rm FLRW}=+24H_{\rm inf}^4\gg\mathcal{G}_{\rm crit}$ (where $\mathcal{G}_{\rm crit}$ is the Gauss--Bonnet threshold fixed by $R_{\rm sc}(\odot)$ and $\sigma_{\max}$ is the Horndeski saturation scale) shifts the potential minimum of $y\equiv\sigma/\sigma_{\max}$ to the exact equilibrium amplitude
+\begin{equation}
+  y_{\rm inf} = \sqrt{\ln\!\left(\frac{24 H_{\rm inf}^4}{\mathcal{G}_{\rm crit}}\right)} \approx \pSixYinf \quad (H_{\rm inf}=10^{13}\,\mathrm{GeV}),
+  \label{eq:y_inf}
+\end{equation}
+spanning only $19.6\text{--}\pSixYinf$ across $H_{\rm inf}\in[10^5,10^{13}]\,\mathrm{GeV}$. After reheating, $\mathcal{G}_{\rm FLRW}=-24q(z)H(z)^4<0$ ($z>0.64$) yields the stabilizing equation of motion:
+\begin{equation}
+  \ddot{y} + 3H\dot{y} + \left[m_\sigma^2 + m_{\rm GB}^2(z)\,e^{-y^2}\right]y = 0,
+  \label{eq:sigma_eom}
+\end{equation}
+where $m_{\rm GB}^2(z)\equiv 24q(z)H(z)^4 m_\sigma^2/\mathcal{G}_{\rm crit}$.
+
+Right after reheating, $e^{-y_{\rm inf}^2}\lesssim 10^{-167}$ suppresses the GB force at the turning point, leaving $y$ Hubble-frozen until $H(z)$ drops below $m_\sigma=1.32\times 10^{-21}\,\mathrm{eV}$ at $z_{\rm bare}=\pSixZbare$. Because subsequent zero crossings pass through the narrow GB spike at $|y|\lesssim 1$ until $m_{\rm GB}(z)$ drops permanently below $m_\sigma$ at $z_{\rm gb,off}=\pSixZgbOff$ ($m_\sigma/H=7.83\times 10^6\gg 1$, Fig.~\ref{fig:G2b_sigma}a), we adopt a conservative upper envelope $y_{\rm bound}=3\,y_{\rm inf}=\pSixYpumped$ held flat down to $z_{\rm gb,off}$ ($\rho_\sigma/\rho_{\rm crit}=\pSixRhoGbOff$). Below $z_{\rm gb,off}$, constant-mass WKB damping ($a^3 m_\sigma y^2=\mathrm{const}$, verified to $\pSixOdeErrPct$ on a rescaled $m/H_i=15$ Radau ODE in Fig.~\ref{fig:G2b_sigma}b) enforces $y(z)=y_{\rm bound}[(1+z)/(1+z_{\rm gb,off})]^{3/2}$ (Table~\ref{tab:G2b_sigma}): at recombination ($z=1100$), $y\le\pSixYcmb$ decouples the static Aether--$\phi$ cross-term ($B\approx 0$, matching pure-DBI \texttt{CLASS}~\cite{Part2,Part5}) with $\rho_\sigma/\rho_{\rm crit}\le\pSixRhoCMB$; by $z=3.0$ and $z=1.0$ (MUSE-DARK~III~\cite{Ciocan2026}), $1-B\le\pSixOmbThree$; and today $y(0)\le\pSixYtoday$, $1-B(0)\le\pSixOneMinusB$, and $\Omega_\sigma(0)\le\pSixOmSigma$.
+
+\section{Shift-Symmetric Noether Charge, Future Phase Transition, and Cross-Scale $\mathcal{R}_{\rm PT}$ Audit}
+\label{sec:rpt}
+
+\begin{table*}[t]
+\centering
+\caption{Cross-scale dual convergence audit ($\mathcal{R}_{\rm cosmo}\equiv\mathcal{R}_{\rm gal}$) across current observational probes and projected Stage-IV $1\sigma$ precision widths. Systematic uncertainties for SPARC ($0.08\,\mathrm{dex}$ mass-to-light/distance calibration) and X-COP hydrostatic mass bias ($b_{\rm HSE}=6\%\text{--}10\%$) are listed explicitly; Stage-IV rows report only projected uncertainties.}
+\label{tab:RPT_dual}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Observational Probe & Estimator & Epoch & $\mathcal{R}\pm 1\sigma_{\rm stat}$ ($\pm\sigma_{\rm sys}$) & Pull vs.\ $\mathcal{R}_{4/3}^\circ$ & Pull vs.\ $16/3$ & Status \\
+\midrule
+Planck 2018 ($\Lambda$CDM free)~\cite{Planck2018,Part2} & $\omega_c/\omega_b$ & $z\sim 1100$ & $5.3483\pm 0.0768$ & $-0.24\sigma$ & $+0.19\sigma$ & Current \\
+Planck + DESI DR1 + Pantheon+~\cite{DESI2024,Brout2022,Part2} & $\omega_c/\omega_b$ & $z=0\text{--}1100$ & $5.2745\pm 0.0562$ & $-1.65\sigma$ & $-1.05\sigma$ & Current \\
+SPARC RAR~\cite{McGaugh2016} & $cH_0/g_\dagger$ & $z\approx 0.004$ & $\pSixRsparc\pm 0.091$ ($\pm 1.09$ sys) & $+0.95\sigma$ ($+0.08\sigma$ tot) & $+1.32\sigma$ ($+0.11\sigma$ tot) & Current \\
+MUSE-DARK~III (App.\ E MOND)~\cite{Ciocan2026} & $cH(z)/a_0(z)$ & $z\sim 1.0$ & $\pSixRmuse\pm 0.137$ & $-0.11\sigma$ & $+0.13\sigma$ & Current \\
+X-COP Clusters (mean raw HSE)~\cite{Part4} & $M_{\rm DBI}/M_{\rm bar}$ & $z\approx 0.06$ & $5.412\pm 0.260$ ($b_{\rm HSE}\!\to\!5.74\text{--}6.04$) & $+0.17\sigma$ (raw) & $+0.30\sigma$ (raw) & Current \\
+\midrule
+DESI 5-yr + CMB-S4 (projected) & $\omega_c/\omega_b$ & $z=0\text{--}1100$ & $\sigma_{\rm proj}\approx 0.015$ & --- & --- & Forecast \\
+Euclid + Roman + JWST (projected) & $cH(z)/a_0(z)$ & $z=0\text{--}2.5$ & $\sigma_{\rm proj}\approx 0.045$ & --- & --- & Forecast \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \smartfigure{0.94\textwidth}{Fig4_RPT_Dual_Convergence_Noether}{Fig4_RPT_Dual_Convergence_Noether}
+  \caption{Shift-charge conservation and cross-scale dual convergence. \textbf{(a)} Cosmic evolution of $\mathcal{R}(a)=\rho_{\rm DBI}(a)/\rho_b(a)$ from Eq.~(\ref{eq:R_of_a}): at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$ (teal solid), $J_{\rm DBI}=\mathrm{const}$ keeps $\mathcal{R}(a)$ within $\pSixDriftPct$ across observed cosmic history prior to a stiff-fluid transition ($w=0.5$) at $a_{\rm tr}=\pSixAtrans$ ($+\pSixTtransGyr\,\mathrm{Gyr}$). \textbf{(b)} Cross-scale comparison of cosmological, galactic, and cluster probes against $\mathcal{R}_{4/3}^\circ=5.3671$, $16/3=5.3333$, and $\mathcal{R}_{\rm PT}\in[5.25,5.37]$, explicitly displaying the $\pm 1.09$ SPARC systematic range, the X-COP hydrostatic bias shift ($b_{\rm HSE}=6\%\text{--}10\%$), and projected Stage-IV $1\sigma$ precision widths.}
+  \label{fig:RPT_dual}
+\end{figure*}
+
+\subsection{Shift-charge conservation and future DBI phase transition}
+\label{subsec:noether}
+Shift symmetry $\phi \to \phi + \mathrm{const}$ in $\mathcal{L}_{\rm DBI}$ enforces an exact Noether conservation law on FLRW backgrounds:
+\begin{equation}
+J_{\rm DBI} \equiv a^3 \sqrt{\gamma(a)^2 - 1} = J_0 = \mathrm{const},
+\label{eq:J_noether}
+\end{equation}
+where $\gamma(a) \equiv 1 + \rho_{\rm DBI}(a)/M_{\rm DBI}^4$. Combined with baryon conservation ($a^3 n_b = \mathrm{const}$), this fixes $\mathcal{R}(a) \equiv \rho_{\rm DBI}(a)/\rho_b(a)$ as
+\begin{equation}
+\mathcal{R}(a) = \frac{M_{\rm DBI}^4 a^3}{\rho_{b,0}}\!\left(\sqrt{1 + \frac{J_0^2}{a^6}} - 1\right).
+\label{eq:R_of_a}
+\end{equation}
+At $M_{\rm DBI} = \pSixMDBI\,\mathrm{meV}$ ($\rho_{\rm DBI,0} = 9.7201\,\mathrm{meV}^4$, $\gamma_0 = \pSixGammaZero \gg 1$), Eq.~(\ref{eq:R_of_a}) holds $\mathcal{R}(a)$ constant within $\pSixDriftPct$ from BBN ($z=10^9$) to today (Fig.~\ref{fig:RPT_dual}a).
+
+In the asymptotic de~Sitter future ($\Sigma m_\nu = 0.06\,\mathrm{eV}$, $\Omega_{\Lambda,0} = 0.68467$), $H(a)$ approaches
+\begin{equation}
+H_\infty = H_0 \sqrt{\Omega_{\Lambda,0}} = \pSixHinf\,\mathrm{km\,s^{-1}\,Mpc^{-1}},
+\label{eq:H_inf}
+\end{equation}
+giving an asymptotic RAR floor $a_0(\infty) = \pSixAzeroInf\,\mathrm{m\,s^{-2}}$. Once expansion dilutes $\rho_{\rm DBI}(a)$ to $M_{\rm DBI}^4$ ($\gamma=2$, $w_{\rm DBI}=0.5$, $c_s=0.5c$) at
+\begin{equation}
+a_{\rm tr} = \left(\frac{J_0}{\sqrt{3}}\right)^{1/3} = \pSixAtrans \quad (t - t_0 = +\pSixTtransGyr\,\mathrm{Gyr}),
+\label{eq:a_tr}
+\end{equation}
+the condensate transitions smoothly from dust ($\rho_{\rm DBI}\propto a^{-3}$) into a stiff fluid ($w\to +1$, $\rho_{\rm DBI}\propto a^{-6}$), and $\mathcal{R}(a)\to 0$ while $J_{\rm DBI}$ remains conserved (Fig.~\ref{fig:RPT_dual}a).
+
+\subsection{Primordial partition $\mathcal{R}_{\rm PT}$ and the cross-scale dual convergence test}
+\label{subsec:rpt_dual}
+In Refs.~\cite{Part1,Part2,Part3}, $\mathcal{R}_{4/3}^\circ = \frac{16}{3}(1+\frac{1}{16\pi^2}) \approx 5.367107$ served as a zero-parameter benchmark. Following Ref.~\cite{Part4}, $\Lambda$TSM does not require $\mathcal{R}_{4/3}^\circ$ to be exact; it may be interpreted either as a leading-order expansion around $16/3 = 5.3333$,
+\begin{equation}
+\mathcal{R}_{\rm exact} = \frac{16}{3}\left[1 + \frac{c_1}{16\pi^2} + \mathcal{O}\!\left(\frac{1}{(16\pi^2)^2}\right)\right],
+\label{eq:R_exp}
+\end{equation}
+or as an empirical super-horizon partition $\mathcal{R}_{\rm PT} \in [5.25, 5.37]$ frozen out prior to BBN. Regardless of the primordial value, $\Lambda$TSM predicts that two independent physical observables must converge to the same constant:
+\begin{equation}
+\mathcal{R}_{\rm cosmo} \equiv \frac{\omega_{\rm DBI}}{\omega_b} \equiv \mathcal{R}_{\rm gal} \equiv \frac{c H(z)}{a_0(z)}.
+\label{eq:dual_id}
+\end{equation}
+Table~\ref{tab:RPT_dual} and Fig.~\ref{fig:RPT_dual}b compile current measurements with their systematic caveats:
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\topsep}{2pt}
+  \item \textbf{Planck~2018 alone} ($\mathcal{R}_{\rm cosmo}=5.3483\pm 0.0768$~\cite{Planck2018,Part2}) and $z\sim 1$ \textbf{MUSE-DARK~III} ($\mathcal{R}_{\rm gal}=\pSixRmuse\pm 0.137$, converted symmetrically from the 95\% CI $2.19^{+0.12}_{-0.10}\times 10^{-10}\,\mathrm{m\,s^{-2}}$ of Ciocan et al.~\cite{Ciocan2026} at fixed $H(z=1)$) agree within $\pSixSigPlMuse$.
+  \item \textbf{Joint Planck+DESI~DR1+Pantheon+} ($\mathcal{R}_{\rm cosmo}=5.2745\pm 0.0562$~\cite{DESI2024,Brout2022,Part2}) agrees with MUSE-DARK~III within $+0.52\sigma$ and sits within $\pSixSigJntSparc$ of the \textbf{SPARC} statistical value ($\pSixRsparc\pm 0.091$), dropping to $+0.16\sigma$ once the dominant $0.08\,\mathrm{dex}$ ($\pm 1.09$) mass-to-light/distance systematic~\cite{McGaugh2016} is included.
+  \item In \textbf{X-COP clusters}, the raw hydrostatic mean is $5.412\pm 0.260$~\cite{Part4}, shifting upward to $5.74$--$6.04$ under $b_{\rm HSE}=6\%$--$10\%$ non-thermal pressure bias; clusters thus provide only a $\sim 15\%$ consistency check.
+\end{itemize}
+Stage-IV surveys ($\sigma(\mathcal{R}_{\rm cosmo})\approx 0.015$ and $\sigma(\mathcal{R}_{\rm gal})\approx 0.045$) will test both $\mathcal{R}_{4/3}^\circ=5.3671$ and Eq.~(\ref{eq:dual_id}) at the $\sim 1\%$ level.
+
+\section{Discussion: Scope and Open Theoretical Frontiers}
+\label{sec:discussion}
+
+Four open theoretical questions remain delineated:
+\begin{enumerate}
+  \item \textit{Ghost-free $\mathcal{F}(Y,Q)$ interpolation between FLRW and galaxies:} As shown in Section~\ref{subsec:schur}, the $Y$-free DBI truncation of Ref.~\cite{Part4} hits a zero mode at exact FLRW ($B=1,u=0$), whereas bare $+X_Y$ breaks deep-MOND cancellation and $+X_Q X_Y$ introduces a ghost for $u>0.096$. Constructing a covariant ghost-free $\mathcal{F}(Y,Q)$ (analogous to AeST~\cite{Skordis2021}) that yields $G_{\phi,\rm DBI}=\gamma$ in FLRW while vanishing in evacuated disks---together with a complete non-eikonal ($k\lesssim k_{\rm mix}$) and vector/tensor stability proof---remains open.
+  \item \textit{UV completion above $M_{\rm DBI}$:} Constructing an explicit UV completion at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$ that restores luminal high-momentum dispersion ($k_{\rm UV}\ll\pSixMinKUVMeV\,\mathrm{MeV}$) without ghosts remains open.
+  \item \textit{Structural complexity relative to $\Lambda$CDM:} Compressing 16 constants to 7 independent scales within this parametrization removes internal redundancy, yet the EFT remains heavier than 6-parameter $\Lambda$CDM.
+  \item \textit{Microphysical origin of $\mathcal{R}_{\rm PT}$:} Deriving $\mathcal{R}_{\rm PT}\approx 5.27\text{--}5.37$ from a primordial co-genesis Lagrangian linking $J_{\rm DBI}$ to baryon number remains open.
+\end{enumerate}
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+We have audited four theoretical aspects of the covariant $\Lambda$TSM EFT at $(\Phi_c=\pSixPhic,\,M_{\rm DBI}=\pSixMDBI\,\mathrm{meV})$:
+\begin{itemize}
+  \item In Aether-unitary gauge in the eikonal limit ($k\gg k_{\rm mix}$, $\lambda_{\rm mix}=\pSixLamMixPc\,\mathrm{pc}$ in FLRW), Dirac--Bergmann reduction yields $K_{AB}>0$ and zero gauge-invariant gravitational slip ($\Phi_N/\Psi_-=1.000000$). Retaining $G_{\phi,\rm DBI}=\gamma$ in the cosmological sector recovers $c_-=\pSixCminFLRW c\simeq c/\gamma_0$ (with a ghost-free $\mathcal{F}(Y,Q)$ interpolation flagged as open). Horndeski Oort-shell stability holds ($\lambda_0=+\pSixHorndLam$, $|\delta F_T|,|\delta G_T|\le\pSixHorndDGT$, $\Delta c_{2,\psi}=\pSixDcTwoPsi$), and subluminal modes impose an EFT UV cutoff $k_{\rm UV}\ll\pSixMinKUVMeV\,\mathrm{MeV}$ ($\pSixDiskKUVMeV\,\mathrm{MeV}$ in disks), satisfied by $\ge\pSixUVMarginDec$ orders of magnitude at $M_{\rm DBI}=\pSixMDBI\,\mathrm{meV}$.
+  \item Unifying $M_\chi/M_P=\sqrt{\Phi_c}$ and $g_{\max}=2\Phi_c$ ($v_{\rm exp}=\pSixVexp\,\mathrm{km\,s^{-1}}$) compresses 16 EFT constants to 7 independent scales within this parametrization while passing live regression checks across all Part~IV baseline constraints.
+  \item From the inflationary minimum $y_{\rm inf}=\pSixYinf$ (conservative $3\,y_{\rm inf}=\pSixYpumped$ upper envelope), GB excitations end at $z_{\rm gb,off}=\pSixZgbOff$; WKB damping drives $y(0)\le\pSixYtoday$, $1-B(0)\le\pSixOneMinusB$, and $\Omega_\sigma(0)\le\pSixOmSigma$ ($\rho_\sigma/\rho_{\rm crit}\le\pSixRhoCMB$ at recombination).
+  \item Noether shift-charge conservation ($J_{\rm DBI}=\mathrm{const}$) holds $\mathcal{R}(a)$ within $\pSixDriftPct$ across observed history before a future stiff-fluid transition at $a_{\rm tr}=\pSixAtrans$ ($+\pSixTtransGyr\,\mathrm{Gyr}$), framing a testable Stage-IV dual convergence identity ($\mathcal{R}_{\rm cosmo}\equiv\mathcal{R}_{\rm gal}$).
+\end{itemize}
+
+\section*{Acknowledgements}
+The author acknowledges the Planck, DESI, SPARC, MUSE-DARK, and X-COP collaborations for public data releases, and the developers of \texttt{SymPy}, \texttt{SciPy}, \texttt{NumPy}, and \texttt{Matplotlib}. Generative AI tools (Google Gemini) were used for language editing, \LaTeX\ formatting, and auxiliary scripting; the author conceived the theoretical framework, directed all verification audits, independently validated every numerical result, and takes full responsibility for this manuscript.
+
+\section*{Declarations}
+\noindent\textbf{Data Availability:} The standalone reproducibility package---including \texttt{00\_common\_physics.py}, \texttt{00\_common\_v56.py}, scripts (\texttt{01}--\texttt{05}), CSV tables (\texttt{Table1}--\texttt{Table4}), JSON metrics, \texttt{part6\_numbers.tex}, and 300~DPI figures (\texttt{Fig1}--\texttt{Fig4})---is archived on Zenodo (DOI: \href{https://doi.org/10.5281/zenodo.25033966}{10.5281/zenodo.25033966}) alongside companion studies~\cite{Part1,Part2,Part3,Part4,Part5} and GitHub (\url{https://github.com/Tomer-Haimovich/The-Phantom-Metric}).\\
+\textbf{Funding:} No specific grant was received from any funding agency.\\
+\textbf{Conflict of Interest:} The author declares no competing interests.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.0pt}
+\setlength{\parskip}{0pt}
+\bibitem{McGaugh2016} S. S. McGaugh, F. Lelli, and J. M. Schombert, ``Radial Acceleration Relation in Rotationally Supported Galaxies,'' Phys. Rev. Lett. \textbf{117}, 201101 (2016).
+\bibitem{Planck2018} N. Aghanim et al. [Planck Collaboration], ``Planck 2018 results. VI. Cosmological parameters,'' Astron. Astrophys. \textbf{641}, A6 (2020).
+\bibitem{DESI2024} A. G. Adame et al. [DESI Collaboration], ``DESI 2024 VI: Cosmological constraints from the measurements of baryon acoustic oscillations,'' J. Cosmol. Astropart. Phys. \textbf{02} (2025) 021.
+\bibitem{Brout2022} D. Brout et al., ``The Pantheon+ Analysis: Cosmological Constraints,'' Astrophys. J. \textbf{938}, 110 (2022).
+\bibitem{GW170817} B. P. Abbott et al., ``Gravitational Waves and Gamma-Rays from a Binary Neutron Star Merger: GW170817 and GRB 170817A,'' Astrophys. J. Lett. \textbf{848}, L13 (2017).
+\bibitem{Will2014} C. M. Will, ``The Confrontation between General Relativity and Experiment,'' Living Rev. Relativ. \textbf{17}, 4 (2014).
+\bibitem{Park2026} R. S. Park et al., ``Improved constraints on modified Newtonian gravity from Cassini radio tracking data,'' Phys. Rev. D \textbf{114}, 024066 (2026).
+\bibitem{Shao2013} L. Shao et al., ``A new limit on local Lorentz invariance violation of gravity from solitary pulsars,'' Phys. Rev. Lett. \textbf{110}, 161101 (2013).
+\bibitem{Part1} T. Haimovich, ``Testing a Cosmologically Anchored, Redshift-Dependent Radial Acceleration Scale Across Strong Lensing, Disk Kinematics, and 3D Dwarf Spheroidals,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23293328}{10.5281/zenodo.23293328}.
+\bibitem{Part2} T. Haimovich, ``The Topological Saturation Model ($\Lambda$TSM): Exact Covariant DBI Cosmology, Finite-Tension Constraints, and Full Cobaya MCMC Analysis,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.23077417}{10.5281/zenodo.23077417}.
+\bibitem{Part3} T. Haimovich, ``Screened Vector--DBI Completion of the Topological Saturation Model ($\Lambda$TSM): Acoustic Scale Separation and Multi-Archive Galaxy Cluster Audit,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.24779642}{10.5281/zenodo.24779642}.
+\bibitem{Part4} T. Haimovich, ``Covariant Completion of the Topological Saturation Model ($\Lambda$TSM): Horndeski Tidal Decoupling, Galactic Ponderomotive Expulsion, and Forward-PDE Cluster Solutions,'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.24889726}{10.5281/zenodo.24889726}.
+\bibitem{Jacobson2001} T. Jacobson and D. Mattingly, ``Gravity with a dynamical preferred frame,'' Phys. Rev. D \textbf{64}, 024028 (2001).
+\bibitem{Hinterbichler2010} K. Hinterbichler and J. Khoury, ``Symmetron fields: Screening long-range forces through local symmetry restoration,'' Phys. Rev. Lett. \textbf{104}, 231301 (2010).
+\bibitem{Skordis2021} C. Skordis and T. Z\l{}o\'snik, ``New Relativistic Theory for Modified Newtonian Dynamics,'' Phys. Rev. Lett. \textbf{127}, 161302 (2021).
+\bibitem{Berezhiani2015} L. Berezhiani and J. Khoury, ``Theory of dark matter superfluidity,'' Phys. Rev. D \textbf{92}, 103510 (2015).
+\bibitem{Part5} T. Haimovich, ``Nonlinear Astrophysical and Cosmological Stress Tests of the Topological Saturation Model ($\Lambda$TSM),'' Zenodo Preprint (2026), DOI: \href{https://doi.org/10.5281/zenodo.25033950}{10.5281/zenodo.25033950}.
+\bibitem{Kobayashi2011} T. Kobayashi, M. Yamaguchi, and J. Yokoyama, ``Generalized G-Inflation: Inflation with the Most General Second-Order Field Equations,'' Prog. Theor. Phys. \textbf{126}, 511 (2011).
+\bibitem{Bardeen1980} J. M. Bardeen, ``Gauge-invariant cosmological perturbations,'' Phys. Rev. D \textbf{22}, 1882 (1980).
+\bibitem{Elliott2005} J. W. Elliott, G. D. Moore, and H. Stoica, ``Constraining the new aether: gravitational Cherenkov radiation,'' J. High Energy Phys. \textbf{08} (2005) 066.
+\bibitem{Ciocan2026} B. I. Ciocan et al., ``MUSE-DARK III: The evolution of the radial acceleration relation at intermediate redshifts,'' Astron. Astrophys. \textbf{709}, L16 (2026), arXiv:2604.22613.
+\end{thebibliography}
+
+\end{document}

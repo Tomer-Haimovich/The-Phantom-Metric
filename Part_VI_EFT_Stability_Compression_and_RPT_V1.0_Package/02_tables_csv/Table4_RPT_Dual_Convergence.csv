@@ -1,0 +1,8 @@
+Probe,Domain,Epoch,R_value,Sigma_stat,Sigma_sys,Pull_vs_R43,Pull_vs_16_3,Type,Notes
+Planck 2018 (LCDM free),omega_c/omega_b,z ~ 1100,5.3483,0.0768,0.0,-0.24s,+0.19s,Current,Part II V11 / Planck 18
+Planck + DESI DR1 + Pantheon+,omega_c/omega_b,z = 0-1100,5.2745,0.0562,0.0,-1.65s,-1.05s,Current,Part II V11 / DESI 24
+SPARC RAR (stat + 0.08dex sys),cH0 / g_dag,z ~ 0.004,5.4537,0.0909,1.091,+0.95s (st) / +0.08s (tot),+1.32s (st) / +0.11s (tot),Current,McGaugh+2016: 1.20+/-0.02(st)+/-0.24(sys)
+MUSE-DARK III (App. E MOND),cH(z) / a0(z),z ~ 1.0,5.3518,0.1368,0.0,-0.11s,+0.13s,Current,Ciocan+2026 App. E (95% CI -> 1-sig)
+X-COP Clusters (mean raw HSE),M_DBI / M_bar,z ~ 0.06,5.412,0.26,0.45,+0.17s (st) / +0.17s (tot),+0.30s (st) / +0.30s (tot),Current,Part IV mean+/-SEM; b_HSE=6-10% -> 5.74-6.04
+DESI 5-yr + CMB-S4 (1-sig),omega_c/omega_b,z = 0-1100,5.2745,0.015,0.0,— (forecast),— (forecast),Forecast,Projected 1-sigma precision around current joint
+Euclid + Roman + JWST (1-sig),cH(z) / a0(z),z = 0-2.5,5.2745,0.045,0.0,— (forecast),— (forecast),Forecast,Projected 1-sigma precision around current joint
